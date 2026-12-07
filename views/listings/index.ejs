@@ -4,23 +4,23 @@
 <!-- Bootstrap grid: 4 cards on large screens -->
 <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
   <% for(let listing of allListings){ %>
-  <a href="/listings/<%= listing._id %>" class="listing-link">
-    <!-- Column wrapper is important -->
-    <div class="col">
-      <div class="card h-100">
-        <img src="<%= listing.image %>" class="card-img-top" alt="listing_image">
-        <div class="card-img-overlay"></div>
-        <div class="card-body">
-          <p class="card-text">
-            <b>
-              <%= listing.title %>
-            </b>
-            <br>
-            &#8377; <%= listing.price.toLocaleString("en-IN") %> / Night
-          </p>
+    <a href="/listings/<%= listing._id %>" class="listing-link">
+      <!-- Column wrapper is important -->
+      <div class="col listing-card">
+        <div class="card h-100">
+          <img src="<%= listing.image %>" class="card-img-top" alt="listing_image">
+          <div class="card-img-overlay"></div>
+          <div class="card-body">
+            <p class="card-text">
+              <b>
+                <%= listing.title %>
+              </b>
+              <br>
+              &#8377; <%= listing.price.toLocaleString("en-IN") %> / Night
+            </p>
+          </div>
+          </div>
         </div>
-      </div>
-    </div>
-  </a>
+    </a>
   <% } %>
 </div>

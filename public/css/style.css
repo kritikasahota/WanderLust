@@ -67,7 +67,7 @@ footer {
 }
 
 /* LISTING CARDS */
-.card {
+.listing-card {
     border: none !important;
     margin-bottom: 2rem;
     border-radius: 1rem !important;
