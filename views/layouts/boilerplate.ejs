@@ -36,7 +36,9 @@
     <%- include("../includes/navbar.ejs") %>
 
     <!-- Main content -->
-    <main class="container flex-grow-1"><%- body %></main>
+    <main class="container flex-grow-1">
+      <%- include("../includes/flash.ejs") %>
+      <%- body %></main>
 
     <!-- Footer -->
     <%- include("../includes/footer.ejs") %>

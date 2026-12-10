@@ -7,6 +7,7 @@ const mongoose = require("mongoose");
 // We use it to define the structure and rules of our documents.
 const Schema = mongoose.Schema;
 
+const Review = require("./review.js");
 
 // ============================================================
 // 1. CREATING LISTING SCHEMA
@@ -43,7 +44,7 @@ const listingSchema = new Schema({
     // DEFAULT VALUE:
     // If the user does not provide an image, Mongoose uses this URL as the default value.
     default:
-      "https://unsplash.com/illustrations/palm-trees-silhouetted-against-a-bright-orange-sunburst-yk_VBgwUwtU",
+      "https://i.pinimg.com/1200x/34/a6/39/34a6399d9d2671b4ff99aa431cc0f6dd.jpg",
 
     // SETTER FUNCTION:
     // A setter allows us to modify a value before Mongoose assigns it to the document.
@@ -51,9 +52,8 @@ const listingSchema = new Schema({
     // If the assigned value matches the specified URL, the setter returns "default link".
     // Otherwise, it returns the original value.
     set: (v) =>
-      v ===
-      "https://unsplash.com/illustrations/palm-trees-silhouetted-against-a-bright-orange-sunburst-yk_VBgwUwtU"
-        ? "default link"
+      v === ""
+        ? "https://i.pinimg.com/1200x/34/a6/39/34a6399d9d2671b4ff99aa431cc0f6dd.jpg"
         : v,
   },
 
@@ -66,22 +66,19 @@ const listingSchema = new Schema({
   // Stores the country in which the property is located.
   country: String,
 
-
   // ----------------------------------------------------------
   // REVIEWS FIELD - RELATIONSHIP BETWEEN LISTING AND REVIEW
   // ----------------------------------------------------------
 
   // One listing can have multiple reviews.
-
   // We store the MongoDB ObjectIds of reviews in this array.
   // We do not store the complete review objects here.
-
   // type: Schema.Types.ObjectId
   // Specifies that each array element stores an ObjectId.
   // ref: "Review"
   // Establishes a reference to the Review model.
   // This is called referencing in MongoDB.
-  
+
   // In app.js, we use:
   // Listing.findById(id).populate("reviews")
   // populate() uses this reference to fetch the actual review documents from the Reviews collection.
@@ -92,8 +89,42 @@ const listingSchema = new Schema({
       ref: "Review",
     },
   ],
+
+  // ----------------------------------------------------------
+  // OWNER FIELD - RELATIONSHIP BETWEEN LISTING AND USER
+  // ----------------------------------------------------------
+
+  // Stores the ObjectId of the user who created this listing.
+  // Each listing has one owner.
+
+  // type: Schema.Types.ObjectId
+  // Stores the owner's MongoDB ObjectId.
+  // ref: "User"
+  // Connects this ObjectId to the User model.
+
+  owner: {
+    type: Schema.Types.ObjectId,
+    ref: "User",
+  },
 });
 
+// ----------------------------------------------------------
+// POST MIDDLEWARE - AUTOMATICALLY DELETE ASSOCIATED REVIEWS
+// ----------------------------------------------------------
+
+// This is a Mongoose post middleware (post hook).
+// It runs after a findOneAndDelete operation successfully deletes a listing.
+
+// The deleted listing document is received in the "listing" parameter.
+listingSchema.post("findOneAndDelete", async (listing) => {
+  // Checking whether a listing was actually found and deleted.
+  if (listing) {
+    // Deleting all reviews whose ObjectIds exist in the deleted listing's reviews array.
+    // $in matches any review _id present in listing.reviews.
+    // This prevents reviews from remaining in MongoDB after their listing is deleted.
+    await Review.deleteMany({ _id: { $in: listing.reviews } });
+  }
+});
 
 // ============================================================
 // 2. CREATING MONGOOSE MODEL

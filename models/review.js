@@ -6,7 +6,6 @@ const Schema = mongoose.Schema;
 // ============================================================
 
 const reviewSchema = new Schema({
-
   // ----------------------------------------------------------
   // COMMENT FIELD
   // ----------------------------------------------------------
@@ -16,7 +15,6 @@ const reviewSchema = new Schema({
   // String means this field stores text.
   // It is optional because required: true is not specified.
   comment: String,
-
 
   // ----------------------------------------------------------
   // RATING FIELD
@@ -28,7 +26,6 @@ const reviewSchema = new Schema({
     min: 1,
     max: 5,
   },
-
 
   // ----------------------------------------------------------
   // CREATED AT FIELD
@@ -46,6 +43,24 @@ const reviewSchema = new Schema({
     // Note: Date.now is passed as a function reference.
     // Mongoose calls it when generating the default value.
     default: Date.now(),
+  },
+
+  // ----------------------------------------------------------
+  // AUTHOR FIELD - RELATIONSHIP BETWEEN REVIEW AND USER
+  // ----------------------------------------------------------
+
+  // Stores the MongoDB ObjectId of the user who wrote this review.
+  // Each review is associated with a user.
+
+  // type: Schema.Types.ObjectId
+  // Stores the author's MongoDB ObjectId.
+  // ref: "User"
+  // Connects this ObjectId to the User model.
+  // This allows us to use populate("author") to fetch the author's details.
+
+  author: {
+    type: Schema.Types.ObjectId,
+    ref: "User",
   },
 });
 
