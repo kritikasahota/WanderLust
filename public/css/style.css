@@ -122,3 +122,72 @@ footer {
     padding-left: 0;
     padding-right: 0;
 }
+
+
+/* ================= FOOTER ================= */
+
+.custom-footer {
+    background-color: #f8f9fa;
+    border-top: 1px solid #e5e5e5;
+    margin-top: 60px;
+    padding: 30px 20px;
+}
+
+.f-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 18px 35px;
+    text-align: center;
+}
+
+/* Social Media Icons */
+.f-info-socials {
+    display: flex;
+    gap: 18px;
+}
+
+.f-info-socials a {
+    color: #444;
+    font-size: 23px;
+    transition: 0.3s ease;
+}
+
+.f-info-socials a:hover {
+    color: #fe424d;
+    transform: translateY(-4px);
+}
+
+/* Brand */
+.f-info-brand {
+    color: #555;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Footer Links */
+.f-info-links {
+    display: flex;
+    gap: 20px;
+}
+
+.f-info-links a {
+    color: #555;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.f-info-links a:hover {
+    color: #fe424d;
+    text-decoration: underline;
+}
+
+/* Mobile Responsive */
+@media(max-width: 576px) {
+    .f-info {
+        flex-direction: column;
+        gap: 15px;
+    }
+}

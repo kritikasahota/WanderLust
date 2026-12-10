@@ -2,52 +2,58 @@
 // 1. IMPORTING REQUIRED MODELS AND MODULES
 // ============================================================
 
-// Importing Listing model. Used to find listing documents in MongoDB.
-// We need it to check who owns a particular listing.
+// Listing model: used to find listing documents in MongoDB.
+// We use it to check who owns a particular listing.
 const Listing = require("./models/listing.js");
 
-// Importing Review model. Used to find review documents in MongoDB.
-// We need it to check who wrote a particular review.
+// Review model: used to find review documents in MongoDB.
+// We use it to check who wrote a particular review.
 const Review = require("./models/review.js");
 
-// Importing custom error class.
-// Used to create errors with a specific HTTP status code and message.
+// Custom error class: creates errors with an HTTP status code
+// and a message. These errors are handled by our error middleware.
 const ExpressError = require("./utils/ExpressError.js");
 
-// Importing Joi validation schema.
-// reviewSchema contains validation rules for review data.
+// Importing Joi validation schemas.
+// These schemas contain the rules for validating listing and review data.
 const { reviewSchema } = require("./schema.js");
-
-// Importing Joi validation schema.
-// It is used to validate listing data submitted through forms.
 const { listingSchema } = require("./schema.js");
 
 // ============================================================
 // 2. AUTHENTICATION MIDDLEWARE
 // ============================================================
 
-// isLoggedIn checks whether the user is logged in or not.
+// Checks whether the user is logged in.
 // req.isAuthenticated() is provided by Passport.
 // It returns true if the user is authenticated.
 
 module.exports.isLoggedIn = (req, res, next) => {
+  console.log("isLoggedIn middleware executed!");
+  console.log("Requested URL:", req.originalUrl);
+
   if (!req.isAuthenticated()) {
-    // If the user is not logged in, save the URL they originally wanted to access.
-    // req.originalUrl contains the complete requested URL.
+    // Save the URL the user originally wanted to access.
     // Example: /listings/new
-    // We save it in the session so that after login, we can redirect the user to the same page.
+    // After successful login, we can redirect the user to this URL.
     req.session.redirectUrl = req.originalUrl;
 
-    // Store an error flash message in the session.
-    // It will be displayed on the login page.
+    // Store an error message in the session.
+    // This message can be displayed on the login page using flash messages.
     req.flash("error", "You must be logged in to create listing!");
 
-    // Redirect the user to the login page.
-    // return prevents the execution of the remaining code.
-    return res.redirect("/login");
-  }
+    // Save the session before redirecting.
+    // This helps ensure redirectUrl is stored before the login request begins.
+    req.session.save((err) => {
+      if (err) {
+        return next(err);
+      }
+      res.redirect("/login");
+    });
 
-  // If the user is already logged in, allow the request to continue to the next middleware or route.
+    // Stop execution so next middleware does not run.
+    return;
+  }
+  // If the user is logged in, continue to the next middleware or route handler.
   next();
 };
 
@@ -55,18 +61,19 @@ module.exports.isLoggedIn = (req, res, next) => {
 // 3. SAVE REDIRECT URL MIDDLEWARE
 // ============================================================
 
-// This middleware retrieves the original URL saved during login.
-// It is used to remember which page the user wanted to visit before being redirected to the login page.
-// res.locals makes the redirectUrl available in the application through response locals.
+// Retrieves the original URL saved in the session.
+// It makes that URL available to the login route through res.locals.
 
 module.exports.saveRedirectUrl = (req, res, next) => {
-  // Checking whether an original URL exists in the session.
+
+  // Check whether the user originally requested another page.
   if (req.session.redirectUrl) {
-    // Copying the saved URL from the session into res.locals.
-    // This makes it available to the login route.
-    // The login route can use it after successful authentication.
+    // Copy the saved URL from the session into res.locals.
+    // res.locals is available to the current request's templates and route handlers.
     res.locals.redirectUrl = req.session.redirectUrl;
   }
+  
+  // Continue to the next middleware or route handler.
   next();
 };
 
@@ -74,27 +81,37 @@ module.exports.saveRedirectUrl = (req, res, next) => {
 // 4. CHECK LISTING OWNER MIDDLEWARE
 // ============================================================
 
-// isOwner checks whether the currently logged-in user is the owner of the listing they want to edit or delete.
-// This prevents other logged-in users from modifying or deleting someone else's listing.
-// async is used because we are fetching data from MongoDB.
+// Checks whether the logged-in user owns the listing they want to edit or delete.
+// This prevents other users from modifying or deleting someone else's listing.
+// async is used because we need to fetch the listing from MongoDB.
 
 module.exports.isOwner = async (req, res, next) => {
-  // Extracting listing ID from the URL parameters.
+  // Extract the listing ID from the URL parameters.
   let { id } = req.params;
+
+  // Find the listing document using its MongoDB ID.
   let listing = await Listing.findById(id);
 
-  // Comparing the listing owner's ID with the logged-in user's ID.
-  // listing.owner contains the ID of the listing owner.
-  // res.locals.currUser._id contains the logged-in user's ID.
-  // equals() is used to compare Mongoose ObjectIds.
-  // If both IDs are different, the user is not the owner.
+  // Check whether the listing exists.
+  if (!listing) {
+    req.flash("error", "Listing not found!");
+    return res.redirect("/listings");
+  }
+
+  // Compare the listing owner's ID with the logged-in user's ID.
+  // listing.owner contains the listing owner's ID.
+  // res.locals.currUser._id contains the currently logged-in user's ID.
+  // equals() is a Mongoose method used to compare ObjectIds.
   if (!listing.owner.equals(res.locals.currUser._id)) {
+    // If the IDs do not match, the user is not the owner.
     req.flash("error", "You are not the owner of this listing!");
-    // return prevents the next() statement from executing.
+
+    // Redirect the user to the listing page.
+    // return prevents next() from executing.
     return res.redirect(`/listings/${id}`);
   }
 
-  // If the logged-in user is the owner, allow the request to continue to the next middleware or route.
+  // If the user owns the listing, allow the request to continue.
   next();
 };
 
@@ -102,29 +119,28 @@ module.exports.isOwner = async (req, res, next) => {
 // 5. JOI VALIDATION MIDDLEWARE FOR LISTINGS
 // ============================================================
 
-// Middleware to validate listing data using Joi.
-// It executes before the actual route handler.
-// req.body contains the data submitted through the form.
+// Validates listing form data using Joi.
+// req.body contains the submitted form data.
 // listingSchema contains the validation rules.
-// This prevents invalid listing data from being saved in the MongoDB database.
+// This prevents invalid listing data from being saved in MongoDB.
 
 module.exports.validateListing = (req, res, next) => {
-  // Validating submitted form data against the Joi schema.
-  // validate() checks whether req.body follows all the rules defined inside listingSchema.
-  // If validation fails, Joi returns an error.
-  // If validation succeeds, error will be undefined.
+  // Validate the submitted data against the listing Joi schema.
+  // If validation fails, Joi returns an error object.
+  // If validation succeeds, error is undefined.
   let { error } = listingSchema.validate(req.body);
 
   if (error) {
-    // Extracting all validation error messages.
-    // map() collects individual error messages.
-    // join(",") combines them into one string.
+    // Collect all validation error messages into one string.
+    // map() extracts each message.
+    // join(",") combines them.
     let errMsg = error.details.map((el) => el.message).join(",");
 
-    // Creating a custom error with status code 400 (Bad Request).
-    // Passing the error to the centralized error-handling middleware.
+    // Create a custom HTTP 400 (Bad Request) error.
+    // The centralized error-handling middleware will handle it.
     throw new ExpressError(400, errMsg);
   } else {
+    // If validation succeeds, continue to the controller.
     next();
   }
 };
@@ -133,27 +149,23 @@ module.exports.validateListing = (req, res, next) => {
 // 6. JOI VALIDATION MIDDLEWARE FOR REVIEWS
 // ============================================================
 
-// Middleware to validate review data using Joi.
-// It executes before the actual route handler.
-// req.body contains the review information submitted through the form.
-// reviewSchema contains the validation rules.
-// This ensures that submitted reviews follow the validation rules before being saved in MongoDB.
+// Validates review form data using Joi.
+// req.body contains the submitted review information.
+// reviewSchema contains the review validation rules.
 
 module.exports.validateReview = (req, res, next) => {
-  // Validating submitted review data against the Joi schema.
-  // Joi checks the submitted review information against the rules defined inside reviewSchema.
+  // Check whether the submitted review data follows the Joi rules.
   let { error } = reviewSchema.validate(req.body);
 
   if (error) {
-    // Extracting all validation error messages.
-    // map() collects individual error messages.
-    // join(",") combines them into one string.
+    // Extract all validation error messages and combine them into one string.
     let errMsg = error.details.map((el) => el.message).join(",");
 
-    // Creating a custom error with HTTP status code 400 (Bad Request).
-    // Passing the error to the centralized error-handling middleware.
+    // Create an HTTP 400 (Bad Request) error.
+    // Pass it to the centralized error-handling middleware.
     throw new ExpressError(400, errMsg);
   } else {
+    // If validation succeeds, continue to the controller.
     next();
   }
 };
@@ -162,28 +174,34 @@ module.exports.validateReview = (req, res, next) => {
 // 7. CHECK REVIEW AUTHOR MIDDLEWARE
 // ============================================================
 
-// isReviewAuthor checks whether the currently logged-in user is the person who created the review.
+// Checks whether the logged-in user is the person who created the review.
 // This prevents other users from deleting someone else's review.
 // async is used because we need to retrieve the review from MongoDB.
 
 module.exports.isReviewAuthor = async (req, res, next) => {
-  // Extracting listing ID and review ID from URL parameters.
+  // Extract listing ID and review ID from the URL parameters.
   let { id, reviewId } = req.params;
+
+  // Find the review document using its MongoDB ID.
   let review = await Review.findById(reviewId);
 
-  // Checking whether the review exists in MongoDB.
+  // Check whether the review exists.
   if (!review) {
     req.flash("error", "Review not found!");
     return res.redirect(`/listings/${id}`);
   }
 
-  // Comparing the review author's ID with the logged-in user's ID.
+  // Compare the review author's ID with the logged-in user's ID.
   // review.author contains the ID of the person who wrote the review.
-  // res.locals.currUser._id contains the ID of the logged-in user.
+  // res.locals.currUser._id contains the currently logged-in user's ID.
   // equals() compares the two Mongoose ObjectIds.
   if (!review.author.equals(res.locals.currUser._id)) {
+    // If the IDs do not match, the user is not allowed to delete this review.
     req.flash("error", "You are not the author of this review!");
+
     return res.redirect(`/listings/${id}`);
   }
+
+  // If the user is the review author, continue to the next middleware or route.
   next();
 };

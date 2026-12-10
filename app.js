@@ -2,53 +2,54 @@
 // 1. IMPORTING REQUIRED PACKAGES AND MODULES
 // ============================================================
 
-// dotenv: Loads environment variables from the .env file.
-// We use it to access sensitive information like MongoDB URL.
+// dotenv loads environment variables from the .env file.
 require("dotenv").config();
 
-// Express: Node.js framework used to create our web server and handle HTTP requests (GET, POST, PUT, DELETE).
+// Express framework.
 const express = require("express");
 
-// Creating an Express application. 'app' will be used to configure middleware and define routes.
+// Creating Express application.
 const app = express();
 
-// Mongoose: Connects Node.js with MongoDB and provides methods to perform database operations.
+// Mongoose connects Node.js with MongoDB.
 const mongoose = require("mongoose");
 
-// Path: Core Node.js module used to work with file and folder paths.
+// Node.js module for handling file and folder paths.
 const path = require("path");
 
-// Method-Override: Allows HTML forms to send PUT and DELETE requests because HTML forms natively support only GET and POST.
+// Allows HTML forms to send PUT and DELETE requests.
 const methodOverride = require("method-override");
 
-// ejs-mate: Provides layout and block functionality in EJS templates. We use it for reusable layouts such as boilerplate.ejs.
+// Provides layouts and reusable blocks in EJS.
 const ejsMate = require("ejs-mate");
 
-// Custom error class used to create errors with status codes.
+// Custom error class for handling errors with HTTP status codes.
 const ExpressError = require("./utils/ExpressError.js");
 
-// Importing route files.
-// These files contain all the routes related to listings and reviews.
+// Importing listing and review routers.
 const listingRouter = require("./routes/listing.js");
 const reviewRouter = require("./routes/review.js");
 
-// express-session: Middleware used to manage user sessions.
-// It helps maintain user-specific information across multiple HTTP requests.
+// Session management middleware.
 const session = require("express-session");
 
-// connect-flash: Allows us to display temporary messages such as "Listing Created Successfully" or "Listing Deleted".
+// MongoDB session store.
+// It stores session data inside MongoDB instead of server memory.
+const MongoStore = require("connect-mongo").default;
+
+// Middleware for temporary flash messages.
 const flash = require("connect-flash");
 
-// Passport: Authentication middleware. It helps us implement user login and authentication.
+// Passport authentication middleware.
 const passport = require("passport");
 
-// LocalStrategy: Passport strategy used for username/password authentication.
+// Passport strategy for username/password authentication.
 const LocalStrategy = require("passport-local");
 
-// User model: Used to interact with the users collection in MongoDB.
+// User model.
 const User = require("./models/user.js");
 
-// Importing user-related routes such as signup, login and logout.
+// User authentication routes.
 const userRouter = require("./routes/user.js");
 
 
@@ -56,66 +57,76 @@ const userRouter = require("./routes/user.js");
 // 2. CONFIGURING EXPRESS APPLICATION
 // ============================================================
 
-// Setting EJS as our template engine. EJS allows us to write dynamic HTML using JavaScript.
+// Setting EJS as our template engine.
 app.set("view engine", "ejs");
 
-// Setting the location of our EJS views folder.
-// __dirname represents the current project directory.
-// path.join() creates a correct path to the views folder.
+// Setting the location of the views folder.
 app.set("views", path.join(__dirname, "views"));
 
-// Middleware: Reads data submitted through HTML forms.
-// extended: true allows nested objects such as: listing[title], listing[description], review[rating].
-// The submitted data becomes available inside req.body.
-
-// Example:
-// If a user submits a listing form, req.body can contain { listing: { title: "My Home" } }.
+// Reads form data and supports nested objects.
+// Example: listing[title] becomes req.body.listing.title.
 app.use(express.urlencoded({ extended: true }));
 
-// Middleware: Converts requests containing ?_method=PUT or ?_method=DELETE into actual PUT or DELETE requests.
-// Example:
-// A form submits POST /listings/123?_method=DELETE.
-// This middleware converts it into DELETE /listings/123.
+// Converts ?_method=PUT and ?_method=DELETE
+// into actual PUT and DELETE requests.
 app.use(methodOverride("_method"));
 
-// Registering ejs-mate as the EJS engine. This enables layouts and reusable blocks in EJS files.
+// Registering ejs-mate for layouts and reusable EJS blocks.
 app.engine("ejs", ejsMate);
 
-// Static middleware: Makes files inside the public folder accessible directly through the browser.
-// Example:
-// public/css/style.css can be accessed using /css/style.css.
+// Makes files inside the public folder accessible through the browser.
 app.use(express.static(path.join(__dirname, "/public")));
 
 
 // ============================================================
-// 3. CONFIGURING SESSION OPTIONS
+// 3. CONFIGURING SESSION OPTIONS WITH MONGODB STORE
 // ============================================================
 
-// It defines how sessions and session cookies should behave.
+// Session configuration controls how user sessions are created,
+// stored and maintained across multiple HTTP requests.
+
 const sessionOptions = {
 
   // Secret key used to sign the session ID cookie.
-  // In a real application, store this in the .env file.
-  secret: "mysecretcode",
+  // Store this secret inside the .env file.
+  secret: process.env.SECRET,
 
-  // false: Prevents saving the session back to the session store if nothing has changed.
+  // Prevents saving the session again if nothing has changed.
   resave: false,
 
-  // true: Saves a new session even if it has not been modified.
-  saveUninitialized: true,
+  // Creates a session only when something is stored in it.
+  saveUninitialized: false,
+
+  // MongoDB session store.
+  // Instead of storing sessions in server memory,
+  // connect-mongo stores them inside MongoDB.
+  store: MongoStore.create({
+
+    // MongoDB Atlas connection URL from the .env file.
+    mongoUrl: process.env.MONGODB_URL,
+
+    // Name of the MongoDB collection used to store sessions.
+    collectionName: "sessions",
+
+    // Session lifetime in seconds (7 days).
+    ttl: 7 * 24 * 60 * 60,
+
+    // Automatically removes expired sessions using MongoDB TTL.
+    autoRemove: "native",
+  }),
 
   // Cookie settings control how the session cookie behaves in the browser.
   cookie: {
 
-    // Cookie expiration date: 7 days from the current time.
-    expires: Date.now() + 7 * 24 * 60 * 60 * 1000,
-
-    // Cookie lifetime in milliseconds (7 days).
+    // Cookie lifetime: 7 days in milliseconds.
     maxAge: 7 * 24 * 60 * 60 * 1000,
 
-    // httpOnly: Prevents client-side JavaScript from accessing the cookie.
-    // Helps protect the cookie against certain XSS attacks.
+    // Prevents client-side JavaScript from accessing the cookie.
     httpOnly: true,
+
+    // Set secure: true when deployed with HTTPS.
+    // For local HTTP development, keep it false.
+    secure: false,
   },
 };
 
@@ -124,23 +135,13 @@ const sessionOptions = {
 // 4. CONNECTING NODE.JS WITH MONGODB
 // ============================================================
 
-// Calling main() to establish a connection with MongoDB Atlas.
-// .then(): Executes when the database connection succeeds.
-// .catch(): Handles errors if the connection fails.
-main()
-  .then((res) => {
-    console.log("connected to DB");
-  })
-  .catch((err) => {
-    console.log(err);
-  });
-
-// Function responsible for connecting our application with the MongoDB database using Mongoose.
+// Function responsible for connecting our application with MongoDB Atlas.
 async function main() {
 
-  // process.env.MONGODB_URL reads the database connection URL from the .env file.
-  // await waits until the MongoDB connection is established.
+  // Read MongoDB connection URL from the .env file.
   await mongoose.connect(process.env.MONGODB_URL);
+
+  console.log("connected to DB");
 }
 
 
@@ -148,52 +149,49 @@ async function main() {
 // 5. ROOT ROUTE
 // ============================================================
 
-// GET ROUTE: Handles requests made to the root URL '/'.
-// When someone opens http://localhost:8080, this route sends a simple text response.
-app.get("/", (req, res) => {
-  res.send("Hi! I am root");
-});
+// Handles requests made to the root URL '/'.
+//
+// app.get("/", (req, res) => {
+//   res.send("Hi! I am root");
+// });
 
 
 // ============================================================
 // 6. SESSION MIDDLEWARE
 // ============================================================
 
-// Activating session middleware in our Express application.
-// It creates or retrieves a session for each visitor.
-// The session information becomes available through req.session.
-// This middleware must be placed before connect-flash because connect-flash uses the session to store flash messages.
+// Activates session management in our Express application.
+//
+// connect-mongo stores session data in MongoDB.
+// The browser receives a session cookie containing the session ID.
+//
+// This middleware must execute before connect-flash and Passport session.
 app.use(session(sessionOptions));
 
 
 // ============================================================
-// 7. CONNECT-FLASH MIDDLEWARE
+// 7. CONNECT-FLASH AND PASSPORT CONFIGURATION
 // ============================================================
 
-// Activating connect-flash middleware.
-// flash() must be called to initialize the middleware.
-// req.flash("success", "message") stores a temporary message.
-// req.flash("success") retrieves and removes stored messages.
+// Activates connect-flash middleware.
+// It stores and retrieves temporary success and error messages.
 app.use(flash());
 
-// Passport initialization.
-// This adds Passport functionality to the Express application.
+// Initializes Passport authentication.
 app.use(passport.initialize());
 
-// Passport session middleware.
-// It connects Passport authentication with Express sessions.
-// It helps maintain the logged-in user's authentication across multiple requests.
+// Connects Passport authentication with Express sessions.
+// This maintains the user's login across multiple requests.
 app.use(passport.session());
 
-// Configuring Passport to use LocalStrategy.
+// Configures Passport to use LocalStrategy.
 // User.authenticate() is provided by passport-local-mongoose.
-// It checks the user's login credentials.
 passport.use(new LocalStrategy(User.authenticate()));
 
-// serializeUser: Stores the user's identification information in the session after successful login.
+// Stores the user's identification information in the session.
 passport.serializeUser(User.serializeUser());
 
-// deserializeUser: Retrieves the user from the database using the stored information in the session.
+// Retrieves the logged-in user from MongoDB using session information.
 // The retrieved user becomes available through req.user.
 passport.deserializeUser(User.deserializeUser());
 
@@ -202,28 +200,22 @@ passport.deserializeUser(User.deserializeUser());
 // 8. SETTING LOCAL VARIABLES FOR EJS TEMPLATES
 // ============================================================
 
-// Custom middleware to make flash messages available in all EJS templates.
+// Makes flash messages and logged-in user information
+// available in all EJS templates through res.locals.
 
-// res.locals stores variables that can be accessed directly inside EJS files.
-
-// This means we do not need to pass success and error messages separately in every res.render() call.
 app.use((req, res, next) => {
 
-  // Retrieving success flash messages from the current session.
-  // These messages are displayed in flash.ejs.
+  // Retrieve success flash messages.
   res.locals.success = req.flash("success");
 
-  // Retrieving error flash messages from the current session.
+  // Retrieve error flash messages.
   res.locals.error = req.flash("error");
 
-  // req.user contains the currently authenticated user.
-  // If the user is logged in, their information is available here.
-  // If nobody is logged in, it will be undefined.
-  
-  // currUser can now be accessed in all EJS templates.
+  // Store currently logged-in user information in res.locals.
+  // Available as currUser inside EJS templates.
   res.locals.currUser = req.user;
 
-  // Pass control to the next middleware or route.
+  // Continue to the next middleware or route.
   next();
 });
 
@@ -232,27 +224,14 @@ app.use((req, res, next) => {
 // 9. MOUNTING ROUTERS
 // ============================================================
 
-// Mounting the listing router.
-// All routes defined inside routes/listing.js will start with /listings.
-// Example:
-// router.get("/")       becomes GET /listings
-// router.post("/")      becomes POST /listings
-// router.get("/:id")    becomes GET /listings/:id
+// All listing routes start with /listings.
 app.use("/listings", listingRouter);
 
-// Mounting the review router.
-// All routes defined inside routes/review.js will start with /listings/:id/reviews.
-// Example:
-// router.post("/")              becomes POST /listings/:id/reviews
-// router.delete("/:reviewId")   becomes DELETE /listings/:id/reviews/:reviewId
-// The parent listing ID is available in the review router because mergeParams: true is enabled in review.js.
+// All review routes start with /listings/:id/reviews.
+// mergeParams: true in review.js allows access to the parent listing ID.
 app.use("/listings/:id/reviews", reviewRouter);
 
-// Mounting the user router.
-// All routes defined inside routes/user.js will be accessible from the root path.
-// Example:
-// router.get("/signup") becomes GET /signup
-// router.get("/login") becomes GET /login.
+// User routes such as signup, login and logout.
 app.use("/", userRouter);
 
 
@@ -260,14 +239,11 @@ app.use("/", userRouter);
 // 10. 404 ROUTE - HANDLE UNKNOWN URLS
 // ============================================================
 
-// app.all() handles requests using ALL HTTP methods.
-// This route is placed after all application routes.
-// If no previous route matches the requested URL, Express reaches this route.
-// {*splat} is Express 5 wildcard syntax. It matches the remaining URL path.
+// Handles requests that do not match any previously defined route.
+// {*splat} is Express 5 wildcard syntax.
 app.all("/{*splat}", (req, res, next) => {
 
-  // Creating a custom 404 error.
-  // next(err) passes it to the centralized error handler below.
+  // Pass a custom 404 error to the error-handling middleware.
   next(new ExpressError(404, "page not found!"));
 });
 
@@ -276,20 +252,23 @@ app.all("/{*splat}", (req, res, next) => {
 // 11. CENTRALIZED ERROR HANDLING MIDDLEWARE
 // ============================================================
 
-// Express error-handling middleware always has four parameters: err, req, res, next.
-// It receives errors passed using next(error) or errors forwarded by wrapAsync.
+// Handles errors passed using next(error)
+// or forwarded by wrapAsync.
 app.use((err, req, res, next) => {
 
-  // Extracting statusCode and message from the error object.
-  // Default values are used if they are not provided.
-  let { statusCode = 500, message = "something went wrong" } = err;
+  // If headers have already been sent, let Express handle the error.
+  if (res.headersSent) {
+    return next(err);
+  }
 
-  // Rendering error.ejs and passing the error message.
-  // statusCode sets the appropriate HTTP response status.
+  // Extract status code and error message.
+  let {
+    statusCode = 500,
+    message = "something went wrong"
+  } = err;
+
+  // Render error.ejs with the appropriate HTTP status code.
   res.status(statusCode).render("error.ejs", { message });
-
-  // Alternative: Send the error as plain text instead.
-  // res.status(statusCode).send(message);
 });
 
 
@@ -297,10 +276,23 @@ app.use((err, req, res, next) => {
 // 12. STARTING THE EXPRESS SERVER
 // ============================================================
 
-// app.listen() starts our server on port 8080.
-// After starting the server, open:
-// http://localhost:8080
-// The callback executes when the server starts listening.
-app.listen(8080, () => {
-  console.log("server is listening to port 8080");
-});
+// First connect to MongoDB.
+// Only after a successful connection, start the Express server.
+main()
+  .then(() => {
+
+    // Use the deployment-provided port or 8080 locally.
+    const PORT = process.env.PORT || 8080;
+
+    app.listen(PORT, () => {
+      console.log(`server is listening to port ${PORT}`);
+    });
+
+  })
+  .catch((err) => {
+
+    // If MongoDB connection fails, log the error
+    // and do not start the server.
+    console.error("Database connection failed:", err);
+
+  });

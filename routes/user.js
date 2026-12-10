@@ -1,171 +1,93 @@
+// Importing Express.
 const express = require("express");
 
-// Creating an Express router.
-// This router handles all user-related routes such as signup, login and logout.
+// Creating a router for user-related routes.
+// This router keeps signup, login and logout routes separate from the main app.js file.
 const router = express.Router();
 
-// Importing the User model.
-// Used to create new users and interact with the users collection in MongoDB.
-const User = require("../models/user.js");
-
 // Importing wrapAsync.
-// It catches errors from asynchronous route handlers and forwards them to Express error handling.
+// It catches errors from asynchronous controller functions and forwards them to Express error-handling middleware.
 const wrapAsync = require("../utils/wrapAsync.js");
 
-// Importing Passport.
-// Passport handles user authentication (checking whether a user is valid).
+// Importing Passport for authentication.
+// Passport checks the username and password during login.
 const passport = require("passport");
 
-// Importing saveRedirectUrl middleware.
-// It retrieves the URL the user originally wanted to visit before being redirected to login.
+// Importing middleware that saves the URL
+// the user originally wanted to visit before being redirected to login.
 const { saveRedirectUrl } = require("../middleware.js");
 
-// ============================================================
-// 1. SIGNUP ROUTE - DISPLAY SIGNUP FORM
-// ============================================================
-
-// GET ROUTE: Displays the signup page.
-// When the user visits /signup, Express renders the signup EJS template.
-router.get("/signup", (req, res) => {
-  res.render("users/signup.ejs");
-});
+// Importing user controller functions.
+// These functions contain signup, login and logout logic.
+const userController = require("../controllers/users.js");
 
 // ============================================================
-// 2. SIGNUP ROUTE - REGISTER A NEW USER
+// 1. SIGNUP ROUTES
 // ============================================================
 
-// POST ROUTE: Receives signup form data and creates a new user.
-// FLOW:
-// 1. User submits the signup form.
-// 2. Form data is available through req.body.
-// 3. A new User object is created.
-// 4. User.register() registers the user and securely handles the password.
-// 5. req.login() logs the newly registered user in.
-// 6. A success flash message is stored.
-// 7. User is redirected to /listings.
+// Both routes use the same URL: /signup
+router
+  .route("/signup")
 
+  // GET /signup
+  // Displays the registration form to the user.
+  .get(userController.renderSignupForm)
+
+  // POST /signup
+  // Runs when the user submits the signup form.
+  .post(
+    // Handles errors from the asynchronous signup controller.
+    wrapAsync(userController.signup),
+  );
+
+// ============================================================
+// 2. LOGIN ROUTES
+// ============================================================
+
+// Both routes use the same URL: /login
+router
+  .route("/login")
+
+  // GET /login
+  // Displays the login form.
+  .get(userController.renderLoginForm)
+
+  // POST /login
+  // Runs when the user submits their username and password.
+  .post(
+    // STEP 1: SAVE THE ORIGINAL URL
+    // If the user was redirected to login while accessing a protected page, this middleware saves that URL.
+    saveRedirectUrl,
+
+    // STEP 2: PASSPORT AUTHENTICATION
+    // Passport's local strategy checks the submitted credentials.
+    passport.authenticate("local", {
+      // If authentication fails, redirect to the login page.
+      failureRedirect: "/login",
+
+      // Displays a flash message when authentication fails.
+      failureFlash: true,
+    }),
+
+    // STEP 3: LOGIN CONTROLLER
+    // Runs after successful authentication.
+    // It displays a success message and redirects the user to the originally requested page or /listings.
+    userController.login,
+  );
+
+// ============================================================
+// 3. LOGOUT ROUTE
+// ============================================================
+
+// POST /logout
+// Runs when the user submits the logout form.
+// POST is appropriate because logout changes the user's authentication session.
 router.post(
-  "/signup",
-  wrapAsync(async (req, res) => {
-    try {
-      // Extracting username, email and password from the signup form.
-      let { username, email, password } = req.body;
+  "/logout",
 
-      // Creating a new User object.
-      // The password is not passed here because passport-local-mongoose handles password hashing through User.register().
-      const newUser = new User({ email, username });
-
-      // Registering the user in MongoDB.
-      // User.register() stores the user and securely hashes the password.
-      const registeredUser = await User.register(newUser, password);
-
-      // Displaying the registered user's details in the terminal.
-      console.log(registeredUser);
-
-      // Automatically logging in the newly registered user.
-      // This creates the login session for the user.
-      req.login(registeredUser, (err) => {
-        if(err){
-          // If login fails, forward the error to Express error handling.
-          return next(err);
-        }
-
-        // Storing a success message in the session using connect-flash.
-        req.flash("success", "Welcome to Wanderlust");
-
-        // Redirecting the newly registered user to the listings page.
-        res.redirect("/listings");
-      });
-    } catch (e) {
-      // If registration fails, store the error message.
-      req.flash("error", e.message);
-
-      // Redirecting back to the signup page.
-      res.redirect("/signup");
-    }
-  }),
+  // Calls the logout controller.
+  // Passport's req.logout() removes the user's login session.
+  userController.logout,
 );
-
-// ============================================================
-// 3. LOGIN ROUTE - DISPLAY LOGIN FORM
-// ============================================================
-
-// GET ROUTE: Displays the login page.
-// When the user visits /login, Express renders the login EJS template.
-router.get("/login", (req, res) => {
-  res.render("users/login.ejs");
-});
-
-// ============================================================
-// 4. LOGIN ROUTE - AUTHENTICATE USER
-// ============================================================
-
-// POST ROUTE: Checks the user's login credentials.
-// FLOW:
-// 1. User submits email/username and password.
-// 2. saveRedirectUrl restores the URL the user originally wanted to visit.
-// 3. passport.authenticate("local") checks the credentials.
-// 4. If authentication fails, user is redirected to /login.
-// 5. If authentication succeeds, Passport creates the login session.
-// 6. A success flash message is stored.
-// 7. User is redirected to the original URL or /listings.
-
-router.post(
-  "/login",
-
-  // Saving the original URL before authentication.
-  saveRedirectUrl,
-
-  // Passport's local strategy checks the submitted credentials.
-  passport.authenticate("local", {
-    // If authentication fails, redirect to the login page.
-    failureRedirect: "/login",
-
-    // Automatically creates a flash message when authentication fails.
-    failureFlash: true,
-  }),
-
-  // This handler runs only after successful authentication.
-  async (req, res) => {
-    // Storing a success message.
-    req.flash("success", "Welcome back to Wanderlust");
-
-    // Getting the original URL from res.locals.
-    // If there is no saved URL, redirect to /listings.
-    let redirectUrl = res.locals.redirectUrl || "/listings";
-
-    // Redirecting the user to the original page or listings page.
-    res.redirect(redirectUrl);
-  },
-);
-
-// ============================================================
-// 5. LOGOUT ROUTE - LOG OUT THE USER
-// ============================================================
-
-// GET ROUTE: Logs out the currently authenticated user.
-// FLOW:
-// 1. User visits /logout.
-// 2. req.logout() removes the user's login session.
-// 3. A success flash message is stored.
-// 4. User is redirected to /listings.
-
-router.get("/logout", (req, res) => {
-
-    // Passport's logout method removes the authenticated user from the session.
-    req.logout((err) => {
-        if(err) {
-            // If logout fails, forward the error to Express error handling.
-            return next(err);
-        }
-
-        // Storing a success message after logout.
-        req.flash("success", "You are logged out!");
-
-        // Redirecting the user to the listings page.
-        res.redirect("/listings");
-    });
-});
-
 
 module.exports = router;

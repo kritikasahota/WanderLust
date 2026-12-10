@@ -1,39 +1,143 @@
-<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
-  <div class="container-fluid">
+<style>
+  /* Main navbar */
+  .custom-navbar {
+    background-color: #fff;
+    padding: 14px 0;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    border-bottom: 1px solid #eee;
+  }
+
+  /* Website logo */
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #fe424d !important;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+  }
+
+  .navbar-brand i {
+    font-size: 29px;
+  }
+
+  /* Navigation links */
+  .custom-navbar .nav-link {
+    color: #333 !important;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 10px;
+    transition: 0.3s ease;
+  }
+
+  .custom-navbar .nav-link:hover {
+    color: #fe424d !important;
+  }
+
+  /* Sign up button */
+  .signup-btn {
+    background-color: #fe424d;
+    color: white !important;
+    border-radius: 25px;
+    padding: 9px 20px !important;
+    transition: 0.3s ease;
+  }
+
+  .signup-btn:hover {
+    background-color: #e73540;
+    color: white !important;
+    transform: translateY(-2px);
+  }
+
+  /* Login button */
+  .login-btn {
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    padding: 8px 20px !important;
+  }
+
+  .login-btn:hover {
+    background-color: #f7f7f7;
+  }
+
+  /* Logout button */
+  .logout-btn {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  /* Mobile navbar */
+  @media(max-width: 991px) {
+    .custom-navbar .navbar-nav {
+      padding-top: 12px;
+    }
+
+    .custom-navbar .nav-link {
+      margin: 5px 0;
+      display: inline-block;
+    }
+
+    .signup-btn,
+    .login-btn {
+      text-align: center;
+    }
+  }
+</style>
+
+<nav class="navbar navbar-expand-lg custom-navbar sticky-top">
+  <div class="container-fluid px-4">
 
     <!-- Website Logo -->
-    <a class="navbar-brand" href="/">
+    <a class="navbar-brand" href="/listings">
       <i class="fa-regular fa-compass"></i>
+      <span>WanderLust</span>
     </a>
 
-    <!-- Toggle Button for Mobile -->
-    <button
-      class="navbar-toggler"
-      type="button"
-      data-bs-toggle="collapse"
-      data-bs-target="#navbarNavAltMarkup"
-      aria-controls="navbarNavAltMarkup"
-      aria-expanded="false"
-      aria-label="Toggle navigation"
-    >
+    <!-- Mobile Toggle Button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+      aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <!-- Navbar Links -->
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-      <div class="navbar-nav">
-        <a class="nav-link" href="/">Home</a>
-        <a class="nav-link" href="/listings">All Listings</a>
-        <a class="nav-link" href="/listings/new">Add New Listing</a>
+
+      <!-- Left Side -->
+      <div class="navbar-nav ms-4">
+        <a class="nav-link" href="/listings">Explore</a>
       </div>
-      <div class="navbar-nav ms-auto">
-        <% if(!currUser){ %>
-        <a class="nav-link" href="/signup">Sign up</a>
-        <a class="nav-link" href="/login">Login</a>
-        <% } %>
-        <% if(currUser){ %>
-        <a class="nav-link" href="/logout">Log out</a>
-         <% } %>
+
+      <!-- Right Side -->
+      <div class="navbar-nav ms-auto align-items-lg-center">
+
+        <a class="nav-link" href="/listings/new">
+          Airbnb your home
+        </a>
+
+        <% if(!currUser) { %>
+
+          <a class="nav-link signup-btn" href="/signup">
+            Sign up
+          </a>
+
+          <a class="nav-link login-btn" href="/login">
+            Login
+          </a>
+
+          <% } %>
+
+            <% if(currUser) { %>
+
+              <form action="/logout" method="POST" class="m-0">
+                <button type="submit" class="nav-link logout-btn">
+                  Log out
+                </button>
+              </form>
+
+              <% } %>
+
       </div>
     </div>
 
