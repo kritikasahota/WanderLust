@@ -128,8 +128,9 @@ module.exports.validateListing = (req, res, next) => {
   // Validate the submitted data against the listing Joi schema.
   // If validation fails, Joi returns an error object.
   // If validation succeeds, error is undefined.
-  let { error } = listingSchema.validate(req.body);
-
+  let { error } = listingSchema.validate({
+  listing: req.body.listing,
+});
   if (error) {
     // Collect all validation error messages into one string.
     // map() extracts each message.

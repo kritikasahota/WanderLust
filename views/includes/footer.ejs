@@ -1,28 +1,42 @@
+
 <footer class="custom-footer">
 
-  <div class="f-info">
+  <div class="footer-container">
+
+    <!-- Brand Section -->
+    <div class="footer-brand">
+      <i class="fa-regular fa-compass"></i>
+      <span>WanderLust</span>
+    </div>
+
+    <p class="footer-tagline">
+      Discover beautiful places. Create unforgettable memories.
+    </p>
 
     <!-- Social Media Icons -->
     <div class="f-info-socials">
 
-      <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <a href="https://www.facebook.com/"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Facebook">
         <i class="fa-brands fa-square-facebook"></i>
       </a>
 
-      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <a href="https://www.instagram.com/"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Instagram">
         <i class="fa-brands fa-square-instagram"></i>
       </a>
 
-      <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+      <a href="https://www.linkedin.com/"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="LinkedIn">
         <i class="fa-brands fa-linkedin"></i>
       </a>
 
-    </div>
-
-    <!-- Brand Name -->
-    <div class="f-info-brand">
-      <i class="fa-regular fa-compass"></i>
-      &copy; <%= new Date().getFullYear() %> WanderLust Private Limited
     </div>
 
     <!-- Footer Links -->
@@ -31,6 +45,131 @@
       <a href="/terms">Terms</a>
     </div>
 
+    <!-- Copyright -->
+    <div class="f-info-brand">
+      &copy; <%= new Date().getFullYear() %> WanderLust Private Limited.
+      All rights reserved.
+    </div>
+
   </div>
 
 </footer>
+
+<style>
+  /* =====================================
+     WANDERLUST - PROFESSIONAL FOOTER
+  ===================================== */
+
+  .custom-footer {
+    width: 100%;
+    background: #243B5A;
+    color: #FFFFFF;
+    margin-top: 65px;
+    padding: 45px 20px 25px;
+    border-top: 3px solid #527A9B;
+  }
+
+  .footer-container {
+    max-width: 1120px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+  }
+
+  /* BRAND */
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    color: #FFFFFF;
+  }
+
+  .footer-brand i {
+    color: #A9B8C8;
+    font-size: 30px;
+  }
+
+  .footer-tagline {
+    color: #DCE5EE;
+    font-size: 14px;
+    margin: 0;
+  }
+
+  /* SOCIAL ICONS */
+
+  .custom-footer .f-info-socials {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    margin: 5px 0;
+  }
+
+  .custom-footer .f-info-socials a {
+    color: #FFFFFF;
+    font-size: 23px;
+    transition: 0.3s ease;
+  }
+
+  .custom-footer .f-info-socials a:hover {
+    color: #A9B8C8;
+    transform: translateY(-4px);
+  }
+
+  /* FOOTER LINKS */
+
+  .custom-footer .f-info-links {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 5px 0;
+  }
+
+  .custom-footer .f-info-links a {
+    color: #DCE5EE;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s ease;
+  }
+
+  .custom-footer .f-info-links a:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+  }
+
+  /* COPYRIGHT */
+
+  .custom-footer .f-info-brand {
+    color: #C3D0DC;
+    font-size: 12px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.18);
+    width: 100%;
+  }
+
+  /* MOBILE */
+
+  @media (max-width: 576px) {
+    .custom-footer {
+      padding: 35px 15px 20px;
+    }
+
+    .footer-brand {
+      font-size: 24px;
+    }
+
+    .footer-tagline {
+      font-size: 12px;
+    }
+
+    .custom-footer .f-info-links {
+      gap: 18px;
+    }
+  }
+</style>

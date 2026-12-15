@@ -1,24 +1,345 @@
+
 <% layout('/layouts/boilerplate') -%>
 
-  <div class="row mt-3">
-    <h1 class="col-6 offset-3">SignUp on Wanderlust</h1>
-    <div class="col-8 offset-2">
-      <div class="mb-3">
-        <form action="/signup" method="POST" class="needs-validation" novalidate>
-          <label for="username" class="form-label">Username</label>
-          <input name="username" id="username" type="text" class="form-control" required />
-          <div class="valid-feedback">Looks good!</div>
+<style>
+  .signup-container {
+    max-width: 480px;
+    margin: 45px auto;
+    padding: 35px;
+    background: #FFFFFF;
+    border: 1px solid #E1E7ED;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(36, 59, 90, 0.08);
+  }
 
-          <div class="mb-3">
-              <label for="email" class="form-label">Email</label>
-              <input name="email" id="email" type="email" class="form-control" required />
-          </div>
-          <div class="mb-3">
-              <label for="password" class="form-label">Password</label>
-              <input name="password" id="password" type="password" class="form-control" required />
-              <div class="valid-feedback">Looks good!</div>
-          </div>
-          <button class="btn btn-success">SignUp</button>
-          </form>
+  .signup-title {
+    color: #243B5A;
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .signup-subtitle {
+    color: #718096;
+    text-align: center;
+    margin-bottom: 28px;
+    font-size: 14px;
+  }
+
+  .signup-container .form-label {
+    color: #243B5A;
+    font-weight: 600;
+  }
+
+  .signup-container .form-control {
+    padding: 11px 13px;
+    border: 1px solid #CBD5DF;
+    border-radius: 7px;
+  }
+
+  .signup-container .form-control:focus {
+    border-color: #527A9B;
+    box-shadow: 0 0 0 3px rgba(82, 122, 155, 0.15);
+  }
+
+  .password-wrapper {
+    position: relative;
+  }
+
+  .password-wrapper .form-control {
+    padding-right: 75px;
+  }
+
+  .toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #527A9B;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .password-hint {
+    font-size: 12px;
+    color: #718096;
+    margin-top: 7px;
+  }
+
+  .strength-track {
+    height: 5px;
+    background: #E1E7ED;
+    border-radius: 10px;
+    margin-top: 10px;
+    overflow: hidden;
+  }
+
+  .strength-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 10px;
+    transition: width 0.2s ease, background-color 0.2s ease;
+  }
+
+  .strength-text {
+    font-size: 12px;
+    margin-top: 5px;
+    color: #718096;
+  }
+
+  .signup-btn {
+    width: 100%;
+    padding: 12px;
+    background: #243B5A;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+  }
+
+  .signup-btn:hover {
+    background: #527A9B;
+    color: #FFFFFF;
+  }
+
+  .login-link {
+    text-align: center;
+    margin-top: 22px;
+    color: #718096;
+    font-size: 14px;
+  }
+
+  .login-link a {
+    color: #527A9B;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .login-link a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 576px) {
+    .signup-container {
+      margin: 25px 15px;
+      padding: 25px 20px;
+    }
+  }
+</style>
+
+<div class="container">
+  <div class="signup-container">
+
+    <h1 class="signup-title">Create Your Account</h1>
+    <p class="signup-subtitle">
+      Join WanderLust and start exploring new places.
+    </p>
+
+    <form action="/signup" method="POST" class="needs-validation" novalidate>
+
+      <!-- Username -->
+      <div class="mb-3">
+        <label for="username" class="form-label">Username</label>
+        <input
+          name="username"
+          id="username"
+          type="text"
+          class="form-control"
+          minlength="3"
+          required
+          autocomplete="username"
+          placeholder="Enter your username"
+        />
+        <div class="invalid-feedback">
+          Please enter a username with at least 3 characters.
+        </div>
       </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label for="email" class="form-label">Email Address</label>
+        <input
+          name="email"
+          id="email"
+          type="email"
+          class="form-control"
+          required
+          autocomplete="email"
+          placeholder="Enter your email"
+        />
+        <div class="invalid-feedback">
+          Please enter a valid email address.
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+
+        <div class="password-wrapper">
+          <input
+            name="password"
+            id="password"
+            type="password"
+            class="form-control"
+            minlength="8"
+            required
+            autocomplete="new-password"
+            placeholder="Create a password"
+          />
+
+          <button
+            type="button"
+            class="toggle-password"
+            onclick="togglePassword('password', this)"
+          >
+            Show
+          </button>
+        </div>
+
+        <div class="password-hint">
+          Use at least 8 characters, including a letter and a number.
+        </div>
+
+        <div class="strength-track">
+          <div class="strength-fill" id="strengthFill"></div>
+        </div>
+
+        <div class="strength-text" id="strengthText">
+          Password strength
+        </div>
+
+        <div class="invalid-feedback">
+          Please enter a password with at least 8 characters.
+        </div>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="mb-4">
+        <label for="confirmPassword" class="form-label">
+          Confirm Password
+        </label>
+
+        <div class="password-wrapper">
+          <input
+          name="confirmPassword"
+            id="confirmPassword"
+            type="password"
+            class="form-control"
+            required
+            autocomplete="new-password"
+            placeholder="Re-enter your password"
+          />
+
+          <button
+            type="button"
+            class="toggle-password"
+            onclick="togglePassword('confirmPassword', this)"
+          >
+            Show
+          </button>
+        </div>
+
+        <div class="invalid-feedback">
+          Please enter the same password again.
+        </div>
+      </div>
+
+      <button type="submit" class="btn signup-btn">
+        Create Account
+      </button>
+
+    </form>
+
+    <div class="login-link">
+      Already have an account?
+      <a href="/login">Login here</a>
     </div>
+
+  </div>
+</div>
+
+<script>
+  // Show or hide password fields.
+  function togglePassword(inputId, button) {
+    const input = document.getElementById(inputId);
+
+    if (input.type === "password") {
+      input.type = "text";
+      button.innerText = "Hide";
+    } else {
+      input.type = "password";
+      button.innerText = "Show";
+    }
+  }
+
+  // Calculate password strength while typing.
+  const passwordInput = document.getElementById("password");
+  const strengthFill = document.getElementById("strengthFill");
+  const strengthText = document.getElementById("strengthText");
+
+  passwordInput.addEventListener("input", function () {
+    const password = passwordInput.value;
+    let score = 0;
+
+    if (password.length >= 8) score++;
+    if (/[A-Z]/.test(password)) score++;
+    if (/[a-z]/.test(password)) score++;
+    if (/[0-9]/.test(password)) score++;
+    if (/[^A-Za-z0-9]/.test(password)) score++;
+
+    const levels = [
+      { width: "0%", text: "Password strength", color: "#E1E7ED" },
+      { width: "20%", text: "Very weak", color: "#B85C72" },
+      { width: "40%", text: "Weak", color: "#B85C72" },
+      { width: "60%", text: "Medium", color: "#D69B45" },
+      { width: "80%", text: "Strong", color: "#527A9B" },
+      { width: "100%", text: "Very strong", color: "#243B5A" }
+    ];
+
+    const level = levels[score];
+
+    strengthFill.style.width = level.width;
+    strengthFill.style.backgroundColor = level.color;
+    strengthText.innerText = level.text;
+
+    // Recheck confirmation if the original password changes.
+    document.getElementById("confirmPassword").dispatchEvent(
+      new Event("input")
+    );
+  });
+
+  // Check whether both passwords match.
+  const confirmPassword = document.getElementById("confirmPassword");
+
+  confirmPassword.addEventListener("input", function () {
+    if (confirmPassword.value === passwordInput.value) {
+      confirmPassword.setCustomValidity("");
+    } else {
+      confirmPassword.setCustomValidity("Passwords do not match");
+    }
+  });
+
+  // Bootstrap form validation.
+  const signupForm = document.querySelector(".needs-validation");
+
+  signupForm.addEventListener("submit", function (event) {
+    confirmPassword.setCustomValidity(
+      confirmPassword.value === passwordInput.value
+        ? ""
+        : "Passwords do not match"
+    );
+
+    if (!signupForm.checkValidity()) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+
+    signupForm.classList.add("was-validated");
+  });
+</script>

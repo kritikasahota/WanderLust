@@ -17,6 +17,21 @@ const userSchema = new Schema({
 
         // Every registered user must provide an email.
         required: true
+    },
+
+    // PASSWORD RESET TOKEN
+    // Stores a temporary token generated when a user requests
+    // a password reset.
+    resetPasswordToken: {
+        type: String,
+        default: null
+    },
+
+    // PASSWORD RESET EXPIRY
+    // Stores the date and time until which the reset token is valid.
+    resetPasswordExpires: {
+        type: Date,
+        default: null
     }
 });
 

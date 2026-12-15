@@ -1,179 +1,542 @@
 <% layout('/layouts/boilerplate') -%>
+<style>
+/* =========================================
+   WANDERLUST - SHOW LISTING PAGE
+   Theme: Navy Blue + Steel Blue + Cool Grey
+========================================= */
 
-  <style>
-    /* Main listing details container */
-    .show-container {
-      max-width: 1050px;
-      margin: 35px auto;
-      padding: 0 15px;
-    }
+:root {
+  --primary: #243B5A;
+  --primary-dark: #192D47;
+  --steel: #527A9B;
+  --slate: #A9B8C8;
+  --page-bg: #F1F4F7;
+  --card-bg: #FFFFFF;
+  --text-dark: #343F50;
+  --text-muted: #788697;
+  --border: #E1E7ED;
+}
 
-    .show-heading {
-      font-size: 28px;
-      font-weight: 750;
-      color: #222;
-      margin-bottom: 8px;
-    }
+/* PAGE BACKGROUND */
 
-    .show-location {
-      color: #777;
-      margin-bottom: 22px;
-    }
+body {
+  background-color: var(--page-bg);
+  color: var(--text-dark);
+}
 
-    /* Listing image */
-    .show-image {
-      width: 100%;
-      max-width: 650px;
-      height: 300px;
-      object-fit: cover;
-      border-radius: 18px;
-      display: block;
-      margin: 0 auto;
-    }
+.show-container {
+  max-width: 1120px;
+  margin: 40px auto;
+  padding: 35px;
+  background: var(--card-bg);
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(36, 59, 90, 0.06);
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
 
-    /* Listing information */
-    .listing-details {
-      padding: 25px 0;
-      border-bottom: 1px solid #eee;
-    }
+/* LISTING HEADER */
 
-    .listing-owner {
-      font-size: 17px;
-      font-weight: 650;
-      color: #333;
-    }
+.show-heading {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: -0.7px;
+  margin-bottom: 10px;
+}
 
-    .listing-description {
-      color: #666;
-      line-height: 1.8;
-      margin-top: 15px;
-    }
+.show-location {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 15px;
+}
 
-    .listing-price {
-      font-size: 22px;
-      font-weight: 750;
-      color: #222;
-    }
+.show-location i {
+  color: var(--steel);
+}
 
-    .listing-location {
-      color: #666;
-      margin-bottom: 8px;
-    }
+/* PROPERTY TYPE */
 
-    /* Edit and Delete buttons */
-    .show-actions {
-      display: flex;
-      gap: 12px;
-      margin: 20px 0 30px;
-    }
+.property-type {
+  display: inline-block;
+  background: #EAF0F5;
+  color: var(--primary);
+  padding: 8px 17px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 10px 0 20px;
+}
 
-    .edit-btn {
-      background-color: #fe424d;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      padding: 9px 25px;
-    }
+/* IMAGE GALLERY */
 
-    .edit-btn:hover {
-      background-color: #e73540;
-      color: white;
-    }
+.gallery-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 190px 190px;
+  gap: 12px;
+  margin: 25px 0 35px;
+  border-radius: 16px;
+  overflow: hidden;
+}
 
-    .delete-btn {
-      background-color: #333;
-      color: white;
-      border-radius: 8px;
-      padding: 9px 25px;
-    }
+.gallery-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
 
-    .delete-btn:hover {
-      background-color: #111;
-      color: white;
-    }
+.gallery-image:first-child {
+  grid-row: span 2;
+}
 
-    /* Review section */
-    .review-section {
-      margin-top: 35px;
-    }
+.gallery-image:hover {
+  filter: brightness(0.9);
+  transform: scale(1.02);
+}
 
-    .section-heading {
-      font-size: 23px;
-      font-weight: 700;
-      margin-bottom: 20px;
-    }
+/* LISTING INFORMATION */
 
-    .review-form {
-      background-color: #fafafa;
-      padding: 22px;
-      border: 1px solid #eee;
-      border-radius: 14px;
-      margin-bottom: 30px;
-    }
+.listing-details {
+  background: #F7F9FB;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 27px;
+  margin-bottom: 20px;
+}
 
-    .review-form textarea {
-      border-radius: 9px;
-      resize: vertical;
-    }
+.listing-owner {
+  font-size: 18px;
+  color: var(--primary);
+  font-weight: 750;
+}
 
-    .review-submit {
-      background-color: #fe424d;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      padding: 9px 22px;
-      margin-top: 15px;
-    }
+.listing-description {
+  color: #667487;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-top: 15px;
+}
 
-    .review-submit:hover {
-      background-color: #e73540;
-      color: white;
-    }
+.listing-price {
+  font-size: 28px;
+  color: var(--primary);
+  font-weight: 800;
+  margin-top: 20px;
+}
 
-    /* Individual review cards */
-    .review-card {
-      border: 1px solid #eee;
-      border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 18px;
-      transition: 0.3s ease;
-    }
+.listing-price span {
+  color: var(--text-muted) !important;
+}
 
-    .review-card:hover {
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
-      transform: translateY(-3px);
-    }
+.listing-location {
+  color: var(--text-muted);
+  font-size: 14px;
+}
 
-    .review-author {
-      font-weight: 700;
-      color: #333;
-      margin-bottom: 12px;
-    }
+/* SECTION HEADINGS */
 
-    .review-comment {
-      color: #666;
-      line-height: 1.7;
-    }
+.property-section,
+.nearby-section {
+  padding: 30px 0;
+  border-bottom: 1px solid var(--border);
+}
 
-    .review-delete {
-      border-radius: 7px;
-    }
+.property-section h3,
+.nearby-section h3,
+.section-heading {
+  color: var(--primary);
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 22px;
+}
 
-    @media(max-width: 576px) {
-      .show-heading {
-        font-size: 23px;
-      }
+.property-section h3 i,
+.nearby-section h3 i {
+  color: var(--steel) !important;
+}
 
-      .show-image {
-        height: 270px;
-      }
+/* PROPERTY HIGHLIGHTS AND AMENITIES */
 
-      .show-actions {
-        flex-wrap: wrap;
-      }
-    }
-  </style>
+.property-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: #4E5B6B;
+  font-size: 14px;
+  transition: 0.25s ease;
+}
 
+.property-feature:hover {
+  border-color: var(--steel);
+  background: #F7FAFC;
+  transform: translateY(-2px);
+}
+
+.property-feature i {
+  color: var(--steel) !important;
+  font-size: 18px;
+  width: 22px;
+}
+
+/* NEARBY ATTRACTIONS */
+
+.nearby-section > p {
+  color: var(--text-muted);
+}
+
+.nearby-card {
+  height: 100%;
+  padding: 20px;
+  margin-bottom: 15px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: 0.25s ease;
+}
+
+.nearby-card:hover {
+  border-color: var(--steel);
+  box-shadow: 0 8px 22px rgba(36, 59, 90, 0.08);
+  transform: translateY(-3px);
+}
+
+.nearby-card h5 {
+  color: var(--primary);
+  font-size: 16px;
+  font-weight: 750;
+  margin-bottom: 12px;
+}
+
+.nearby-card h5 i {
+  color: var(--steel) !important;
+}
+
+.nearby-distance {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.nearby-directions {
+  color: var(--steel);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.nearby-directions:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+/* EDIT AND DELETE BUTTONS */
+
+.show-actions {
+  display: flex;
+  gap: 12px;
+  margin: 28px 0;
+}
+
+.edit-btn,
+.review-submit {
+  background: var(--primary);
+  color: #FFFFFF;
+  border: 1px solid var(--primary);
+  border-radius: 9px;
+  padding: 11px 22px;
+  font-weight: 650;
+  transition: 0.25s ease;
+}
+
+.edit-btn:hover,
+.review-submit:hover {
+  background: var(--steel);
+  border-color: var(--steel);
+  color: #FFFFFF;
+}
+
+.delete-btn {
+  background: #FFFFFF;
+  color: #A34F5D;
+  border: 1px solid #E6C9CE;
+  border-radius: 9px;
+  padding: 11px 22px;
+  transition: 0.25s ease;
+}
+
+.delete-btn:hover {
+  background: #A34F5D;
+  border-color: #A34F5D;
+  color: #FFFFFF;
+}
+
+/* REVIEW SECTION */
+
+.review-section {
+  margin-top: 40px;
+}
+
+.review-section hr {
+  border-color: var(--border);
+  margin-bottom: 30px;
+}
+
+.review-form {
+  background: #F7F9FB;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 25px;
+  margin-bottom: 30px;
+}
+
+.review-form textarea {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 12px;
+  resize: vertical;
+}
+
+.review-form textarea:focus {
+  border-color: var(--steel);
+  box-shadow: 0 0 0 3px rgba(82, 122, 155, 0.12);
+}
+
+.review-form .form-label {
+  color: var(--primary);
+}
+
+/* REVIEW CARDS */
+
+.review-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 18px;
+  transition: 0.25s ease;
+}
+
+.review-card:hover {
+  border-color: var(--slate);
+  box-shadow: 0 7px 20px rgba(36, 59, 90, 0.06);
+  transform: translateY(-2px);
+}
+
+.review-author {
+  color: var(--primary);
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.review-author i {
+  color: var(--steel);
+}
+
+.review-comment {
+  color: #667487;
+  line-height: 1.8;
+}
+
+.review-delete {
+  border-radius: 7px;
+}
+
+/* LOGIN LINK */
+
+.review-section a {
+  color: var(--steel);
+}
+
+.review-section a:hover {
+  color: var(--primary);
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+  .show-container {
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 15px;
+  }
+
+  .show-heading {
+    font-size: 25px;
+  }
+
+  .gallery-container {
+    grid-template-rows: 150px 110px;
+    gap: 8px;
+  }
+
+  .listing-details,
+  .review-form {
+    padding: 18px;
+  }
+
+  .property-section h3,
+  .nearby-section h3,
+  .section-heading {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 576px) {
+  .show-container {
+    padding: 15px;
+  }
+
+  .gallery-container {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 160px 100px;
+  }
+
+  .gallery-image:first-child {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+
+  .show-actions {
+    flex-direction: column;
+  }
+
+  .show-actions form,
+  .show-actions a {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   COMPACT SHOW LISTING PAGE
+========================================= */
+
+/* Reduce the overall content width */
+.show-container {
+  max-width: 1000px;
+  padding: 28px;
+  margin: 28px auto;
+  border-radius: 16px;
+}
+
+/* Smaller listing heading */
+.show-heading {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+/* Compact image gallery */
+.gallery-container {
+  grid-template-rows: 160px 160px;
+  gap: 10px;
+  margin: 20px 0 26px;
+  border-radius: 13px;
+}
+
+/* Better layout when listing has only one image */
+.gallery-container:has(.gallery-image:only-child) {
+  grid-template-columns: minmax(0, 650px);
+  grid-template-rows: 300px;
+  justify-content: center;
+}
+
+.gallery-container .gallery-image:only-child {
+  grid-row: auto;
+  border-radius: 12px;
+}
+
+/* Reduce listing information spacing */
+.listing-details {
+  padding: 22px;
+  margin-bottom: 16px;
+}
+
+.listing-owner {
+  font-size: 16px;
+}
+
+.listing-description {
+  font-size: 14px;
+  line-height: 1.7;
+  margin-top: 10px;
+}
+
+.listing-price {
+  font-size: 24px;
+  margin-top: 14px;
+}
+
+/* Compact section spacing */
+.property-section,
+.nearby-section {
+  padding: 24px 0;
+}
+
+.property-section h3,
+.nearby-section h3,
+.section-heading {
+  font-size: 20px;
+  margin-bottom: 17px;
+}
+
+/* Smaller feature cards */
+.property-feature {
+  padding: 13px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+/* Nearby cards */
+.nearby-card {
+  padding: 16px;
+}
+
+/* Review section */
+.review-section {
+  margin-top: 30px;
+}
+
+.review-form {
+  padding: 20px;
+}
+
+.review-card {
+  padding: 18px;
+}
+
+/* Compact desktop spacing */
+@media (min-width: 769px) {
+  .show-container {
+    width: calc(100% - 60px);
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .show-container {
+    width: calc(100% - 24px);
+    padding: 18px;
+    margin: 16px auto;
+  }
+
+  .gallery-container:has(.gallery-image:only-child) {
+    grid-template-columns: 1fr;
+    grid-template-rows: 240px;
+  }
+
+  .show-heading {
+    font-size: 24px;
+  }
+}
+
+</style>
   <div class="show-container">
 
     <!-- LISTING DETAILS -->
@@ -187,8 +550,48 @@
       <%= listing.location %>, <%= listing.country %>
     </p>
 
-    <!-- Listing Image -->
-    <img src="<%= listing.image.url %>" class="show-image" alt="<%= listing.title %>">
+
+<!-- Display property type -->
+<% if (listing.propertyType) { %>
+  <span class="property-type">
+    <i class="fa-solid fa-house"></i>
+    <%= listing.propertyType %>
+  </span>
+<% } %>
+
+
+   
+<!-- PROPERTY IMAGE GALLERY -->
+
+<%
+  // Use the multiple images if available.
+  // Otherwise, fall back to the old single image.
+  const galleryImages =
+    listing.images && listing.images.length > 0
+      ? listing.images
+      : listing.image && listing.image.url
+        ? [listing.image]
+        : [];
+%>
+
+<% if (galleryImages.length > 0) { %>
+
+  <div class="gallery-container">
+
+    <% for (let img of galleryImages) { %>
+
+      <img
+        src="<%= img.url %>"
+        class="gallery-image"
+        alt="<%= listing.title %>"
+      >
+
+    <% } %>
+
+  </div>
+
+<% } %>
+
 
     <!-- Listing Information -->
     <div class="listing-details">
@@ -216,6 +619,62 @@
 
     </div>
 
+
+<!-- PROPERTY HIGHLIGHTS -->
+<% if (listing.highlights && listing.highlights.length > 0) { %>
+
+  <div class="property-section">
+
+    <h3>
+      <i class="fa-solid fa-star" style="color:#fe424d;"></i>
+      What makes this place special?
+    </h3>
+
+    <div class="row">
+      <% for (let highlight of listing.highlights) { %>
+
+        <div class="col-md-6">
+          <div class="property-feature">
+            <i class="fa-solid fa-circle-check"></i>
+            <span><%= highlight %></span>
+          </div>
+        </div>
+
+      <% } %>
+    </div>
+
+  </div>
+
+<% } %>
+
+
+<!-- PROPERTY AMENITIES -->
+<% if (listing.amenities && listing.amenities.length > 0) { %>
+
+  <div class="property-section">
+
+    <h3>
+      <i class="fa-solid fa-list-check" style="color:#fe424d;"></i>
+      What this place offers
+    </h3>
+
+    <div class="row">
+      <% for (let amenity of listing.amenities) { %>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="property-feature">
+            <i class="fa-solid fa-check"></i>
+            <span><%= amenity %></span>
+          </div>
+        </div>
+
+      <% } %>
+    </div>
+
+  </div>
+
+<% } %>
+
     <!-- EDIT AND DELETE BUTTONS -->
     <!-- Only the listing owner can see these buttons -->
 
@@ -236,6 +695,68 @@
       </div>
 
       <% } %>
+
+
+<!-- ========================================
+     NEARBY ATTRACTIONS
+======================================== -->
+
+<% if (nearbyPlaces && nearbyPlaces.length > 0) { %>
+
+  <div class="nearby-section">
+
+    <h3>
+      <i class="fa-solid fa-location-dot" style="color:#fe424d;"></i>
+      Nearby Attractions
+    </h3>
+
+    <p class="text-muted">
+      Explore interesting places around this property.
+    </p>
+
+    <div class="row">
+
+      <% for (let place of nearbyPlaces) { %>
+
+        <div class="col-md-6 col-lg-4">
+
+          <div class="nearby-card">
+
+            <h5>
+              <i class="fa-solid fa-map-pin" style="color:#fe424d;"></i>
+              <%= place.name %>
+            </h5>
+
+            <p class="nearby-distance">
+              <i class="fa-solid fa-route"></i>
+
+              <%= place.distance < 1
+                ? Math.round(place.distance * 1000) + " metres away"
+                : place.distance.toFixed(2) + " km away" %>
+            </p>
+
+            <a
+              href="https://www.google.com/maps/dir/?api=1&destination=<%= place.latitude %>,<%= place.longitude %>"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="nearby-directions">
+
+              <i class="fa-solid fa-diamond-turn-right"></i>
+              Get Directions
+
+            </a>
+
+          </div>
+
+        </div>
+
+      <% } %>
+
+    </div>
+
+  </div>
+
+<% } %>
 
         <!-- REVIEW SECTION -->
 

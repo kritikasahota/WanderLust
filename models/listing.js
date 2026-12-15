@@ -33,6 +33,17 @@ const listingSchema = new Schema({
     filename: String,
   },
 
+
+  // MULTIPLE PROPERTY IMAGES
+  // Stores multiple images uploaded for one listing.
+  // Each image contains its Cloudinary URL and filename.
+  images: [
+    {
+      url: String,
+      filename: String,
+    },
+  ],
+
   // Stores the property price as a number.
   price: Number,
 
@@ -41,6 +52,44 @@ const listingSchema = new Schema({
 
   // Stores the property's country.
   country: String,
+
+  // GEOGRAPHICAL COORDINATES
+// Stores the property's geographical location.
+geometry: {
+  type: {
+    type: String,
+    enum: ["Point"],
+    default: "Point",
+  },
+  coordinates: {
+    type: [Number],
+    default: undefined,
+  },
+},
+
+
+  // PROPERTY TYPE
+  // Stores the category of accommodation.
+  propertyType: {
+    type: String,
+    default: "Other",
+  },
+
+  // AMENITIES
+  // Stores facilities available at the property.
+  // A listing can have multiple amenities.
+  amenities: {
+    type: [String],
+    default: [],
+  },
+
+  // PROPERTY HIGHLIGHTS
+  // Stores special features that make the property unique.
+  highlights: {
+    type: [String],
+    default: [],
+  },
+
 
   // ----------------------------------------------------------
   // REVIEWS FIELD - LISTING AND REVIEW RELATIONSHIP

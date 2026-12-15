@@ -1,45 +1,408 @@
+
 <% layout('/layouts/boilerplate') -%>
 
-  <div class="row mt-3">
-    <div class="col-8 offset-2">
-      <!-- </br></br> -->
-      <h3>Create a New Listing</h3>
-      <br>
-      <form method="POST" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
-        <div class="mb-3">
-          <div class="mb-3">
-            <label for="title" class="form-label">Title</label>
-            <input name="listing[title]" placeholder="Add a catchy title" type="text" class="form-control" required />
-            <div class="valid-feedback">Title looks good!</div>
-          </div>
-          <div class="mb-3">
-            <label for="description" class="form-label">Description</label>
-            <textarea name="listing[description]" placeholder="Enter description" class="form-control"
-              required></textarea>
-            <div class="invalid-feedback">Please enter a short description</div>
-          </div>
-          <div class="mb-3">
-            <label for="image" class="form-label">Upload Listing Image</label>
-            <input name="listing[image]" type="file" class="form-control" />
-          </div>
-          <div class="row">
-            <div class="mb-3 col-md-4">
-              <label for="price" class="form-label">Price</label>
-              <input name="listing[price]" placeholder="1200" class="form-control" required />
-              <div class="invalid-feedback">Price should be valid</div>
-            </div>
-            <div class="mb-3 col-md-8">
-              <label for="country" class="form-label">Country</label>
-              <input name="listing[country]" placeholder="India" type="text" class="form-control" required />
-              <div class="invalid-feedback">Country should be valid</div>
-            </div>
-          </div>
-          <div class="mb-3">
-            <label for="location" class="form-label">Location</label>
-            <input name="listing[location]" placeholder="Jaipur, Rajasthan" type="text" class="form-control" required />
-            <div class="invalid-feedback">Location should be valid</div>
-          </div>
-          <button class="btn btn-dark add-btn mt-3">Add Listing</button>
-      </form>
+<style>
+  /* =====================================
+     WANDERLUST - CREATE LISTING FORM
+  ===================================== */
+
+  :root {
+    --primary: #243B5A;
+    --steel: #527A9B;
+    --background: #F1F4F7;
+    --border: #E1E7ED;
+    --muted: #788697;
+  }
+
+  .create-listing-container {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 35px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    box-shadow: 0 8px 28px rgba(36, 59, 90, 0.06);
+  }
+
+  .form-heading {
+    color: var(--primary);
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .form-subheading {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 28px;
+  }
+
+  /* SECTION HEADINGS */
+
+  .form-section-title {
+    color: var(--primary);
+    font-size: 18px;
+    font-weight: 750;
+    margin-bottom: 8px;
+  }
+
+  .form-section-description {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+
+  /* LABELS */
+
+  .create-listing-container .form-label {
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 650;
+    margin-bottom: 8px;
+  }
+
+  /* INPUTS */
+
+  .create-listing-container .form-control,
+  .create-listing-container .form-select {
+    min-height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 14px;
+    color: #343F50;
+    background-color: #FFFFFF;
+  }
+
+  .create-listing-container textarea.form-control {
+    min-height: auto;
+  }
+
+  .create-listing-container .form-control:focus,
+  .create-listing-container .form-select:focus {
+    border-color: var(--steel);
+    box-shadow: 0 0 0 3px rgba(82, 122, 155, 0.12);
+  }
+
+  .create-listing-container .form-control::placeholder {
+    color: #A0AAB6;
+  }
+
+  .create-listing-container .form-text {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 8px;
+  }
+
+  /* FILE INPUT */
+
+  .create-listing-container input[type="file"] {
+    padding: 9px;
+  }
+
+  /* CHECKBOXES */
+
+  .create-listing-container .form-check {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 10px 12px 10px 34px;
+    background: #F7F9FB;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    transition: 0.2s ease;
+  }
+
+  .create-listing-container .form-check:hover {
+    border-color: var(--steel);
+    background: #F0F5F9;
+  }
+
+  .create-listing-container .form-check-input {
+    cursor: pointer;
+    margin-top: 0;
+    margin-left: -22px;
+  }
+
+  .create-listing-container .form-check-input:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+  }
+
+  .create-listing-container .form-check-label {
+    color: #4E5B6B;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  /* DIVIDERS */
+
+  .create-listing-container hr {
+    border-color: var(--border);
+    margin: 28px 0;
+    opacity: 1;
+  }
+
+  /* SUBMIT BUTTON */
+
+  .create-listing-container .add-btn {
+    background: var(--primary);
+    color: #FFFFFF;
+    border: 1px solid var(--primary);
+    border-radius: 9px;
+    padding: 12px 28px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.25s ease;
+  }
+
+  .create-listing-container .add-btn:hover {
+    background: var(--steel);
+    border-color: var(--steel);
+    transform: translateY(-2px);
+  }
+
+  /* MOBILE */
+
+  @media (max-width: 768px) {
+    .create-listing-container {
+      margin: 22px 12px;
+      padding: 23px 18px;
+    }
+
+    .form-heading {
+      font-size: 23px;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .create-listing-container {
+      padding: 20px 15px;
+    }
+
+    .create-listing-container .add-btn {
+      width: 100%;
+    }
+  }
+</style>
+
+<div class="container create-listing-container">
+
+  <!-- FORM HEADING -->
+
+  <h3 class="form-heading">Create a New Listing</h3>
+
+  <p class="form-subheading">
+    Share your property with travellers and help them discover their next stay.
+  </p>
+
+  <form method="POST"
+    action="/listings"
+    novalidate
+    class="needs-validation"
+    enctype="multipart/form-data">
+
+    <!-- BASIC DETAILS -->
+
+    <div class="mb-3">
+      <label class="form-label">Title</label>
+
+      <input name="listing[title]"
+        placeholder="Add a catchy title"
+        type="text"
+        class="form-control"
+        required>
+
+      <div class="invalid-feedback">Please enter a title.</div>
     </div>
-  </div>
+
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+
+      <textarea name="listing[description]"
+        placeholder="Describe your property..."
+        class="form-control"
+        rows="4"
+        required></textarea>
+
+      <div class="invalid-feedback">Please enter a description.</div>
+    </div>
+
+    <!-- MULTIPLE PROPERTY IMAGES -->
+
+    <div class="mb-3">
+      <label class="form-label">Upload Property Images</label>
+
+      <input
+        name="listing[images]"
+        type="file"
+        class="form-control"
+        accept="image/*"
+        multiple>
+
+      <div class="form-text">
+        You can upload up to 5 images of your property.
+      </div>
+    </div>
+
+    <!-- PROPERTY TYPE -->
+
+    <div class="mb-3">
+      <label class="form-label">Property Type</label>
+
+      <select name="listing[propertyType]" class="form-select" required>
+        <option value="" disabled selected>Select property type</option>
+        <option value="Villa">Villa</option>
+        <option value="Apartment">Apartment</option>
+        <option value="House">House</option>
+        <option value="Cabin">Cabin</option>
+        <option value="Cottage">Cottage</option>
+        <option value="Hotel">Hotel</option>
+        <option value="Resort">Resort</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+
+    <!-- PRICE AND LOCATION -->
+
+    <div class="row">
+      <div class="mb-3 col-md-4">
+        <label class="form-label">Price per Night (₹)</label>
+
+        <input name="listing[price]"
+          type="number"
+          placeholder="1200"
+          min="0"
+          class="form-control"
+          required>
+      </div>
+
+      <div class="mb-3 col-md-8">
+        <label class="form-label">Country</label>
+
+        <input name="listing[country]"
+          placeholder="India"
+          type="text"
+          class="form-control"
+          required>
+      </div>
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label">Location</label>
+
+      <input name="listing[location]"
+        placeholder="Jaipur, Rajasthan"
+        type="text"
+        class="form-control"
+        required>
+    </div>
+
+    <hr>
+
+    <!-- AMENITIES -->
+
+    <h5 class="form-section-title">What this place offers</h5>
+
+    <p class="form-section-description">
+      Select all available amenities.
+    </p>
+
+    <div class="row g-3 mb-4">
+
+      <% let amenities = [
+        "Free Wi-Fi",
+        "Swimming Pool",
+        "Free Parking",
+        "Air Conditioning",
+        "Kitchen",
+        "TV",
+        "Mountain View",
+        "Sea View",
+        "Pet Friendly",
+        "Balcony",
+        "Garden",
+        "Beach Access"
+      ]; %>
+
+      <% for(let amenity of amenities) { %>
+
+        <div class="col-sm-6 col-md-4">
+          <div class="form-check">
+
+            <input
+              class="form-check-input"
+              type="checkbox"
+              name="listing[amenities][]"
+              value="<%= amenity %>"
+              id="amenity-<%= amenity.replace(/\W/g, '-') %>">
+
+            <label class="form-check-label"
+              for="amenity-<%= amenity.replace(/\W/g, '-') %>">
+              <%= amenity %>
+            </label>
+
+          </div>
+        </div>
+
+      <% } %>
+
+    </div>
+
+    <hr>
+
+    <!-- PROPERTY HIGHLIGHTS -->
+
+    <h5 class="form-section-title">Property Highlights</h5>
+
+    <p class="form-section-description">
+      What makes your property special?
+    </p>
+
+    <div class="row g-3 mb-4">
+
+      <% let highlights = [
+        "Beautiful Location",
+        "Peaceful Environment",
+        "Luxury Stay",
+        "Great City Views",
+        "Perfect for Families",
+        "Perfect for Couples",
+        "Close to Tourist Attractions",
+        "Unique Experience"
+      ]; %>
+
+      <% for(let highlight of highlights) { %>
+
+        <div class="col-sm-6">
+          <div class="form-check">
+
+            <input
+              class="form-check-input"
+              type="checkbox"
+              name="listing[highlights][]"
+              value="<%= highlight %>"
+              id="highlight-<%= highlight.replace(/\W/g, '-') %>">
+
+            <label class="form-check-label"
+              for="highlight-<%= highlight.replace(/\W/g, '-') %>">
+              <%= highlight %>
+            </label>
+
+          </div>
+        </div>
+
+      <% } %>
+
+    </div>
+
+    <!-- SUBMIT -->
+
+    <button type="submit" class="btn add-btn mt-3">
+      <i class="fa-solid fa-plus me-2"></i>
+      Add Listing
+    </button>
+
+  </form>
+
+</div>

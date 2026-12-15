@@ -1,145 +1,203 @@
+
 <style>
-  /* Main navbar */
   .custom-navbar {
-    background-color: #fff;
+    background: #FFFFFF;
     padding: 14px 0;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid #E1E7ED;
+    box-shadow: 0 3px 12px rgba(36, 59, 90, 0.06);
+    position: relative;
+    z-index: 1000;
   }
 
-  /* Website logo */
-  .navbar-brand {
+  .navbar-layout {
     display: flex;
     align-items: center;
-    gap: 9px;
-    color: #fe424d !important;
-    font-size: 25px;
+    justify-content: space-between;
+    gap: 30px;
+  }
+
+  .custom-navbar .navbar-brand {
+    color: #243B5A !important;
+    font-size: 26px;
     font-weight: 800;
     letter-spacing: -1px;
+    white-space: nowrap;
   }
 
   .navbar-brand i {
-    font-size: 29px;
+    color: #527A9B;
+    margin-right: 5px;
   }
 
-  /* Navigation links */
-  .custom-navbar .nav-link {
-    color: #333 !important;
-    font-size: 15px;
+  .navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .navbar-links .nav-link {
+    color: #526477 !important;
     font-weight: 600;
-    margin: 0 10px;
-    transition: 0.3s ease;
+    font-size: 15px;
+    padding: 10px 3px !important;
+    transition: 0.25s ease;
   }
 
-  .custom-navbar .nav-link:hover {
-    color: #fe424d !important;
+  .navbar-links .nav-link:hover {
+    color: #527A9B !important;
   }
 
-  /* Sign up button */
-  .signup-btn {
-    background-color: #fe424d;
-    color: white !important;
-    border-radius: 25px;
-    padding: 9px 20px !important;
-    transition: 0.3s ease;
+  .navbar-links .nav-link.active {
+    color: #243B5A !important;
+    border-bottom: 2px solid #527A9B;
   }
 
-  .signup-btn:hover {
-    background-color: #e73540;
-    color: white !important;
-    transform: translateY(-2px);
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
   }
 
-  /* Login button */
-  .login-btn {
-    border: 1px solid #ddd;
-    border-radius: 25px;
-    padding: 8px 20px !important;
+  .nav-login {
+    color: #243B5A !important;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 15px;
   }
 
-  .login-btn:hover {
-    background-color: #f7f7f7;
+  .nav-login:hover {
+    color: #527A9B !important;
   }
 
-  /* Logout button */
-  .logout-btn {
-    border: none;
-    background: transparent;
+  .nav-signup,
+  .nav-logout {
+    background: #243B5A;
+    color: #FFFFFF !important;
+    border: 1px solid #243B5A;
+    border-radius: 8px;
+    padding: 11px 21px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.25s ease;
+  }
+
+  .nav-signup:hover,
+  .nav-logout:hover {
+    background: #527A9B;
+    border-color: #527A9B;
+    color: #FFFFFF !important;
+  }
+
+  .nav-host {
+    color: #527A9B !important;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 12px;
+    white-space: nowrap;
+  }
+
+  .nav-host:hover {
+    color: #243B5A !important;
+  }
+
+  .nav-username {
+    color: #526477;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .nav-logout {
     cursor: pointer;
   }
 
-  /* Mobile navbar */
-  @media(max-width: 991px) {
-    .custom-navbar .navbar-nav {
-      padding-top: 12px;
+  @media (max-width: 991px) {
+    .navbar-layout {
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
-    .custom-navbar .nav-link {
-      margin: 5px 0;
-      display: inline-block;
+    .custom-navbar .navbar-collapse {
+      flex-basis: 100%;
+      padding-top: 15px;
     }
 
-    .signup-btn,
-    .login-btn {
-      text-align: center;
+    .navbar-links {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      margin: 0 0 12px;
+    }
+
+    .nav-actions {
+      flex-wrap: wrap;
+      padding-bottom: 10px;
     }
   }
 </style>
 
-<nav class="navbar navbar-expand-lg custom-navbar sticky-top">
-  <div class="container-fluid px-4">
+<nav class="navbar navbar-expand-lg custom-navbar">
+  <div class="container navbar-layout">
 
-    <!-- Website Logo -->
+    <!-- BRAND -->
     <a class="navbar-brand" href="/listings">
       <i class="fa-regular fa-compass"></i>
-      <span>WanderLust</span>
+      WanderLust
     </a>
 
-    <!-- Mobile Toggle Button -->
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
-      aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+    <!-- MOBILE TOGGLER -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNavAltMarkup"
+      aria-controls="navbarNavAltMarkup"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
       <span class="navbar-toggler-icon"></span>
     </button>
 
-    <!-- Navbar Links -->
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
 
-      <!-- Left Side -->
-      <div class="navbar-nav ms-4">
-        <a class="nav-link" href="/listings">Explore</a>
-      </div>
-
-      <!-- Right Side -->
-      <div class="navbar-nav ms-auto align-items-lg-center">
-
-        <a class="nav-link" href="/listings/new">
-          Airbnb your home
+      <!-- NAVIGATION -->
+      <div class="navbar-links">
+        <a class="nav-link active" href="/listings">
+          Explore
         </a>
 
-        <% if(!currUser) { %>
+        <a class="nav-link" href="/listings/new">
+          Become a Host
+        </a>
+      </div>
 
-          <a class="nav-link signup-btn" href="/signup">
-            Sign up
-          </a>
+      <!-- USER ACTIONS -->
+      <div class="nav-actions">
 
-          <a class="nav-link login-btn" href="/login">
-            Login
-          </a>
+        <% if (!currUser) { %>
 
-          <% } %>
+          <a href="/login" class="nav-login">Login</a>
 
-            <% if(currUser) { %>
+          <a href="/signup" class="nav-signup">Sign Up</a>
 
-              <form action="/logout" method="POST" class="m-0">
-                <button type="submit" class="nav-link logout-btn">
-                  Log out
-                </button>
-              </form>
+        <% } else { %>
 
-              <% } %>
+          <span class="nav-username">
+            <i class="fa-regular fa-user me-1"></i>
+            <%= currUser.username %>
+          </span>
+
+          <form method="POST" action="/logout">
+            <button type="submit" class="nav-logout">
+              Logout
+            </button>
+          </form>
+
+        <% } %>
 
       </div>
     </div>
-
   </div>
 </nav>

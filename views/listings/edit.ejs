@@ -1,49 +1,468 @@
+
 <% layout('/layouts/boilerplate') -%>
 
-  <div class="row mt-3">
-    <div class="col-8 offset-2">
-      <h3>Edit your listing</h3>
-      <form method="POST" action="/listings/<%= listing._id%>?_method=PUT" novalidate class="needs-validation"
-        enctype="multipart/form-data">
-        <div class="mb-3">
-          <label for="title" class="form-label">Title</label>
-          <input name="listing[title]" value="<%=listing.title %>" type="text" class="form-control" required />
-          <div class="valid-feedback">Title looks good!</div>
+<style>
+  /* =====================================
+     WANDERLUST - EDIT LISTING PAGE
+  ===================================== */
+
+  :root {
+    --primary: #243B5A;
+    --steel: #527A9B;
+    --border: #E1E7ED;
+    --muted: #788697;
+  }
+
+  /* FORM CONTAINER */
+
+  .row.mt-4.mb-5 > .col-lg-8 {
+    background: #FFFFFF;
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    box-shadow: 0 8px 28px rgba(36, 59, 90, 0.06);
+  }
+
+  .col-lg-8 h3 {
+    color: var(--primary);
+    font-size: 27px;
+    font-weight: 800;
+  }
+
+  /* LABELS */
+
+  .col-lg-8 .form-label {
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 650;
+    margin-bottom: 8px;
+  }
+
+  /* INPUTS */
+
+  .col-lg-8 .form-control,
+  .col-lg-8 .form-select {
+    min-height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 14px;
+    color: #343F50;
+  }
+
+  .col-lg-8 textarea.form-control {
+    min-height: auto;
+  }
+
+  .col-lg-8 .form-control:focus,
+  .col-lg-8 .form-select:focus {
+    border-color: var(--steel);
+    box-shadow: 0 0 0 3px rgba(82, 122, 155, 0.12);
+  }
+
+  .col-lg-8 .form-control::placeholder {
+    color: #A0AAB6;
+  }
+
+  /* CURRENT IMAGES */
+
+  .col-lg-8 img {
+    max-width: 100%;
+  }
+
+  .col-lg-8 .border.rounded-3 {
+    border-color: var(--border) !important;
+    background: #F7F9FB;
+    padding: 10px !important;
+    transition: 0.25s ease;
+  }
+
+  .col-lg-8 .border.rounded-3:hover {
+    border-color: var(--steel) !important;
+  }
+
+  /* IMAGE REMOVE CHECKBOX */
+
+  .col-lg-8 .text-danger {
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* CHECKBOXES */
+
+  .col-lg-8 .form-check {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 10px 12px 10px 34px;
+    background: #F7F9FB;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    transition: 0.2s ease;
+  }
+
+  .col-lg-8 .form-check:hover {
+    border-color: var(--steel);
+    background: #F0F5F9;
+  }
+
+  .col-lg-8 .form-check-input {
+    cursor: pointer;
+    margin-top: 0;
+    margin-left: -22px;
+  }
+
+  .col-lg-8 .form-check-input:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+  }
+
+  .col-lg-8 .form-check-label {
+    color: #4E5B6B;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  /* SECTION DIVIDERS */
+
+  .col-lg-8 hr {
+    border-color: var(--border);
+    margin: 28px 0;
+    opacity: 1;
+  }
+
+  .col-lg-8 h5 {
+    color: var(--primary);
+    font-size: 18px;
+    font-weight: 750;
+  }
+
+  /* HELPER TEXT */
+
+  .col-lg-8 .form-text,
+  .col-lg-8 .text-muted {
+    color: var(--muted) !important;
+    font-size: 13px;
+  }
+
+  /* SAVE BUTTON */
+
+  .col-lg-8 .edit-btn {
+    background: var(--primary);
+    color: #FFFFFF;
+    border: 1px solid var(--primary);
+    border-radius: 9px;
+    padding: 12px 28px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.25s ease;
+  }
+
+  .col-lg-8 .edit-btn:hover {
+    background: var(--steel);
+    border-color: var(--steel);
+    transform: translateY(-2px);
+  }
+
+  /* MOBILE */
+
+  @media (max-width: 768px) {
+    .row.mt-4.mb-5 > .col-lg-8 {
+      padding: 22px;
+    }
+
+    .col-lg-8 h3 {
+      font-size: 23px;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .row.mt-4.mb-5 > .col-lg-8 {
+      padding: 18px 14px;
+    }
+
+    .col-lg-8 .edit-btn {
+      width: 100%;
+    }
+  }
+</style>
+
+<div class="row mt-4 mb-5">
+  <div class="col-lg-8 offset-lg-2">
+
+    <h3 class="mb-4">Edit Your Listing</h3>
+
+    <form method="POST"
+      action="/listings/<%= listing._id %>?_method=PUT"
+      novalidate
+      class="needs-validation"
+      enctype="multipart/form-data">
+
+      <!-- BASIC DETAILS -->
+
+      <div class="mb-3">
+        <label class="form-label">Title</label>
+        <input name="listing[title]"
+          value="<%= listing.title %>"
+          class="form-control"
+          required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea name="listing[description]"
+          class="form-control"
+          rows="4"
+          required><%= listing.description %></textarea>
+      </div>
+
+      <!-- CURRENT IMAGE -->
+
+      <div class="mb-3">
+        <label class="form-label">Original Listing Image</label>
+        <div>
+          <img src="<%= listing.image.url %>"
+            alt="<%= listing.title %>"
+            style="width:180px; height:120px; object-fit:cover; border-radius:10px;">
         </div>
-        <div class="mb-3">
-          <label for="description" class="form-label">Description</label>
-          <textarea name="listing[description]" placeholder="Enter description" class="form-control" required>
-<%=listing.description %></textarea>
-          <div class="invalid-feedback">Please enter a short description</div>
-        </div>
-        <div class="mb-3">
-          <h5>Original Listing Image</h5>
-          <img src="<%= listing.image.url %>">
-        </div>
-        <div class="mb-3">
-          <label for="image" class="form-label">Upload New Image</label>
-          <input name="listing[image]" type="file" class="form-control" />
-          <div class="invalid-feedback">Image link should be valid</div>
-        </div>
-        <div class="row">
-          <div class="mb-3 col-md-4">
-            <label for="price" class="form-label">Price</label>
-            <input name="listing[price]" value="<%=listing.price %>" type="number" class="form-control" required />
-            <div class="invalid-feedback">Price should be valid</div>
+      </div>
+
+      
+
+<!-- CURRENT PROPERTY IMAGES -->
+
+<div class="mb-4">
+  <label class="form-label fw-semibold">Current Property Images</label>
+
+  <div class="row g-3">
+
+    <%
+      // Use the gallery images if available.
+      // Otherwise, use the old single image for older listings.
+      const currentImages =
+        listing.images && listing.images.length > 0
+          ? listing.images
+          : listing.image && listing.image.url
+            ? [listing.image]
+            : [];
+    %>
+
+    <% for (let i = 0; i < currentImages.length; i++) { %>
+
+      <div class="col-sm-6 col-md-4">
+
+        <div class="border rounded-3 p-2">
+
+          <img
+            src="<%= currentImages[i].url %>"
+            alt="<%= listing.title %>"
+            class="w-100 rounded-2"
+            style="height:150px; object-fit:cover;">
+
+          <div class="form-check mt-2">
+
+            <input
+              class="form-check-input"
+              type="checkbox"
+              name="deleteImages[]"
+              value="<%= currentImages[i].filename %>"
+              id="delete-image-<%= i %>">
+
+            <label
+              class="form-check-label text-danger"
+              for="delete-image-<%= i %>">
+              <i class="fa-solid fa-trash"></i> Remove this image
+            </label>
+
           </div>
-          <div class="mb-3 col-md-8">
-            <label for="country" class="form-label">Country</label>
-            <input name="listing[country]" value="<%=listing.country %>" type="text" class="form-control" required />
-            <div class="invalid-feedback">Country should be valid</div>
-          </div>
+
         </div>
-        <div class="mb-3">
-          <label for="location" class="form-label">Location</label>
-          <input name="listing[location]" value="<%=listing.location %>" type="text" class="form-control" required />
-          <div class="invalid-feedback">Location should be valid</div>
-        </div>
-        <button class="btn btn-dark edit-btn mt-3">Edit</button>
-      </form>
-    </div>
+
+      </div>
+
+    <% } %>
+
   </div>
-  <script src="/js/script.js"></script>
+</div>
+
+<!-- UPLOAD ADDITIONAL IMAGES -->
+
+<div class="mb-3">
+  <label class="form-label fw-semibold">Upload New Property Images</label>
+
+  <input
+    name="listing[images]"
+    type="file"
+    class="form-control"
+    accept="image/*"
+    multiple>
+
+  <div class="form-text">
+    Select up to 5 new images. You can also remove existing images above.
+  </div>
+</div>
+
+<!-- UPLOAD ADDITIONAL IMAGES -->
+
+<div class="mb-3">
+  <label class="form-label fw-semibold">Upload New Property Images</label>
+
+  <input
+    name="listing[images]"
+    type="file"
+    class="form-control"
+    accept="image/*"
+    multiple>
+
+  <div class="form-text">
+    Select up to 5 additional images. Existing images will be retained.
+  </div>
+</div>
+
+      <!-- PROPERTY TYPE -->
+
+      <div class="mb-3">
+        <label class="form-label">Property Type</label>
+
+        <select name="listing[propertyType]" class="form-select">
+          <% let propertyTypes = [
+            "Villa", "Apartment", "House", "Cabin",
+            "Cottage", "Hotel", "Resort", "Other"
+          ]; %>
+
+          <% for(let type of propertyTypes) { %>
+            <option value="<%= type %>"
+              <%= (listing.propertyType || "Other") === type ? "selected" : "" %>>
+              <%= type %>
+            </option>
+          <% } %>
+        </select>
+      </div>
+
+      <!-- PRICE AND LOCATION -->
+
+      <div class="row">
+        <div class="mb-3 col-md-4">
+          <label class="form-label">Price per Night (₹)</label>
+          <input name="listing[price]"
+            value="<%= listing.price %>"
+            type="number"
+            min="0"
+            class="form-control"
+            required>
+        </div>
+
+        <div class="mb-3 col-md-8">
+          <label class="form-label">Country</label>
+          <input name="listing[country]"
+            value="<%= listing.country %>"
+            class="form-control"
+            required>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label">Location</label>
+        <input name="listing[location]"
+          value="<%= listing.location %>"
+          class="form-control"
+          required>
+      </div>
+
+      <hr>
+
+      <!-- AMENITIES -->
+
+      <h5 class="mb-3">What this place offers</h5>
+
+      <% let amenities = [
+        "Free Wi-Fi",
+        "Swimming Pool",
+        "Free Parking",
+        "Air Conditioning",
+        "Kitchen",
+        "TV",
+        "Mountain View",
+        "Sea View",
+        "Pet Friendly",
+        "Balcony",
+        "Garden",
+        "Beach Access"
+      ]; %>
+
+      <div class="row g-3 mb-4">
+
+        <% for(let amenity of amenities) { %>
+          <div class="col-sm-6 col-md-4">
+            <div class="form-check">
+
+              <input
+                class="form-check-input"
+                type="checkbox"
+                name="listing[amenities][]"
+                value="<%= amenity %>"
+                id="amenity-<%= amenity.replace(/\W/g, '-') %>"
+                <%= listing.amenities && listing.amenities.includes(amenity) ? "checked" : "" %>>
+
+              <label class="form-check-label"
+                for="amenity-<%= amenity.replace(/\W/g, '-') %>">
+                <%= amenity %>
+              </label>
+
+            </div>
+          </div>
+        <% } %>
+
+      </div>
+
+      <hr>
+
+      <!-- HIGHLIGHTS -->
+
+      <h5 class="mb-3">Property Highlights</h5>
+
+      <% let highlights = [
+        "Beautiful Location",
+        "Peaceful Environment",
+        "Luxury Stay",
+        "Great City Views",
+        "Perfect for Families",
+        "Perfect for Couples",
+        "Close to Tourist Attractions",
+        "Unique Experience"
+      ]; %>
+
+      <div class="row g-3 mb-4">
+
+        <% for(let highlight of highlights) { %>
+          <div class="col-sm-6">
+            <div class="form-check">
+
+              <input
+                class="form-check-input"
+                type="checkbox"
+                name="listing[highlights][]"
+                value="<%= highlight %>"
+                id="highlight-<%= highlight.replace(/\W/g, '-') %>"
+                <%= listing.highlights && listing.highlights.includes(highlight) ? "checked" : "" %>>
+
+              <label class="form-check-label"
+                for="highlight-<%= highlight.replace(/\W/g, '-') %>">
+                <%= highlight %>
+              </label>
+
+            </div>
+          </div>
+        <% } %>
+
+      </div>
+
+      <button class="btn btn-dark edit-btn mt-3">
+        Save Changes
+      </button>
+
+    </form>
+  </div>
+</div>
+
+<script src="/js/script.js"></script>

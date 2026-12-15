@@ -58,11 +58,9 @@ router
   .post(
     isLoggedIn, // Only authenticated users can create listings.
 
-    // Processes the uploaded image.
-    // "listing[image]" is the name attribute of the file input.
-    // single() handles one uploaded file.
-    // The uploaded file becomes available through req.file.
-    upload.single("listing[image]"),
+    // Accept up to 5 images for a new listing.
+    // The uploaded files will be available in req.files.
+    upload.array("listing[images]", 5),
     validateListing, // Validates submitted listing data using Joi.
 
     // Creates and saves the listing in MongoDB.
@@ -104,8 +102,8 @@ router
   .put(
     isLoggedIn, // User must be authenticated.
     isOwner, // Only the listing owner can update it.
-    // Processes a newly uploaded image, if provided.
-    upload.single("listing[image]"),
+    // Accept up to 5 new images when editing a listing.
+upload.array("listing[images]", 5),
     validateListing, // Validates updated listing data.
     // Updates the listing in MongoDB.
     wrapAsync(listingController.updateListing),

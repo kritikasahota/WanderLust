@@ -1,6 +1,7 @@
-
 const Listing = require("../models/listing.js");
-
+const { cloudinary } = require("../cloudConfig.js");
+const geocode = require("../utils/geocode.js");
+const fetchNearbyPlaces = require("../utils/nearbyPlaces.js");
 // ============================================================
 // 1. INDEX - DISPLAY ALL LISTINGS
 // ============================================================
@@ -47,20 +48,16 @@ module.exports.renderNewForm = (req, res) => {
 // 5. populate() fetches related reviews, authors and owner.
 // 6. Listing data is passed to show.ejs.
 
+
 module.exports.showListing = async (req, res) => {
-  // req.params contains dynamic URL parameters.
-  // Example: /listings/12345 -> req.params.id = "12345"
   let { id } = req.params;
 
-  // findById() searches for a document using its MongoDB ObjectId.
-  // populate("reviews") replaces review IDs with actual Review documents.
-  // Nested populate fetches the User document associated with each review's author.
-  // populate("owner") fetches the User document who owns the listing.
+  // Find listing and populate reviews and owner.
   const listing = await Listing.findById(id)
     .populate({ path: "reviews", populate: { path: "author" } })
     .populate("owner");
 
-  // findById() returns null if no matching document exists.
+  // Check whether listing exists.
   if (!listing) {
     req.flash("error", "Listing not found!");
     return res.redirect("/listings");
@@ -69,10 +66,32 @@ module.exports.showListing = async (req, res) => {
   console.log("Listing Owner:", listing.owner);
   console.log("Listing ID:", listing._id);
 
-  // Pass the listing document to show.ejs.
-  // Its properties can be accessed using listing.title, listing.price, etc.
-  res.render("listings/show.ejs", { listing });
+  // ==================================================
+  // FETCH NEARBY ATTRACTIONS
+  // ==================================================
+
+  let nearbyPlaces = [];
+
+  // Check whether geographical coordinates exist.
+  if (
+    listing.geometry &&
+    listing.geometry.coordinates &&
+    listing.geometry.coordinates.length === 2
+  ) {
+    // Fetch nearby attractions using listing coordinates.
+    nearbyPlaces = await fetchNearbyPlaces(
+      listing.geometry.coordinates
+    );
+  }
+
+  console.log("Nearby Places:", nearbyPlaces);
+  // Pass listing and nearby places to show.ejs.
+  res.render("listings/show.ejs", {
+    listing,
+    nearbyPlaces,
+  });
 };
+
 
 // ============================================================
 // 4. CREATE LISTING - SAVE A NEW LISTING
@@ -86,30 +105,51 @@ module.exports.showListing = async (req, res) => {
 // 5. This controller creates and saves the listing.
 // 6. User is redirected to /listings.
 
-module.exports.createListing = async (req, res) => {
-  // req.file contains information about the uploaded image.
-  // Cloudinary stores the image and provides its URL and filename.
-  let url = req.file.path;
-  let filename = req.file.filename;
 
-  // req.body contains form data submitted by the user.
-  // req.body.listing contains the listing-related fields.
-  // new Listing() creates a Mongoose document in memory.
+
+
+module.exports.createListing = async (req, res) => {
+  // Get listing details submitted through the form.
   const newListing = new Listing(req.body.listing);
 
-  // Passport makes the currently authenticated user available through req.user.
-  // Assigning the logged-in user's ID establishes listing ownership.
+  // Assign the logged-in user's ID as the owner.
   newListing.owner = req.user._id;
 
-  // Storing the uploaded image information in the listing document.
-  newListing.image = { url, filename };
+  // Convert the property address into geographical coordinates.
+  const geometry = await geocode(
+    newListing.location,
+    newListing.country
+  );
 
-  // save() inserts the new document into MongoDB.
+  console.log("Location:", newListing.location);
+console.log("Country:", newListing.country);
+console.log("Geocoding result:", geometry);
+
+  // Save coordinates if a matching location is found.
+  if (geometry) {
+    newListing.geometry = geometry;
+  }
+
+  // Check whether multiple images were uploaded.
+  if (req.files && req.files.length > 0) {
+    newListing.images = req.files.map((file) => ({
+      url: file.path,
+      filename: file.filename,
+    }));
+
+    // Keep the first image for backward compatibility.
+    newListing.image = newListing.images[0];
+  }
+
+  // Save the listing in MongoDB.
   await newListing.save();
 
   req.flash("success", "New Listing Created!");
   res.redirect("/listings");
 };
+
+
+
 
 // ============================================================
 // 5. RENDER EDIT FORM - DISPLAY EXISTING LISTING DATA
@@ -159,43 +199,83 @@ module.exports.renderEditForm = async (req, res) => {
 // 5. If a new image is uploaded, image information is updated too.
 // 6. User is redirected to the updated listing page.
 
+
+
 module.exports.updateListing = async (req, res) => {
   let { id } = req.params;
 
-  // findByIdAndUpdate() finds a document by ID and updates its fields.
-  // The spread operator copies the submitted listing properties into a new object.
-  // runValidators: true enables Mongoose schema validation during the update.
-  // new: true is not specified, so the returned document is the OLD document.
+  // Update the basic listing details.
   const updatedListing = await Listing.findByIdAndUpdate(
     id,
     { ...req.body.listing },
-    { runValidators: true },
+    { runValidators: true, new: true },
   );
 
-  // Check whether a new image was uploaded.
-  // If no new file was uploaded, the existing image remains unchanged.
-  if (typeof req.file !== "undefined") {
-    let url = req.file.path;
-    let filename = req.file.filename;
-
-    // Replace the existing image information with the new uploaded image.
-    updatedListing.image = { url, filename };
-
-    // Save the image changes in MongoDB.
-    await updatedListing.save();
-  }
-
-  // Check whether a listing with the given ID exists.
+  // Check whether the listing exists.
   if (!updatedListing) {
     req.flash("error", "Listing not found!");
     return res.redirect("/listings");
   }
 
-  req.flash("success", "Listing Updated!");
+  // Get the existing images.
+  // For older listings, use the old single image field.
+  const existingImages =
+    updatedListing.images && updatedListing.images.length > 0
+      ? [...updatedListing.images]
+      : updatedListing.image && updatedListing.image.url
+        ? [updatedListing.image]
+        : [];
 
-  // Redirect to the show page of the updated listing.
+  // Get the filenames selected by the user for deletion.
+  // A single checkbox may send a string; multiple checkboxes send an array.
+  let deleteImages = req.body.deleteImages || [];
+
+  if (!Array.isArray(deleteImages)) {
+    deleteImages = [deleteImages];
+  }
+
+  // Only select images that actually belong to this listing.
+  const imagesToDelete = existingImages.filter((img) =>
+    deleteImages.includes(img.filename)
+  );
+
+  // Keep images that were not selected for deletion.
+  const remainingImages = existingImages.filter(
+    (img) => !deleteImages.includes(img.filename)
+  );
+
+  // Delete selected images from Cloudinary.
+  if (imagesToDelete.length > 0) {
+    await Promise.all(
+      imagesToDelete.map((img) =>
+        cloudinary.uploader.destroy(img.filename)
+      )
+    );
+  }
+
+  // Convert newly uploaded files into the required image format.
+  const newImages = req.files
+    ? req.files.map((file) => ({
+        url: file.path,
+        filename: file.filename,
+      }))
+    : [];
+
+  // Combine remaining old images with newly uploaded images.
+  updatedListing.images = [...remainingImages, ...newImages];
+
+  // Keep the first gallery image in the old image field.
+  // This maintains compatibility with older parts of the project.
+  updatedListing.image = updatedListing.images[0] || undefined;
+
+  // Save all image changes in MongoDB.
+  await updatedListing.save();
+
+  req.flash("success", "Listing Updated!");
   res.redirect(`/listings/${id}`);
 };
+
+
 
 // ============================================================
 // 7. DESTROY LISTING - DELETE AN EXISTING LISTING

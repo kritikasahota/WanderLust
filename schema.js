@@ -6,7 +6,6 @@ const Joi = require("joi");
 // 1. Validating listing form data.
 // 2. Validating review form data.
 
-
 // ============================================================
 // 1. LISTING VALIDATION SCHEMA
 // ============================================================
@@ -27,17 +26,27 @@ const Joi = require("joi");
 
 // We validate the complete listing object using Joi.
 
+
 module.exports.listingSchema = Joi.object({
-
-  // listing is a nested object inside req.body.
   listing: Joi.object({
-
     title: Joi.string().required(),
     description: Joi.string().required(),
     location: Joi.string().required(),
     country: Joi.string().required(),
     price: Joi.number().required().min(0),
     image: Joi.string().allow("", null),
+
+    // New fields
+    propertyType: Joi.string().allow("", null),
+
+    amenities: Joi.array()
+      .items(Joi.string())
+      .default([]),
+
+    highlights: Joi.array()
+      .items(Joi.string())
+      .default([]),
+
   }).required(),
 });
 
