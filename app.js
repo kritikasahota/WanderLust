@@ -151,9 +151,9 @@ async function main() {
 
 // Handles requests made to the root URL '/'.
 //
-// app.get("/", (req, res) => {
-//   res.send("Hi! I am root");
-// });
+app.get("/", (req, res) => {
+  res.redirect("/listings");
+});
 
 
 // ============================================================
