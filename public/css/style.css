@@ -1,41 +1,90 @@
 
 /* =========================================
-   WANDERLUST - PROFESSIONAL COLOR THEME
+   WANDERLUST - SLATE BLUE & LAVENDER THEME
 ========================================= */
 
 :root {
-  --primary: #243B5A;
-  --primary-light: #527A9B;
-  --secondary: #A9B8C8;
-  --accent: #B85C72;
+  --primary: #303B59;
+  --primary-light: #52658C;
+  --accent: #8798C1;
+  --secondary: #E4E8F5;
 
-  --bg-color: #F1F4F7;
+  --bg-color: #F7F8FC;
   --card-color: #FFFFFF;
 
-  --text-color: #343F50;
-  --muted-color: #788697;
-  --border-color: #E1E7ED;
+  --text-color: #303B50;
+  --muted-color: #78839B;
+  --border-color: #E1E5F0;
+
+  --hover-color: #EEF0F9;
+  --shadow-color: rgba(48, 59, 89, 0.09);
 }
 
-/* MAIN PAGE */
+/* =========================================
+   GLOBAL STYLES
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   background-color: var(--bg-color) !important;
   color: var(--text-color);
   font-family: "Plus Jakarta Sans", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-/* NAVBAR */
-.custom-navbar {
-  background-color: #FFFFFF;
-  border-bottom: 1px solid var(--border-color);
+main {
+  flex: 1;
 }
 
-/* HEADINGS */
-h1, h2, h3, h4, h5 {
+h1, h2, h3, h4, h5, h6 {
   color: var(--primary);
+  font-weight: 700;
 }
 
-/* LINKS */
+p {
+  color: var(--text-color);
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.custom-navbar {
+  background-color: var(--primary) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 3px 12px rgba(48, 59, 89, 0.12);
+}
+
+.custom-navbar .navbar-brand,
+.custom-navbar .nav-link {
+  color: #FFFFFF !important;
+}
+
+.custom-navbar .nav-link {
+  transition: color 0.25s ease;
+}
+
+.custom-navbar .nav-link:hover {
+  color: var(--accent) !important;
+}
+
+.custom-navbar .navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.custom-navbar .navbar-toggler-icon {
+  filter: brightness(0) invert(1);
+}
+
+/* =========================================
+   LINKS
+========================================= */
+
 a {
   color: var(--primary-light);
   transition: 0.25s ease;
@@ -45,21 +94,179 @@ a:hover {
   color: var(--accent);
 }
 
-/* LISTING CARDS */
+/* =========================================
+   LISTING CARDS
+========================================= */
+
 .listing-card {
-  background-color: var(--card-color);
-  border: 1px solid var(--border-color);
+  background: transparent !important;
+  border: none !important;
   border-radius: 14px;
-  box-shadow: 0 3px 12px rgba(36, 59, 90, 0.05);
-  transition: all 0.3s ease;
+  box-shadow: none !important;
+  padding-left: 12px;
+  padding-right: 12px;
+  margin-bottom: 20px;
+  transition: transform 0.3s ease;
 }
 
 .listing-card:hover {
-  box-shadow: 0 8px 22px rgba(36, 59, 90, 0.12);
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
   transform: translateY(-3px);
 }
 
-/* PRIMARY BUTTONS */
+/* =========================================
+   CARD CONTAINER
+========================================= */
+
+.listing-card .card,
+.listing-card-content {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible;
+}
+
+/* =========================================
+   LISTING IMAGE
+========================================= */
+
+.listing-image-wrapper {
+  width: 100%;
+  height: 235px;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  border-radius: 14px !important;
+}
+
+.listing-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: none !important;
+  outline: none !important;
+  border-radius: 14px !important;
+  transition: transform 0.4s ease;
+}
+
+.listing-card:hover img {
+  transform: scale(1.04);
+}
+
+/* =========================================
+   LISTING CARD DESCRIPTION
+========================================= */
+
+.listing-card .card-body,
+.listing-card-body {
+  background-color: var(--card-color) !important;
+  padding: 13px 14px 15px !important;
+  margin: 0 !important;
+  border: 1px solid var(--border-color) !important;
+  border-top: none !important;
+  border-radius: 0 0 14px 14px !important;
+  box-shadow: 0 3px 12px var(--shadow-color);
+}
+
+/* =========================================
+   LISTING TITLE
+========================================= */
+
+.listing-title {
+  display: block;
+  color: var(--primary);
+  font-size: 15px;
+  font-weight: 750;
+  margin-bottom: 7px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* =========================================
+   LISTING LOCATION
+========================================= */
+
+.listing-location {
+  color: var(--muted-color);
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.listing-location i {
+  color: var(--primary-light);
+  margin-right: 3px;
+}
+
+/* =========================================
+   LISTING PRICE
+========================================= */
+
+.listing-price {
+  color: var(--primary);
+  font-size: 14px;
+}
+
+.listing-price strong {
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.listing-price span {
+  color: var(--muted-color);
+  font-size: 13px;
+}
+
+/* =========================================
+   LISTING LINK
+========================================= */
+
+.listing-link {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+
+/* =========================================
+   FAVORITE ICON
+========================================= */
+
+.favorite-icon {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  width: 37px;
+  height: 37px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--primary);
+  border-radius: 50%;
+  font-size: 17px;
+  box-shadow: 0 2px 8px var(--shadow-color);
+  transition: 0.25s ease;
+}
+
+.favorite-icon:hover {
+  color: var(--primary-light) !important;
+  transform: scale(1.1);
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
 .btn-primary,
 .add-btn {
   background-color: var(--primary) !important;
@@ -73,21 +280,49 @@ a:hover {
   border-color: var(--primary-light) !important;
 }
 
-/* SECONDARY BUTTONS */
 .btn-secondary {
-  background-color: var(--secondary);
-  border-color: var(--secondary);
-  color: var(--primary);
+  background-color: var(--secondary) !important;
+  border-color: var(--secondary) !important;
+  color: var(--primary) !important;
 }
 
-/* DELETE / DANGER BUTTONS */
+.btn-secondary:hover {
+  background-color: #D5DAEC !important;
+  border-color: #D5DAEC !important;
+}
+
+/* Danger buttons retain their red-free appearance.
+   Use these for destructive actions only if desired. */
+
 .btn-danger,
 .delete-btn {
-  background-color: var(--accent);
-  border-color: var(--accent);
+  background-color: var(--primary-light) !important;
+  border-color: var(--primary-light) !important;
+  color: #FFFFFF !important;
 }
 
-/* FORM FIELDS */
+.btn-danger:hover,
+.delete-btn:hover {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+
+/* Outline buttons */
+
+.btn-outline-primary {
+  color: var(--primary) !important;
+  border-color: var(--primary-light) !important;
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--primary) !important;
+  color: #FFFFFF !important;
+}
+
+/* =========================================
+   FORM FIELDS
+========================================= */
+
 .form-control,
 .form-select {
   border: 1px solid var(--border-color);
@@ -98,31 +333,99 @@ a:hover {
 
 .form-control:focus,
 .form-select:focus {
-  border-color: var(--primary-light);
-  box-shadow: 0 0 0 3px rgba(82, 122, 155, 0.12);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(135, 152, 193, 0.2);
 }
 
-/* FOOTER */
+.form-label {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* =========================================
+   FLASH MESSAGES
+========================================= */
+
+.alert {
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+}
+
+.alert-success {
+  background-color: #EEF2F9;
+  color: var(--primary);
+  border-color: #D5DDED;
+}
+
+.alert-danger {
+  background-color: #EEF0F9;
+  color: var(--primary);
+  border-color: #D5DAEC;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
 footer {
   background-color: var(--primary);
   color: #FFFFFF;
 }
 
 footer a {
-  color: #DCE5EE;
+  color: var(--secondary);
+  text-decoration: none;
 }
 
 footer a:hover {
   color: #FFFFFF;
 }
 
-/* DIVIDERS */
+/* =========================================
+   DIVIDERS
+========================================= */
+
 hr {
   border-color: var(--border-color);
+  opacity: 1;
 }
 
-/* SELECTION */
+/* =========================================
+   SELECTION
+========================================= */
+
 ::selection {
   background-color: var(--secondary);
   color: var(--primary);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 991px) {
+  .listing-image-wrapper {
+    height: 225px;
+  }
+}
+
+@media (max-width: 768px) {
+  .listing-image-wrapper {
+    height: 220px;
+  }
+}
+
+@media (max-width: 576px) {
+  .listing-image-wrapper {
+    height: 250px;
+  }
+
+  .listing-card {
+    margin-bottom: 15px;
+  }
+
+  .listing-card .card-body,
+  .listing-card-body {
+    padding: 12px 13px 14px !important;
+  }
 }

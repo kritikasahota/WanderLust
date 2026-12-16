@@ -13,15 +13,135 @@ const fetchNearbyPlaces = require("../utils/nearbyPlaces.js");
 // 4. Data is passed to index.ejs.
 // 5. EJS displays all listings in the browser.
 
-module.exports.index = async (req, res) => {
-  // find({}) retrieves all documents because {} is an empty filter.
-  // await waits for MongoDB to return the matching documents.
-  const allListings = await Listing.find({});
 
-  // render() renders the EJS file and passes data to its template.
-  // allListings becomes available as a variable inside index.ejs.
-  res.render("listings/index.ejs", { allListings });
+// ============================================================
+// 1. INDEX - DISPLAY AND FILTER LISTINGS
+// ============================================================
+
+module.exports.index = async (req, res) => {
+
+    // Extract filter values from the URL query parameters.
+    const {
+        search,
+        minPrice,
+        maxPrice,
+        propertyType,
+        sort
+    } = req.query;
+
+    // Create an empty MongoDB filter object.
+    const filter = {};
+
+    // --------------------------------------------------------
+    // 1. SEARCH BY TITLE, LOCATION OR COUNTRY
+    // --------------------------------------------------------
+
+    if (typeof search === "string" && search.trim() !== "") {
+
+        // Escape special regex characters in the search input.
+        const safeSearch = search.trim().replace(
+            /[.*+?^${}()|[\]\\]/g,
+            "\\$&"
+        );
+
+        // Search in multiple listing fields.
+        filter.$or = [
+            { title: { $regex: safeSearch, $options: "i" } },
+            { location: { $regex: safeSearch, $options: "i" } },
+            { country: { $regex: safeSearch, $options: "i" } }
+        ];
+    }
+
+    // --------------------------------------------------------
+    // 2. FILTER BY MINIMUM AND MAXIMUM PRICE
+    // --------------------------------------------------------
+
+    const min = typeof minPrice === "string" && minPrice.trim() !== ""
+        ? Number(minPrice)
+        : null;
+
+    const max = typeof maxPrice === "string" && maxPrice.trim() !== ""
+        ? Number(maxPrice)
+        : null;
+
+    const validMin = min !== null && Number.isFinite(min) && min >= 0;
+    const validMax = max !== null && Number.isFinite(max) && max >= 0;
+
+    if (validMin || validMax) {
+        filter.price = {};
+
+        if (validMin) {
+            filter.price.$gte = min;
+        }
+
+        if (validMax) {
+            filter.price.$lte = max;
+        }
+    }
+
+    // --------------------------------------------------------
+    // 3. FILTER BY PROPERTY TYPE
+    // --------------------------------------------------------
+
+    if (
+        typeof propertyType === "string" &&
+        propertyType.trim() !== "" &&
+        propertyType !== "All"
+    ) {
+        filter.propertyType = propertyType;
+    }
+
+    // --------------------------------------------------------
+    // 4. SORT LISTINGS
+    // --------------------------------------------------------
+
+    let sortOption = {};
+
+    if (sort === "lowToHigh") {
+        sortOption = { price: 1 };
+    } else if (sort === "highToLow") {
+        sortOption = { price: -1 };
+    } else if (sort === "newest") {
+        sortOption = { _id: -1 };
+    }
+
+    // --------------------------------------------------------
+    // 5. FETCH FILTERED LISTINGS FROM MONGODB
+    // --------------------------------------------------------
+
+    const allListings = await Listing.find(filter).sort(sortOption);
+
+    // --------------------------------------------------------
+    // 6. GET LOGGED-IN USER'S WISHLIST IDS
+    // --------------------------------------------------------
+
+    let wishlistIds = [];
+
+    if (req.user) {
+        wishlistIds = (req.user.wishlist || []).map(
+            (id) => id.toString()
+        );
+    }
+
+    // --------------------------------------------------------
+    // 7. RENDER LISTINGS PAGE
+    // --------------------------------------------------------
+
+    res.render("listings/index.ejs", {
+        allListings,
+        wishlistIds,
+
+        // Send selected filters back to EJS.
+        filters: {
+            search: search || "",
+            minPrice: validMin ? minPrice : "",
+            maxPrice: validMax ? maxPrice : "",
+            propertyType: propertyType || "",
+            sort: sort || ""
+        }
+    });
 };
+
 
 // ============================================================
 // 2. RENDER NEW FORM - DISPLAY CREATE LISTING FORM
@@ -201,50 +321,63 @@ module.exports.renderEditForm = async (req, res) => {
 
 
 
+
 module.exports.updateListing = async (req, res) => {
   let { id } = req.params;
 
-  // Update the basic listing details.
-  const updatedListing = await Listing.findByIdAndUpdate(
-    id,
-    { ...req.body.listing },
-    { runValidators: true, new: true },
-  );
+  // 1. Find the existing listing.
+  const listing = await Listing.findById(id);
 
-  // Check whether the listing exists.
-  if (!updatedListing) {
+  if (!listing) {
     req.flash("error", "Listing not found!");
     return res.redirect("/listings");
   }
 
-  // Get the existing images.
-  // For older listings, use the old single image field.
+  // 2. Check whether location or country has changed.
+  const locationChanged =
+    listing.location !== req.body.listing.location ||
+    listing.country !== req.body.listing.country;
+
+  // 3. Update basic listing details.
+  Object.assign(listing, req.body.listing);
+
+  // 4. Generate new coordinates if location or country changed.
+  if (locationChanged) {
+    const geometry = await geocode(
+      listing.location,
+      listing.country
+    );
+
+    // Do not keep old coordinates for a different location.
+    listing.geometry = geometry || undefined;
+  }
+
+  // 5. Get existing images.
   const existingImages =
-    updatedListing.images && updatedListing.images.length > 0
-      ? [...updatedListing.images]
-      : updatedListing.image && updatedListing.image.url
-        ? [updatedListing.image]
+    listing.images && listing.images.length > 0
+      ? [...listing.images]
+      : listing.image && listing.image.url
+        ? [listing.image]
         : [];
 
-  // Get the filenames selected by the user for deletion.
-  // A single checkbox may send a string; multiple checkboxes send an array.
+  // 6. Get image filenames selected for deletion.
   let deleteImages = req.body.deleteImages || [];
 
   if (!Array.isArray(deleteImages)) {
     deleteImages = [deleteImages];
   }
 
-  // Only select images that actually belong to this listing.
+  // 7. Only delete images belonging to this listing.
   const imagesToDelete = existingImages.filter((img) =>
     deleteImages.includes(img.filename)
   );
 
-  // Keep images that were not selected for deletion.
+  // 8. Keep images that were not selected for deletion.
   const remainingImages = existingImages.filter(
     (img) => !deleteImages.includes(img.filename)
   );
 
-  // Delete selected images from Cloudinary.
+  // 9. Delete selected images from Cloudinary.
   if (imagesToDelete.length > 0) {
     await Promise.all(
       imagesToDelete.map((img) =>
@@ -253,7 +386,7 @@ module.exports.updateListing = async (req, res) => {
     );
   }
 
-  // Convert newly uploaded files into the required image format.
+  // 10. Process newly uploaded images.
   const newImages = req.files
     ? req.files.map((file) => ({
         url: file.path,
@@ -261,21 +394,18 @@ module.exports.updateListing = async (req, res) => {
       }))
     : [];
 
-  // Combine remaining old images with newly uploaded images.
-  updatedListing.images = [...remainingImages, ...newImages];
+  // 11. Combine remaining and newly uploaded images.
+  listing.images = [...remainingImages, ...newImages];
 
-  // Keep the first gallery image in the old image field.
-  // This maintains compatibility with older parts of the project.
-  updatedListing.image = updatedListing.images[0] || undefined;
+  // 12. Keep the first image for backward compatibility.
+  listing.image = listing.images[0] || undefined;
 
-  // Save all image changes in MongoDB.
-  await updatedListing.save();
+  // 13. Save all changes.
+  await listing.save();
 
   req.flash("success", "Listing Updated!");
   res.redirect(`/listings/${id}`);
 };
-
-
 
 // ============================================================
 // 7. DESTROY LISTING - DELETE AN EXISTING LISTING

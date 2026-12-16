@@ -1,352 +1,408 @@
 
 const sampleListings = [
   {
-    title: "Cozy Beachfront Cottage",
+    title: "Luxury Beach Villa in North Goa",
     description:
-      "Escape to this charming beachfront cottage for a relaxing getaway. Enjoy stunning ocean views and easy access to the beach.",
+      "Enjoy a relaxing beach vacation in this beautiful villa near Anjuna Beach. Features a private pool, spacious interiors and easy beach access.",
     image: {
-      url: "https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fHRyYXZlbHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60",
-      filename: "sampleListings/beachfront-cottage",
+      url: "https://images.unsplash.com/photo-1571896349842-33c89424de2d",
+      filename: "sampleListings/goa-villa",
     },
-    price: 1500,
-    location: "Malibu",
-    country: "United States",
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1571896349842-33c89424de2d",
+        filename: "sampleListings/goa-villa-1",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9",
+        filename: "sampleListings/goa-villa-2",
+      },
+    ],
+    price: 6500,
+    location: "Anjuna, Goa",
+    country: "India",
+    geometry: { type: "Point", coordinates: [73.7409, 15.5736] },
+    propertyType: "Villa",
+    amenities: ["Swimming Pool", "WiFi", "AC", "Parking", "Kitchen"],
+    highlights: ["Near Anjuna Beach", "Private Pool", "Sea View"],
   },
+
   {
-    title: "Modern Loft in Downtown",
+    title: "Mountain View Wooden Cottage",
     description:
-      "Stay in the heart of the city in this stylish loft apartment. Perfect for urban explorers!",
+      "A peaceful wooden cottage surrounded by beautiful Himalayan mountains. Perfect for couples and nature lovers looking for a relaxing getaway.",
     image: {
-      url: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fHRyYXZlbHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60",
-      filename: "sampleListings/modern-loft",
+      url: "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8",
+      filename: "sampleListings/manali-cottage",
     },
-    price: 1200,
-    location: "New York City",
-    country: "United States",
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8",
+        filename: "sampleListings/manali-cottage-1",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1510798831971-661eb04b3739",
+        filename: "sampleListings/manali-cottage-2",
+      },
+    ],
+    price: 3200,
+    location: "Old Manali, Himachal Pradesh",
+    country: "India",
+    geometry: { type: "Point", coordinates: [77.1892, 32.2574] },
+    propertyType: "Cottage",
+    amenities: ["WiFi", "Heating", "Parking", "Mountain View"],
+    highlights: ["Himalayan Views", "Wooden Interiors", "Peaceful Location"],
   },
+
   {
-    title: "Mountain Retreat",
+    title: "Royal Heritage Haveli",
     description:
-      "Unplug and unwind in this peaceful mountain cabin. Surrounded by nature, it's a perfect place to recharge.",
+      "Experience traditional Rajasthani hospitality in this beautifully designed heritage-style haveli with traditional interiors and modern comforts.",
     image: {
-      url: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8aG90ZWxzfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
-      filename: "sampleListings/mountain-retreat",
+      url: "https://images.unsplash.com/photo-1566073771259-6a8506099945",
+      filename: "sampleListings/jaipur-haveli",
     },
-    price: 1000,
-    location: "Aspen",
-    country: "United States",
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1566073771259-6a8506099945",
+        filename: "sampleListings/jaipur-haveli-1",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb",
+        filename: "sampleListings/jaipur-haveli-2",
+      },
+    ],
+    price: 4800,
+    location: "Amer, Jaipur",
+    country: "India",
+    geometry: { type: "Point", coordinates: [75.8513, 26.9855] },
+    propertyType: "Heritage Stay",
+    amenities: ["WiFi", "AC", "Restaurant", "Swimming Pool"],
+    highlights: ["Traditional Architecture", "Royal Interiors", "Fort Views"],
   },
+
   {
-    title: "Historic Villa in Tuscany",
+    title: "Lake View Boutique Stay",
     description:
-      "Experience the charm of Tuscany in this beautifully restored villa. Explore the rolling hills and vineyards.",
+      "Wake up to beautiful views of Lake Pichola in this elegant boutique stay. Enjoy traditional architecture, peaceful surroundings and comfortable rooms.",
     image: {
-      url: "https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8aG90ZWxzfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
-      filename: "sampleListings/historic-villa-tuscany",
+      url: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb",
+      filename: "sampleListings/udaipur-stay",
     },
-    price: 2500,
-    location: "Florence",
-    country: "Italy",
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb",
+        filename: "sampleListings/udaipur-stay-1",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1582719508461-905c673771fd",
+        filename: "sampleListings/udaipur-stay-2",
+      },
+    ],
+    price: 5500,
+    location: "Lake Pichola, Udaipur",
+    country: "India",
+    geometry: { type: "Point", coordinates: [73.6812, 24.5760] },
+    propertyType: "Boutique Hotel",
+    amenities: ["WiFi", "AC", "Restaurant", "Room Service"],
+    highlights: ["Lake View", "Heritage Architecture", "Rooftop Dining"],
   },
+
   {
-    title: "Secluded Treehouse Getaway",
+    title: "Tea Garden Homestay",
     description:
-      "Live among the treetops in this unique treehouse retreat. A true nature lover's paradise.",
+      "Stay amidst the lush green tea gardens of Munnar. This comfortable homestay offers fresh mountain air, scenic views and a peaceful atmosphere.",
     image: {
-      url: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGhvdGVsc3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60",
-      filename: "sampleListings/treehouse-getaway",
+      url: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e",
+      filename: "sampleListings/munnar-homestay",
     },
-    price: 800,
-    location: "Portland",
-    country: "United States",
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e",
+        filename: "sampleListings/munnar-homestay-1",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8",
+        filename: "sampleListings/munnar-homestay-2",
+      },
+    ],
+    price: 2800,
+    location: "Munnar, Kerala",
+    country: "India",
+    geometry: { type: "Point", coordinates: [77.0595, 10.0889] },
+    propertyType: "Homestay",
+    amenities: ["WiFi", "Parking", "Breakfast", "Garden"],
+    highlights: ["Tea Garden Views", "Nature Retreat", "Fresh Mountain Air"],
   },
+
   {
-    title: "Beachfront Paradise",
+    title: "Backwater Houseboat Experience",
     description:
-      "Step out of your door onto the sandy beach. This beachfront condo offers the ultimate relaxation.",
+      "Enjoy a unique stay on the beautiful Kerala backwaters. Experience traditional houseboat living with comfortable bedrooms and delicious local food.",
     image: {
-      url: "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fGhvdGVsc3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60",
-      filename: "sampleListings/beachfront-paradise",
+      url: "https://images.unsplash.com/photo-1500375592092-40eb2168fd21",
+      filename: "sampleListings/kerala-houseboat",
     },
-    price: 2000,
-    location: "Cancun",
-    country: "Mexico",
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1500375592092-40eb2168fd21",
+        filename: "sampleListings/kerala-houseboat-1",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1519046904884-53103b34b206",
+        filename: "sampleListings/kerala-houseboat-2",
+      },
+    ],
+    price: 7500,
+    location: "Alleppey, Kerala",
+    country: "India",
+    geometry: { type: "Point", coordinates: [76.3388, 9.4981] },
+    propertyType: "Houseboat",
+    amenities: ["AC", "Meals Included", "Private Bathroom", "Room Service"],
+    highlights: ["Backwater Views", "Traditional Houseboat", "Local Cuisine"],
   },
+
   {
-    title: "Rustic Cabin by the Lake",
+    title: "Riverside Retreat in Rishikesh",
     description:
-      "Spend your days fishing and kayaking on the serene lake. This cozy cabin is perfect for outdoor enthusiasts.",
+      "A peaceful riverside retreat surrounded by greenery. Ideal for travellers interested in yoga, adventure activities and relaxing by the Ganges.",
     image: {
-      url: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fG1vdW50YWlufGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
-      filename: "sampleListings/rustic-cabin-lake",
+      url: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee",
+      filename: "sampleListings/rishikesh-retreat",
     },
-    price: 900,
-    location: "Lake Tahoe",
-    country: "United States",
-  },
-  {
-    title: "Luxury Penthouse with City Views",
-    description:
-      "Indulge in luxury living with panoramic city views from this stunning penthouse apartment.",
-    image: {
-      url: "https://images.unsplash.com/photo-1622396481328-9b1b78cdd9fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8c2t5JTIwdmFjYXRpb258ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=800&q=60",
-      filename: "sampleListings/luxury-penthouse",
-    },
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee",
+        filename: "sampleListings/rishikesh-retreat-1",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e",
+        filename: "sampleListings/rishikesh-retreat-2",
+      },
+    ],
     price: 3500,
-    location: "Los Angeles",
-    country: "United States",
+    location: "Tapovan, Rishikesh",
+    country: "India",
+    geometry: { type: "Point", coordinates: [78.3247, 30.1271] },
+    propertyType: "Resort",
+    amenities: ["WiFi", "Yoga Space", "Restaurant", "Parking"],
+    highlights: ["Riverside Location", "Yoga Sessions", "Mountain Views"],
   },
+
   {
-    title: "Ski-In/Ski-Out Chalet",
+    title: "Luxury Desert Camp",
     description:
-      "Hit the slopes right from your doorstep in this ski-in/ski-out chalet in the Swiss Alps.",
+      "Experience the magic of the Thar Desert with a comfortable luxury tent, traditional Rajasthani food and beautiful desert surroundings.",
     image: {
-      url: "https://images.unsplash.com/photo-1502784444187-359ac186c5bb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fHNreSUyMHZhY2F0aW9ufGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
-      filename: "sampleListings/ski-chalet",
+      url: "https://images.unsplash.com/photo-1509316785289-025f5b846b35",
+      filename: "sampleListings/jaisalmer-camp",
     },
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1509316785289-025f5b846b35",
+        filename: "sampleListings/jaisalmer-camp-1",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1473580044384-7ba9967e16a0",
+        filename: "sampleListings/jaisalmer-camp-2",
+      },
+    ],
+    price: 4200,
+    location: "Sam Sand Dunes, Jaisalmer",
+    country: "India",
+    geometry: { type: "Point", coordinates: [70.6975, 26.8310] },
+    propertyType: "Camping",
+    amenities: ["Meals Included", "Parking", "Outdoor Seating"],
+    highlights: ["Desert Safari", "Cultural Performances", "Sunset Views"],
+  },
+
+  {
+    title: "Cozy Apartment Near Marine Drive",
+    description:
+      "A modern and comfortable apartment in the heart of Mumbai. Conveniently located for exploring the city's attractions, restaurants and shopping areas.",
+    image: {
+      url: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267",
+      filename: "sampleListings/mumbai-apartment",
+    },
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267",
+        filename: "sampleListings/mumbai-apartment-1",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85",
+        filename: "sampleListings/mumbai-apartment-2",
+      },
+    ],
+    price: 5200,
+    location: "Marine Drive, Mumbai",
+    country: "India",
+    geometry: { type: "Point", coordinates: [72.8235, 18.9432] },
+    propertyType: "Apartment",
+    amenities: ["WiFi", "AC", "Kitchen", "TV", "Elevator"],
+    highlights: ["City Views", "Central Location", "Modern Interiors"],
+  },
+
+  {
+    title: "Peaceful Beachside Homestay",
+    description:
+      "A charming homestay near the beaches of Gokarna. Enjoy a relaxed coastal atmosphere, comfortable rooms and beautiful sunsets.",
+    image: {
+      url: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2",
+      filename: "sampleListings/gokarna-homestay",
+    },
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2",
+        filename: "sampleListings/gokarna-homestay-1",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e",
+        filename: "sampleListings/gokarna-homestay-2",
+      },
+    ],
+    price: 2400,
+    location: "Gokarna, Karnataka",
+    country: "India",
+    geometry: { type: "Point", coordinates: [74.3188, 14.5479] },
+    propertyType: "Homestay",
+    amenities: ["WiFi", "Parking", "Garden", "Restaurant"],
+    highlights: ["Near Kudle Beach", "Sunset Views", "Relaxed Atmosphere"],
+  },
+
+  {
+    title: "Scenic Himalayan Mountain Lodge",
+    description:
+      "A charming mountain lodge in Dharamshala with peaceful surroundings, comfortable accommodation and beautiful views of the Dhauladhar range.",
+    image: {
+      url: "https://images.unsplash.com/photo-1510798831971-661eb04b3739",
+      filename: "sampleListings/dharamshala-lodge",
+    },
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1510798831971-661eb04b3739",
+        filename: "sampleListings/dharamshala-lodge-1",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8",
+        filename: "sampleListings/dharamshala-lodge-2",
+      },
+    ],
     price: 3000,
-    location: "Verbier",
-    country: "Switzerland",
+    location: "McLeod Ganj, Dharamshala",
+    country: "India",
+    geometry: { type: "Point", coordinates: [76.3234, 32.2426] },
+    propertyType: "Lodge",
+    amenities: ["WiFi", "Heating", "Restaurant", "Mountain View"],
+    highlights: ["Dhauladhar Views", "Peaceful Surroundings", "Nature Walks"],
   },
+
   {
-    title: "Safari Lodge in the Serengeti",
+    title: "Modern City Stay in New Delhi",
     description:
-      "Experience the thrill of the wild in a comfortable safari lodge. Witness the Great Migration up close.",
+      "A stylish and comfortable city apartment with modern amenities. Explore popular Delhi attractions, markets and restaurants from this convenient location.",
     image: {
-      url: "https://images.unsplash.com/photo-1493246507139-91e8fad9978e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjl8fG1vdW50YWlufGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
-      filename: "sampleListings/safari-lodge",
+      url: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
+      filename: "sampleListings/delhi-apartment",
     },
-    price: 4000,
-    location: "Serengeti National Park",
-    country: "Tanzania",
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
+        filename: "sampleListings/delhi-apartment-1",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c",
+        filename: "sampleListings/delhi-apartment-2",
+      },
+    ],
+    price: 3800,
+    location: "Hauz Khas, New Delhi",
+    country: "India",
+    geometry: { type: "Point", coordinates: [77.1945, 28.5494] },
+    propertyType: "Apartment",
+    amenities: ["WiFi", "AC", "Kitchen", "TV", "Parking"],
+    highlights: ["Modern Interiors", "Near Cafes", "City Exploration"],
   },
+
   {
-    title: "Historic Canal House",
+    title: "Luxury Valley View Cottage",
     description:
-      "Stay in a piece of history in this beautifully preserved canal house in Amsterdam's iconic district.",
+      "Escape to the beautiful valleys of Kasol in this cozy cottage. Enjoy scenic mountain views, fresh air and a relaxing stay close to nature.",
     image: {
-      url: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Y2FtcGluZ3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60",
-      filename: "sampleListings/historic-canal-house",
+      url: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e",
+      filename: "sampleListings/kasol-cottage",
     },
-    price: 1800,
-    location: "Amsterdam",
-    country: "Netherlands",
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e",
+        filename: "sampleListings/kasol-cottage-1",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8",
+        filename: "sampleListings/kasol-cottage-2",
+      },
+    ],
+    price: 2700,
+    location: "Kasol, Himachal Pradesh",
+    country: "India",
+    geometry: { type: "Point", coordinates: [77.3152, 32.0098] },
+    propertyType: "Cottage",
+    amenities: ["WiFi", "Parking", "Balcony", "Garden"],
+    highlights: ["Parvati Valley Views", "Mountain Escape", "River Nearby"],
   },
+
   {
-    title: "Private Island Retreat",
+    title: "Elegant Palace Style Stay",
     description:
-      "Have an entire island to yourself for a truly exclusive and unforgettable vacation experience.",
+      "Discover the charm of Jodhpur in this elegant heritage-inspired property with traditional architecture, beautiful courtyards and comfortable rooms.",
     image: {
-      url: "https://images.unsplash.com/photo-1618140052121-39fc6db33972?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8bG9kZ2V8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=800&q=60",
-      filename: "sampleListings/private-island",
+      url: "https://images.unsplash.com/photo-1582719508461-905c673771fd",
+      filename: "sampleListings/jodhpur-stay",
     },
-    price: 10000,
-    location: "Fiji",
-    country: "Fiji",
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1582719508461-905c673771fd",
+        filename: "sampleListings/jodhpur-stay-1",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1566073771259-6a8506099945",
+        filename: "sampleListings/jodhpur-stay-2",
+      },
+    ],
+    price: 4600,
+    location: "Jodhpur, Rajasthan",
+    country: "India",
+    geometry: { type: "Point", coordinates: [73.0243, 26.2855] },
+    propertyType: "Heritage Stay",
+    amenities: ["WiFi", "AC", "Restaurant", "Courtyard"],
+    highlights: ["Traditional Architecture", "Cultural Experience", "Heritage Interiors"],
   },
+
   {
-    title: "Charming Cottage in the Cotswolds",
+    title: "Luxury Tea Estate Retreat",
     description:
-      "Escape to the picturesque Cotswolds in this quaint and charming cottage with a thatched roof.",
+      "A beautiful retreat surrounded by lush tea plantations in Darjeeling. Enjoy peaceful mornings, scenic views and a comfortable mountain stay.",
     image: {
-      url: "https://images.unsplash.com/photo-1602088113235-229c19758e9f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8YmVhY2glMjB2YWNhdGlvbnxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60",
-      filename: "sampleListings/cotswolds-cottage",
+      url: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8",
+      filename: "sampleListings/darjeeling-retreat",
     },
-    price: 1200,
-    location: "Cotswolds",
-    country: "United Kingdom",
-  },
-  {
-    title: "Historic Brownstone in Boston",
-    description:
-      "Step back in time in this elegant historic brownstone located in the heart of Boston.",
-    image: {
-      url: "https://images.unsplash.com/photo-1533619239233-6280475a633a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fHNreSUyMHZhY2F0aW9ufGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
-      filename: "sampleListings/historic-brownstone",
-    },
-    price: 2200,
-    location: "Boston",
-    country: "United States",
-  },
-  {
-    title: "Beachfront Bungalow in Bali",
-    description:
-      "Relax on the sandy shores of Bali in this beautiful beachfront bungalow with a private pool.",
-    image: {
-      url: "https://images.unsplash.com/photo-1602391833977-358a52198938?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzJ8fGNhbXBpbmd8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=800&q=60",
-      filename: "sampleListings/bali-bungalow",
-    },
-    price: 1800,
-    location: "Bali",
-    country: "Indonesia",
-  },
-  {
-    title: "Mountain View Cabin in Banff",
-    description:
-      "Enjoy breathtaking mountain views from this cozy cabin in the Canadian Rockies.",
-    image: {
-      url: "https://images.unsplash.com/photo-1521401830884-6c03c1c87ebb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fGxvZGdlfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
-      filename: "sampleListings/banff-cabin",
-    },
-    price: 1500,
-    location: "Banff",
-    country: "Canada",
-  },
-  {
-    title: "Art Deco Apartment in Miami",
-    description:
-      "Step into the glamour of the 1920s in this stylish Art Deco apartment in South Beach.",
-    image: {
-      url: "https://plus.unsplash.com/premium_photo-1670963964797-942df1804579?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fGxvZGdlfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
-      filename: "sampleListings/miami-art-deco",
-    },
-    price: 1600,
-    location: "Miami",
-    country: "United States",
-  },
-  {
-    title: "Tropical Villa in Phuket",
-    description:
-      "Escape to a tropical paradise in this luxurious villa with a private infinity pool in Phuket.",
-    image: {
-      url: "https://images.unsplash.com/photo-1470165301023-58dab8118cc9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fGxvZGdlfGVufDB8fDB8fDA%3D&auto=format&fit=crop&w=800&q=60",
-      filename: "sampleListings/phuket-villa",
-    },
-    price: 3000,
-    location: "Phuket",
-    country: "Thailand",
-  },
-  {
-    title: "Historic Castle in Scotland",
-    description:
-      "Live like royalty in this historic castle in the Scottish Highlands. Explore the rugged beauty of the area.",
-    image: {
-      url: "https://images.unsplash.com/photo-1585543805890-6051f7829f98?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fGJlYWNoJTIwdmFjYXRpb258ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=800&q=60",
-      filename: "sampleListings/scottish-castle",
-    },
-    price: 4000,
-    location: "Scottish Highlands",
-    country: "United Kingdom",
-  },
-  {
-    title: "Desert Oasis in Dubai",
-    description:
-      "Experience luxury in the middle of the desert in this opulent oasis in Dubai with a private pool.",
-    image: {
-      url: "https://images.unsplash.com/photo-1518684079-3c830dcef090?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZHViYWl8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=800&q=60",
-      filename: "sampleListings/dubai-oasis",
-    },
-    price: 5000,
-    location: "Dubai",
-    country: "United Arab Emirates",
-  },
-  {
-    title: "Rustic Log Cabin in Montana",
-    description:
-      "Unplug and unwind in this cozy log cabin surrounded by the natural beauty of Montana.",
-    image: {
-      url: "https://images.unsplash.com/photo-1586375300773-8384e3e4916f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fGxvZGdlfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
-      filename: "sampleListings/montana-cabin",
-    },
-    price: 1100,
-    location: "Montana",
-    country: "United States",
-  },
-  {
-    title: "Beachfront Villa in Greece",
-    description:
-      "Enjoy the crystal-clear waters of the Mediterranean in this beautiful beachfront villa on a Greek island.",
-    image: {
-      url: "https://images.unsplash.com/photo-1602343168117-bb8ffe3e2e9f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8dmlsbGF8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=800&q=60",
-      filename: "sampleListings/greece-villa",
-    },
-    price: 2500,
-    location: "Mykonos",
-    country: "Greece",
-  },
-  {
-    title: "Eco-Friendly Treehouse Retreat",
-    description:
-      "Stay in an eco-friendly treehouse nestled in the forest. It's the perfect escape for nature lovers.",
-    image: {
-      url: "https://images.unsplash.com/photo-1488462237308-ecaa28b729d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8c2t5JTIwdmFjYXRpb258ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=800&q=60",
-      filename: "sampleListings/eco-treehouse",
-    },
-    price: 750,
-    location: "Costa Rica",
-    country: "Costa Rica",
-  },
-  {
-    title: "Historic Cottage in Charleston",
-    description:
-      "Experience the charm of historic Charleston in this beautifully restored cottage with a private garden.",
-    image: {
-      url: "https://images.unsplash.com/photo-1587381420270-3e1a5b9e6904?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGxvZGdlfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
-      filename: "sampleListings/charleston-cottage",
-    },
-    price: 1600,
-    location: "Charleston",
-    country: "United States",
-  },
-  {
-    title: "Modern Apartment in Tokyo",
-    description:
-      "Explore the vibrant city of Tokyo from this modern and centrally located apartment.",
-    image: {
-      url: "https://images.unsplash.com/photo-1480796927426-f609979314bd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fHRva3lvfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
-      filename: "sampleListings/tokyo-apartment",
-    },
-    price: 2000,
-    location: "Tokyo",
-    country: "Japan",
-  },
-  {
-    title: "Lakefront Cabin in New Hampshire",
-    description:
-      "Spend your days by the lake in this cozy cabin in the scenic White Mountains of New Hampshire.",
-    image: {
-      url: "https://images.unsplash.com/photo-1578645510447-e20b4311e3ce?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NDF8fGNhbXBpbmd8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=800&q=60",
-      filename: "sampleListings/new-hampshire-cabin",
-    },
-    price: 1200,
-    location: "New Hampshire",
-    country: "United States",
-  },
-  {
-    title: "Luxury Villa in the Maldives",
-    description:
-      "Indulge in this overwater villa in the Maldives with stunning views of the Indian Ocean.",
-    image: {
-      url: "https://images.unsplash.com/photo-1439066615861-d1af74d74000?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8bGFrZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60",
-      filename: "sampleListings/maldives-villa",
-    },
-    price: 6000,
-    location: "Maldives",
-    country: "Maldives",
-  },
-  {
-    title: "Ski Chalet in Aspen",
-    description:
-      "Hit the slopes in style with this luxurious ski chalet in the world-famous Aspen ski resort.",
-    image: {
-      url: "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fGxha2V8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=800&q=60",
-      filename: "sampleListings/aspen-ski-chalet",
-    },
-    price: 4000,
-    location: "Aspen",
-    country: "United States",
-  },
-  {
-    title: "Secluded Beach House in Costa Rica",
-    description:
-      "Escape to a secluded beach house on the Pacific coast of Costa Rica. Surf, relax, and unwind.",
-    image: {
-      url: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YmVhY2glMjBob3VzZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60",
-      filename: "sampleListings/costa-rica-beach-house",
-    },
-    price: 1800,
-    location: "Costa Rica",
-    country: "Costa Rica",
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8",
+        filename: "sampleListings/darjeeling-retreat-1",
+      },
+      {
+        url: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e",
+        filename: "sampleListings/darjeeling-retreat-2",
+      },
+    ],
+    price: 4100,
+    location: "Darjeeling, West Bengal",
+    country: "India",
+    geometry: { type: "Point", coordinates: [88.2636, 27.0360] },
+    propertyType: "Resort",
+    amenities: ["WiFi", "Restaurant", "Garden", "Parking"],
+    highlights: ["Tea Garden Views", "Mountain Scenery", "Peaceful Stay"],
   },
 ];
 

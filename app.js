@@ -52,7 +52,7 @@ const User = require("./models/user.js");
 // User authentication routes.
 const userRouter = require("./routes/user.js");
 
-
+const wishlistRouter = require("./routes/wishlist.js");
 // ============================================================
 // 2. CONFIGURING EXPRESS APPLICATION
 // ============================================================
@@ -234,6 +234,7 @@ app.use("/listings/:id/reviews", reviewRouter);
 // User routes such as signup, login and logout.
 app.use("/", userRouter);
 
+app.use("/wishlist", wishlistRouter);
 
 // ============================================================
 // 10. 404 ROUTE - HANDLE UNKNOWN URLS

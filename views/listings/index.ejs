@@ -1,263 +1,646 @@
+
 <% layout('/layouts/boilerplate') -%>
+
 <style>
+  /* =========================================
+     WANDERLUST - SLATE BLUE & LAVENDER
+     LISTINGS PAGE
+  ========================================= */
+
   :root {
-    --primary: #243B5A;
-    --steel: #527A9B;
-    --secondary: #A9B8C8;
-    --background: #F1F4F7;
-    --border: #E1E7ED;
-    --muted: #788697;
+    --navy: #303B59;
+    --navy-light: #52658C;
+    --blue: #8798C1;
+    --light-blue: #E4E8F5;
+
+    --page-bg: #F7F8FC;
+    --white: #FFFFFF;
+
+    --text: #303B50;
+    --muted: #78839B;
+    --border: #E1E5F0;
   }
 
-  /* Main page */
-  .explore-container {
-    padding-top: 30px;
-    padding-bottom: 55px;
+  /* =========================================
+     MAIN PAGE
+  ========================================= */
+
+  body {
+    background: var(--page-bg) !important;
+    color: var(--text);
   }
 
-  /* Page heading */
-  .explore-heading {
-    margin-bottom: 28px;
+  .listings-container {
+    padding-top: 15px;
+    padding-bottom: 45px;
   }
 
-  .explore-heading h2 {
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--primary);
-    margin-bottom: 7px;
-  }
+  /* =========================================
+     CATEGORY FILTERS
+  ========================================= */
 
-  .explore-heading p {
-    color: var(--muted);
-    margin-bottom: 0;
-    font-size: 15px;
-  }
-
-  /* Category filters */
   #filters {
     display: flex;
+    align-items: center;
     gap: 34px;
     overflow-x: auto;
-    padding: 12px 2px 18px;
-    margin-bottom: 28px;
-    scrollbar-width: none;
+    padding: 18px 5px;
+    margin-bottom: 22px;
     border-bottom: 1px solid var(--border);
-  }
-
-  #filters::-webkit-scrollbar {
-    display: none;
+    scrollbar-width: thin;
   }
 
   .filter {
-    min-width: 78px;
+    min-width: 65px;
     text-align: center;
     color: var(--muted);
     cursor: pointer;
-    transition: all 0.25s ease;
-    border-bottom: 2px solid transparent;
-    padding-bottom: 10px;
-  }
-
-  .filter i {
-    font-size: 22px;
-    margin-bottom: 9px;
-    color: var(--steel);
-    transition: color 0.25s ease;
-  }
-
-  .filter p {
-    font-size: 13px;
-    font-weight: 600;
-    white-space: nowrap;
-    margin: 0;
+    opacity: 0.85;
+    transition: 0.2s ease;
   }
 
   .filter:hover {
-    color: var(--primary);
-    border-bottom-color: var(--primary);
-    transform: translateY(-2px);
+    color: var(--navy-light);
+    opacity: 1;
   }
 
-  .filter:hover i {
-    color: var(--primary);
+  .filter i {
+    font-size: 1.35rem;
+    margin-bottom: 8px;
   }
 
-  /* Listing cards */
-  .listing-card {
-    margin-bottom: 15px;
-  }
-
-  .listing-link {
-    text-decoration: none;
-    color: inherit;
-    display: block;
-    height: 100%;
-  }
-
-  .listing-card .card {
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    overflow: hidden;
-    background: #FFFFFF;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-
-  .listing-card .card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(36, 59, 90, 0.11);
-  }
-
-  .listing-card img {
-    width: 100%;
-    height: 235px;
-    object-fit: cover;
-    transition: transform 0.4s ease;
-  }
-
-  .listing-card .card:hover img {
-    transform: scale(1.04);
-  }
-
-  .listing-card .card-body {
-    padding: 16px 14px;
-  }
-
-  .listing-card .card-text {
-    font-size: 14px;
-    line-height: 1.7;
-    color: var(--muted);
+  .filter p {
+    font-size: 0.85rem;
     margin: 0;
+    white-space: nowrap;
+    color: inherit;
   }
 
-  .listing-card .card-text b {
-    display: inline-block;
-    font-size: 15px;
+  .filter.active {
+    color: var(--navy);
+    opacity: 1;
+    border-bottom: 3px solid var(--navy-light);
+    padding-bottom: 9px;
+  }
+
+  /* =========================================
+     PAGE HEADING
+  ========================================= */
+
+  .explore-heading {
+    color: var(--navy);
+    font-size: 2rem;
+    font-weight: 750;
+    margin: 25px 0;
+  }
+
+  /* =========================================
+     LISTING GRID
+  ========================================= */
+
+  .listing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .listing-card {
+    width: 100%;
+  }
+
+  .listings-container .listing-card .card {
+    min-height: 390px !important;
+    border-radius: 16px !important;
+    overflow: hidden;
+  }
+
+  /* =========================================
+     LISTING IMAGE
+  ========================================= */
+
+  .listing-image-wrapper {
+    height: 250px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .listing-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* =========================================
+     FAVOURITE ICON
+  ========================================= */
+
+  .favorite-icon {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 37px;
+    height: 37px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--navy);
+    background: rgba(255, 255, 255, 0.95);
+
+    font-size: 1.15rem;
+    border-radius: 50%;
+
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    z-index: 2;
+
+    box-shadow: 0 2px 8px rgba(48, 59, 89, 0.14);
+    transition: 0.25s ease;
+  }
+
+  .favorite-icon:hover {
+    color: #dc3545;
+    transform: scale(1.1);
+  }
+
+  /* =========================================
+     CARD DESCRIPTION
+  ========================================= */
+
+  .listings-container .listing-card .card .card-body {
+    background: var(--white) !important;
+    padding: 16px !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* =========================================
+     LISTING TITLE
+  ========================================= */
+
+  .listing-title {
+    color: var(--navy);
+    font-size: 1.02rem;
     font-weight: 700;
-    color: var(--primary);
-    margin-bottom: 3px;
+    margin-bottom: 8px;
   }
 
-  .price {
-    color: var(--primary);
-    font-weight: 700;
-    font-size: 15px;
+  /* =========================================
+     LISTING LOCATION
+  ========================================= */
+
+  .listing-location {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
   }
 
-  /* Mobile responsive design */
-  @media (max-width: 576px) {
-    .explore-container {
-      padding-top: 22px;
+  .listing-location i {
+    color: var(--navy-light);
+    margin-right: 3px;
+  }
+
+  /* =========================================
+     LISTING PRICE
+  ========================================= */
+
+  .listing-price {
+    color: var(--navy);
+    font-size: 0.97rem;
+    font-weight: 750;
+    margin-bottom: 0;
+  }
+
+  .listing-price span {
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  /* =========================================
+     EMPTY LISTINGS
+  ========================================= */
+
+  .no-listings {
+    text-align: center;
+    padding: 60px 15px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    color: var(--muted);
+    box-shadow: 0 4px 15px rgba(48, 59, 89, 0.05);
+  }
+
+  .no-listings h3 {
+    color: var(--navy);
+  }
+
+  .no-listings p {
+    color: var(--muted);
+  }
+
+  /* =========================================
+     RESPONSIVE DESIGN
+  ========================================= */
+
+  @media (max-width: 1100px) {
+    .listing-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 768px) {
+    .listing-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 15px;
     }
 
-    .explore-heading h2 {
-      font-size: 24px;
+    .listing-image-wrapper {
+      height: 200px;
+    }
+
+    .explore-heading {
+      font-size: 1.65rem;
     }
 
     #filters {
       gap: 25px;
     }
+  }
 
-    .listing-card img {
-      height: 220px;
+  @media (max-width: 480px) {
+    .listing-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .listing-image-wrapper {
+      height: 230px;
     }
   }
+
+
+/* =========================================
+   ADVANCED SEARCH AND FILTERS
+========================================= */
+
+.advanced-search {
+  background: #fff;
+  padding: 22px;
+  margin: 20px 0 30px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(48, 59, 89, 0.06);
+}
+
+.advanced-search form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.search-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.search-field label {
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.search-field input,
+.search-field select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+  background: #fff;
+  color: var(--text);
+}
+
+.search-field input:focus,
+.search-field select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(135, 152, 193, 0.15);
+}
+
+.filter-buttons {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+}
+
+.search-btn,
+.clear-btn {
+  padding: 11px 18px;
+  border-radius: 9px;
+  text-decoration: none;
+  text-align: center;
+  font-weight: 600;
+}
+
+.search-btn {
+  background: var(--navy);
+  color: white;
+  border: none;
+}
+
+.search-btn:hover {
+  background: var(--navy-light);
+}
+
+.clear-btn {
+  background: var(--light-blue);
+  color: var(--navy);
+}
+
+.clear-btn:hover {
+  background: #d5dcef;
+  color: var(--navy);
+}
+
+@media (max-width: 768px) {
+  .advanced-search form {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .advanced-search form {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
 </style>
 
-  <div class="container explore-container">
 
-    <!-- Page heading -->
-    <div class="explore-heading">
-      <h2>Explore stays</h2>
-      <p>Find your perfect place for your next adventure.</p>
+<div class="container listings-container">
+
+  <!-- =====================================
+       CATEGORY FILTERS
+  ====================================== -->
+
+  <div id="filters">
+
+    <div class="filter active">
+      <i class="fa-solid fa-globe"></i>
+      <p>All</p>
     </div>
 
-    <!-- Category filters -->
-    <div id="filters">
-
-      <div class="filter">
-        <i class="fa-solid fa-fire"></i>
-        <p>Trending</p>
-      </div>
-
-      <div class="filter">
-        <i class="fa-solid fa-bed"></i>
-        <p>Rooms</p>
-      </div>
-
-      <div class="filter">
-        <i class="fa-solid fa-mountain-city"></i>
-        <p>Iconic Cities</p>
-      </div>
-
-      <div class="filter">
-        <i class="fa-solid fa-mountain"></i>
-        <p>Mountains</p>
-      </div>
-
-      <div class="filter">
-        <i class="fa-brands fa-fort-awesome"></i>
-        <p>Castles</p>
-      </div>
-
-      <div class="filter">
-        <i class="fa-solid fa-person-swimming"></i>
-        <p>Amazing Pools</p>
-      </div>
-
-      <div class="filter">
-        <i class="fa-solid fa-campground"></i>
-        <p>Camping</p>
-      </div>
-
-      <div class="filter">
-        <i class="fa-solid fa-cow"></i>
-        <p>Farms</p>
-      </div>
-
-      <div class="filter">
-        <i class="fa-solid fa-snowflake"></i>
-        <p>Arctic</p>
-      </div>
-
+    <div class="filter">
+      <i class="fa-solid fa-mountain"></i>
+      <p>Mountains</p>
     </div>
 
-    <!-- Listing cards -->
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
+    <div class="filter">
+      <i class="fa-solid fa-water"></i>
+      <p>Beach</p>
+    </div>
 
-      <% for(let listing of allListings) { %>
+    <div class="filter">
+      <i class="fa-solid fa-city"></i>
+      <p>City</p>
+    </div>
 
-        <div class="col listing-card">
+    <div class="filter">
+      <i class="fa-solid fa-campground"></i>
+      <p>Camping</p>
+    </div>
 
-          <a href="/listings/<%= listing._id %>" class="listing-link">
+    <div class="filter">
+      <i class="fa-solid fa-snowflake"></i>
+      <p>Arctic</p>
+    </div>
 
-            <div class="card h-100">
+    <div class="filter">
+      <i class="fa-solid fa-house"></i>
+      <p>Rooms</p>
+    </div>
 
-              <img src="<%= listing.image.url %>" class="card-img-top" alt="<%= listing.title %>">
-
-              <div class="card-body">
-
-                <p class="card-text">
-                  <b>
-                    <%= listing.title %>
-                  </b>
-                  <br>
-
-                  <span class="price">
-                    &#8377; <%= listing.price.toLocaleString("en-IN") %>
-                  </span>
-                  / night
-                </p>
-
-              </div>
-
-            </div>
-
-          </a>
-
-        </div>
-
-        <% } %>
-
+    <div class="filter">
+      <i class="fa-solid fa-fire"></i>
+      <p>Trending</p>
     </div>
 
   </div>
+
+
+  <!-- =====================================
+       PAGE HEADING
+  ====================================== -->
+
+  <h2 class="explore-heading">Explore all stays</h2>
+
+<!-- ADVANCED SEARCH AND FILTERS -->
+<div class="advanced-search">
+
+  <form action="/listings" method="GET">
+
+    <!-- SEARCH BY TITLE, LOCATION OR COUNTRY -->
+    <div class="search-field">
+      <label for="search">Search destination</label>
+      <input
+        type="text"
+        id="search"
+        name="search"
+        placeholder="Try Goa, Manali, Jaipur..."
+        value="<%= filters.search %>"
+      >
+    </div>
+
+    <!-- MINIMUM PRICE -->
+    <div class="search-field">
+      <label for="minPrice">Minimum price (₹)</label>
+      <input
+        type="number"
+        id="minPrice"
+        name="minPrice"
+        min="0"
+        placeholder="Min price"
+        value="<%= filters.minPrice %>"
+      >
+    </div>
+
+    <!-- MAXIMUM PRICE -->
+    <div class="search-field">
+      <label for="maxPrice">Maximum price (₹)</label>
+      <input
+        type="number"
+        id="maxPrice"
+        name="maxPrice"
+        min="0"
+        placeholder="Max price"
+        value="<%= filters.maxPrice %>"
+      >
+    </div>
+
+    <!-- PROPERTY TYPE -->
+    <div class="search-field">
+      <label for="propertyType">Property type</label>
+      <select id="propertyType" name="propertyType">
+        <option value="">All Properties</option>
+        <option value="Hotel" <%= filters.propertyType === "Hotel" ? "selected" : "" %>>Hotel</option>
+        <option value="Villa" <%= filters.propertyType === "Villa" ? "selected" : "" %>>Villa</option>
+        <option value="Apartment" <%= filters.propertyType === "Apartment" ? "selected" : "" %>>Apartment</option>
+        <option value="Cottage" <%= filters.propertyType === "Cottage" ? "selected" : "" %>>Cottage</option>
+        <option value="Other" <%= filters.propertyType === "Other" ? "selected" : "" %>>Other</option>
+      </select>
+    </div>
+
+    <!-- SORTING -->
+    <div class="search-field">
+      <label for="sort">Sort by price</label>
+      <select id="sort" name="sort">
+        <option value="">Default</option>
+        <option value="lowToHigh" <%= filters.sort === "lowToHigh" ? "selected" : "" %>>
+          Price: Low to High
+        </option>
+        <option value="highToLow" <%= filters.sort === "highToLow" ? "selected" : "" %>>
+          Price: High to Low
+        </option>
+        <option value="newest" <%= filters.sort === "newest" ? "selected" : "" %>>
+          Newest First
+        </option>
+      </select>
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="filter-buttons">
+      <button type="submit" class="search-btn">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        Search
+      </button>
+
+      <a href="/listings" class="clear-btn">
+        Clear Filters
+      </a>
+    </div>
+
+  </form>
+</div>
+
+
+
+  <!-- =====================================
+       LISTINGS
+  ====================================== -->
+
+  <% if (allListings.length > 0) { %>
+
+    <div class="listing-grid">
+
+      <% for (let listing of allListings) { %>
+
+        <div class="listing-card">
+
+          <div class="card">
+
+            <!-- Listing Image -->
+            <div class="listing-image-wrapper">
+
+              <a href="/listings/<%= listing._id %>">
+
+                <img
+                  src="<%= listing.image.url %>"
+                  alt="<%= listing.title %>"
+                  class="listing-image"
+                  loading="eager"
+                >
+
+              </a>
+
+              <!-- Wishlist Heart -->
+              <% if (currUser) { %>
+
+                <form
+                  action="/wishlist/<%= listing._id %>"
+                  method="POST"
+                  style="position: absolute; top: 14px; right: 14px; z-index: 3;"
+                >
+
+                  <button
+                    type="submit"
+                    class="favorite-icon"
+                    title="Add to Wishlist"
+                  >
+
+                    <% if (wishlistIds.includes(listing._id.toString())) { %>
+
+                      <i class="fa-solid fa-heart" style="color: #dc3545;"></i>
+
+                    <% } else { %>
+
+                      <i class="fa-regular fa-heart"></i>
+
+                    <% } %>
+
+                  </button>
+
+                </form>
+
+              <% } %>
+
+            </div>
+
+
+            <!-- Listing Information -->
+            <div class="card-body">
+
+              <a
+                href="/listings/<%= listing._id %>"
+                class="listing-link"
+                style="text-decoration: none;"
+              >
+
+                <h5 class="listing-title">
+                  <%= listing.title %>
+                </h5>
+
+                <p class="listing-location">
+                  <i class="fa-solid fa-location-dot"></i>
+                  <%= listing.location %>, <%= listing.country %>
+                </p>
+
+                <p class="listing-price">
+                  ₹ <%= Number(listing.price).toLocaleString("en-IN") %>
+                  <span>/ night</span>
+                </p>
+
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      <% } %>
+
+    </div>
+
+  <% } else { %>
+
+    <!-- No Listings Available -->
+    <div class="no-listings">
+
+      <h3>No listings found</h3>
+
+      <p>
+        There are currently no available listings.
+      </p>
+
+    </div>
+
+  <% } %>
+
+</div>

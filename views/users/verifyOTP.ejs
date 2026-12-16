@@ -1,0 +1,47 @@
+<% layout('/layouts/boilerplate') -%>
+
+<div class="row mt-5">
+    <div class="col-md-6 offset-md-3">
+
+        <h3>Verify OTP</h3>
+        <p>Enter the six-digit OTP to continue.</p>
+
+        <% if (otp) { %>
+            <div class="alert alert-warning">
+                Development OTP: <strong><%= otp %></strong>
+            </div>
+        <% } %>
+
+        <form action="/verify-otp" method="POST">
+
+            <input
+                type="hidden"
+                name="email"
+                value="<%= email %>"
+            >
+
+            <div class="mb-3">
+                <label for="otp" class="form-label">
+                    Enter OTP
+                </label>
+
+                <input
+                    id="otp"
+                    type="text"
+                    name="otp"
+                    class="form-control"
+                    inputmode="numeric"
+                    pattern="[0-9]{6}"
+                    maxlength="6"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Verify OTP
+            </button>
+
+        </form>
+
+    </div>
+</div>

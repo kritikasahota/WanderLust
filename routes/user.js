@@ -9,23 +9,44 @@ const { saveRedirectUrl } = require("../middleware.js");
 const userController = require("../controllers/users.js");
 
 // ============================================================
-// 1. FORGOT PASSWORD ROUTES
+// 1. FORGOT PASSWORD + OTP VERIFICATION ROUTES
 // ============================================================
 
-// GET /forgot-password
-// Displays the forgot password form.
+// Display forgot password form.
 router.get(
   "/forgot-password",
   userController.renderForgotPasswordForm
 );
 
-// POST /forgot-password
-// Handles the password reset request and sends the email.
+// Generate OTP.
 router.post(
   "/forgot-password",
   wrapAsync(userController.forgotPassword)
 );
 
+// Display OTP verification form.
+router.get(
+  "/verify-otp",
+  userController.renderVerifyOTPForm
+);
+
+// Verify submitted OTP.
+router.post(
+  "/verify-otp",
+  wrapAsync(userController.verifyOTP)
+);
+
+// Display new password form after OTP verification.
+router.get(
+  "/reset-password",
+  userController.renderResetPasswordForm
+);
+
+// Save the new password.
+router.post(
+  "/reset-password",
+  wrapAsync(userController.resetPassword)
+);
 // ============================================================
 // 2. SIGNUP ROUTES
 // ============================================================

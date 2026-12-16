@@ -19,20 +19,40 @@ const userSchema = new Schema({
         required: true
     },
 
-    // PASSWORD RESET TOKEN
-    // Stores a temporary token generated when a user requests
-    // a password reset.
-    resetPasswordToken: {
-        type: String,
-        default: null
-    },
+    // ==========================================
+// PASSWORD RESET OTP FIELDS
+// ==========================================
 
-    // PASSWORD RESET EXPIRY
-    // Stores the date and time until which the reset token is valid.
-    resetPasswordExpires: {
-        type: Date,
-        default: null
-    }
+// Stores the hashed OTP, not the original OTP.
+resetPasswordOTP: {
+    type: String,
+    default: null
+},
+
+// Stores the OTP expiry date and time.
+resetPasswordOTPExpires: {
+    type: Date,
+    default: null
+},
+
+// Tracks incorrect OTP attempts.
+resetPasswordAttempts: {
+    type: Number,
+    default: 0
+},
+
+// ==========================================
+// WISHLIST FIELD
+// ==========================================
+
+// Stores the IDs of listings saved by this user.
+// One user can save multiple listings.
+wishlist: [
+    {
+        type: Schema.Types.ObjectId,
+        ref: "Listing",
+    },
+],
 });
 
 // Applying the passport-local-mongoose plugin to the User schema.
