@@ -53,6 +53,10 @@ const User = require("./models/user.js");
 const userRouter = require("./routes/user.js");
 
 const wishlistRouter = require("./routes/wishlist.js");
+
+const bookingRouter = require("./routes/booking.js");
+
+const hostRouter = require("./routes/host.js");
 // ============================================================
 // 2. CONFIGURING EXPRESS APPLICATION
 // ============================================================
@@ -219,7 +223,11 @@ app.use((req, res, next) => {
   next();
 });
 
-
+// Store the current page URL for navbar active-link styling
+app.use((req, res, next) => {
+    res.locals.currentPath = req.path;
+    next();
+});
 // ============================================================
 // 9. MOUNTING ROUTERS
 // ============================================================
@@ -235,7 +243,9 @@ app.use("/listings/:id/reviews", reviewRouter);
 app.use("/", userRouter);
 
 app.use("/wishlist", wishlistRouter);
-
+// All booking routes start with /bookings.
+app.use("/bookings", bookingRouter);
+app.use("/host", hostRouter);
 // ============================================================
 // 10. 404 ROUTE - HANDLE UNKNOWN URLS
 // ============================================================

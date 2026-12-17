@@ -75,6 +75,25 @@ geometry: {
     default: "Other",
   },
 
+
+  // LISTING CATEGORY
+  // Stores the travel category of the property.
+  // Examples: Mountains, Beach, City, Camping, Arctic, Rooms.
+  category: {
+    type: String,
+    enum: [
+      "Mountains",
+      "Beach",
+      "City",
+      "Camping",
+      "Arctic",
+      "Rooms",
+      "Trending"
+    ],
+    default: "Rooms"
+  },
+
+
   // AMENITIES
   // Stores facilities available at the property.
   // A listing can have multiple amenities.
@@ -89,6 +108,12 @@ geometry: {
     type: [String],
     default: [],
   },
+   
+
+isTrending: {
+    type: Boolean,
+    default: false
+},
 
 
   // ----------------------------------------------------------

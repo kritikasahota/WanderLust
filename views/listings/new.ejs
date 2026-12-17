@@ -239,10 +239,6 @@
         class="form-control"
         accept="image/*"
         multiple>
-
-      <div class="form-text">
-        You can upload up to 5 images of your property.
-      </div>
     </div>
 
     <!-- PROPERTY TYPE -->
@@ -261,6 +257,45 @@
         <option value="Resort">Resort</option>
         <option value="Other">Other</option>
       </select>
+    </div>
+
+    <!-- LISTING CATEGORY -->
+
+    <div class="mb-3">
+      <label class="form-label">Listing Category</label>
+
+      <select name="listing[category]" class="form-select" required>
+        <option value="" disabled selected>Select category</option>
+        <option value="Mountains">Mountains</option>
+        <option value="Beach">Beach</option>
+        <option value="City">City</option>
+        <option value="Camping">Camping</option>
+        <option value="Arctic">Arctic</option>
+        <option value="Rooms">Rooms</option>
+      </select>
+
+      <div class="invalid-feedback">
+        Please select a listing category.
+      </div>
+    </div>
+
+    <!-- TRENDING LISTING -->
+
+    <div class="mb-3">
+      <div class="form-check">
+
+        <input
+          type="checkbox"
+          name="listing[isTrending]"
+          value="true"
+          class="form-check-input"
+          id="isTrending">
+
+        <label class="form-check-label" for="isTrending">
+          Show this listing in Trending
+        </label>
+
+      </div>
     </div>
 
     <!-- PRICE AND LOCATION -->
@@ -317,12 +352,16 @@
         "Air Conditioning",
         "Kitchen",
         "TV",
+        "Restaurant",
+        "Heating",
+        "Attached Bathroom",
         "Mountain View",
         "Sea View",
         "Pet Friendly",
         "Balcony",
         "Garden",
-        "Beach Access"
+        "Beach Access",
+        "Barbecue Area"
       ]; %>
 
       <% for(let amenity of amenities) { %>
@@ -369,7 +408,12 @@
         "Perfect for Families",
         "Perfect for Couples",
         "Close to Tourist Attractions",
-        "Unique Experience"
+        "Unique Experience",
+        "Water View",
+        "Nature Retreat",
+        "Riverside Stay",
+        "Mountain View",
+        "Snow Experience"
       ]; %>
 
       <% for(let highlight of highlights) { %>

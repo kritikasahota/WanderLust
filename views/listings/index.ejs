@@ -2,228 +2,360 @@
 <% layout('/layouts/boilerplate') -%>
 
 <style>
-  /* =========================================
-     WANDERLUST - SLATE BLUE & LAVENDER
-     LISTINGS PAGE
-  ========================================= */
+/* =========================================
+   WANDERLUST - SLATE BLUE & LAVENDER
+========================================= */
 
-  :root {
+:root {
     --navy: #303B59;
     --navy-light: #52658C;
     --blue: #8798C1;
     --light-blue: #E4E8F5;
-
     --page-bg: #F7F8FC;
     --white: #FFFFFF;
-
     --text: #303B50;
     --muted: #78839B;
     --border: #E1E5F0;
-  }
+}
 
-  /* =========================================
-     MAIN PAGE
-  ========================================= */
-
-  body {
+body {
     background: var(--page-bg) !important;
     color: var(--text);
-  }
+}
 
-  .listings-container {
-    padding-top: 15px;
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.listings-container {
+    max-width: 1320px;
+    padding-top: 10px;
     padding-bottom: 45px;
-  }
+}
 
-  /* =========================================
-     CATEGORY FILTERS
-  ========================================= */
+/* =========================================
+   PAGE HEADING
+========================================= */
 
-  #filters {
-    display: flex;
+.explore-heading {
+    color: var(--navy);
+    font-size: 1.5rem;
+    font-weight: 750;
+    margin: 16px 0;
+    margin-left: 8px;
+}
+
+/* =========================================
+   CATEGORY FILTERS
+========================================= */
+
+#filters {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
     align-items: center;
-    gap: 34px;
-    overflow-x: auto;
-    padding: 18px 5px;
-    margin-bottom: 22px;
-    border-bottom: 1px solid var(--border);
-    scrollbar-width: thin;
-  }
+    width: 100%;
+    gap: 8px;
 
-  .filter {
-    min-width: 65px;
-    text-align: center;
+    background: linear-gradient(135deg, #E9ECF6, #F0F2FA);
+    border: 1px solid #DDE2F0;
+    border-radius: 14px;
+    padding: 7px 12px;
+    margin: 10px 0 16px;
+
+    box-shadow: 0 3px 10px rgba(48, 59, 89, 0.05);
+}
+
+.category-form {
+    display: contents;
+}
+
+.filter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
+    width: 100%;
+    padding: 7px 4px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    font-family: inherit;
     color: var(--muted);
     cursor: pointer;
-    opacity: 0.85;
-    transition: 0.2s ease;
-  }
+    transition: all 0.2s ease;
+}
 
-  .filter:hover {
+.filter i {
+    font-size: 18px;
     color: var(--navy-light);
-    opacity: 1;
-  }
+    transition: all 0.2s ease;
+}
 
-  .filter i {
-    font-size: 1.35rem;
-    margin-bottom: 8px;
-  }
-
-  .filter p {
-    font-size: 0.85rem;
+.filter p {
     margin: 0;
+    font-size: 11px;
+    font-weight: 550;
     white-space: nowrap;
-    color: inherit;
-  }
+}
 
-  .filter.active {
+.filter:hover {
+    background: rgba(255, 255, 255, 0.8);
     color: var(--navy);
-    opacity: 1;
-    border-bottom: 3px solid var(--navy-light);
-    padding-bottom: 9px;
-  }
+}
 
-  /* =========================================
-     PAGE HEADING
-  ========================================= */
-
-  .explore-heading {
+.filter:hover i {
     color: var(--navy);
-    font-size: 2rem;
-    font-weight: 750;
-    margin: 25px 0;
-  }
+}
 
-  /* =========================================
-     LISTING GRID
-  ========================================= */
+.filter.active {
+    background: #FFFFFF;
+    color: var(--navy);
+    font-weight: 700;
+    box-shadow: 0 2px 7px rgba(48, 59, 89, 0.09);
+}
 
-  .listing-grid {
+.filter.active i {
+    color: var(--navy);
+}
+
+/* =========================================
+   ADVANCED SEARCH - COMPACT DESIGN
+========================================= */
+
+.advanced-search {
+    background: #fff;
+    padding: 13px 16px;
+    margin: 12px 0 22px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(48, 59, 89, 0.05);
+}
+
+.advanced-search form {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px;
-  }
+    gap: 11px 14px;
+    align-items: end;
+}
 
-  .listing-card {
+.search-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.search-field label {
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.search-field input,
+.search-field select {
     width: 100%;
-  }
+    height: 39px;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: var(--text);
+    font-size: 13px;
+}
 
-  .listings-container .listing-card .card {
-    min-height: 390px !important;
+.search-field input:focus,
+.search-field select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(135, 152, 193, 0.12);
+}
+
+/* =========================================
+   SEARCH BUTTONS
+========================================= */
+
+.filter-buttons {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.search-btn,
+.clear-btn {
+    min-height: 39px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.search-btn {
+    background: var(--navy-light);
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.search-btn:hover {
+    background: var(--navy);
+    color: white;
+}
+
+.clear-btn {
+    background: var(--light-blue);
+    color: var(--navy);
+}
+
+.clear-btn:hover {
+    background: #d5dcef;
+    color: var(--navy);
+}
+
+/* =========================================
+   LISTING GRID
+========================================= */
+
+.listing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.listing-card {
+    width: 100%;
+    min-width: 0;
+}
+
+.listings-container .listing-card .card {
+    height: 100%;
+    min-height: 0 !important;
+    border: 1px solid var(--border) !important;
     border-radius: 16px !important;
     overflow: hidden;
-  }
+    background: white;
+    box-shadow: 0 3px 12px rgba(48, 59, 89, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
 
-  /* =========================================
-     LISTING IMAGE
-  ========================================= */
+.listings-container .listing-card .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 22px rgba(48, 59, 89, 0.12);
+}
 
-  .listing-image-wrapper {
-    height: 250px;
+/* =========================================
+   LISTING IMAGE
+========================================= */
+
+.listing-image-wrapper {
+    width: 100%;
+    height: 230px;
     overflow: hidden;
     position: relative;
-  }
+    flex-shrink: 0;
+}
 
-  .listing-image {
+.listing-image {
     width: 100%;
     height: 100%;
     object-fit: cover;
-  }
+    display: block;
+    transition: transform 0.4s ease;
+}
 
-  /* =========================================
-     FAVOURITE ICON
-  ========================================= */
+.listing-card:hover .listing-image {
+    transform: scale(1.04);
+}
 
-  .favorite-icon {
+/* =========================================
+   FAVOURITE ICON
+========================================= */
+
+.favorite-icon {
     position: absolute;
     top: 14px;
     right: 14px;
     width: 37px;
     height: 37px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     color: var(--navy);
     background: rgba(255, 255, 255, 0.95);
-
     font-size: 1.15rem;
     border-radius: 50%;
-
     border: none;
     padding: 0;
     cursor: pointer;
     z-index: 2;
-
     box-shadow: 0 2px 8px rgba(48, 59, 89, 0.14);
     transition: 0.25s ease;
-  }
+}
 
-  .favorite-icon:hover {
+.favorite-icon:hover {
     color: #dc3545;
     transform: scale(1.1);
-  }
+}
 
-  /* =========================================
-     CARD DESCRIPTION
-  ========================================= */
+/* =========================================
+   CARD BODY
+========================================= */
 
-  .listings-container .listing-card .card .card-body {
+.listings-container .listing-card .card .card-body {
     background: var(--white) !important;
     padding: 16px !important;
     border: none !important;
     border-radius: 0 !important;
     box-shadow: none !important;
-  }
+    flex-grow: 1;
+}
 
-  /* =========================================
-     LISTING TITLE
-  ========================================= */
-
-  .listing-title {
+.listing-title {
     color: var(--navy);
     font-size: 1.02rem;
     font-weight: 700;
     margin-bottom: 8px;
-  }
+}
 
-  /* =========================================
-     LISTING LOCATION
-  ========================================= */
-
-  .listing-location {
+.listing-location {
     color: var(--muted);
     font-size: 0.9rem;
     margin-bottom: 10px;
-  }
+}
 
-  .listing-location i {
+.listing-location i {
     color: var(--navy-light);
     margin-right: 3px;
-  }
+}
 
-  /* =========================================
-     LISTING PRICE
-  ========================================= */
-
-  .listing-price {
+.listing-price {
     color: var(--navy);
     font-size: 0.97rem;
     font-weight: 750;
     margin-bottom: 0;
-  }
+}
 
-  .listing-price span {
+.listing-price span {
     color: var(--muted);
     font-weight: 400;
-  }
+}
 
-  /* =========================================
-     EMPTY LISTINGS
-  ========================================= */
+/* =========================================
+   NO LISTINGS
+========================================= */
 
-  .no-listings {
+.no-listings {
     text-align: center;
     padding: 60px 15px;
     background: var(--white);
@@ -231,416 +363,385 @@
     border-radius: 15px;
     color: var(--muted);
     box-shadow: 0 4px 15px rgba(48, 59, 89, 0.05);
-  }
+}
 
-  .no-listings h3 {
+.no-listings h3 {
     color: var(--navy);
-  }
+}
 
-  .no-listings p {
+.no-listings p {
     color: var(--muted);
-  }
+}
 
-  /* =========================================
-     RESPONSIVE DESIGN
-  ========================================= */
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
 
-  @media (max-width: 1100px) {
+@media (max-width: 991px) {
+
     .listing-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 768px) {
-    .listing-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px 15px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
     }
 
-    .listing-image-wrapper {
-      height: 200px;
-    }
-
-    .explore-heading {
-      font-size: 1.65rem;
+    .advanced-search form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     #filters {
-      gap: 25px;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .listing-grid {
-      grid-template-columns: 1fr;
+        grid-template-columns: repeat(4, 1fr);
     }
 
     .listing-image-wrapper {
-      height: 230px;
+        height: 210px;
     }
-  }
-
-
-/* =========================================
-   ADVANCED SEARCH AND FILTERS
-========================================= */
-
-.advanced-search {
-  background: #fff;
-  padding: 22px;
-  margin: 20px 0 30px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  box-shadow: 0 4px 15px rgba(48, 59, 89, 0.06);
 }
 
-.advanced-search form {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+@media (max-width: 576px) {
+
+    .listings-container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .explore-heading {
+        font-size: 1.2rem;
+        margin: 15px 0;
+    }
+
+    #filters {
+        display: flex;
+        overflow-x: auto;
+        gap: 8px;
+        padding: 8px;
+        border-radius: 12px;
+    }
+
+    .filter {
+        min-width: 68px;
+        flex-shrink: 0;
+    }
+
+    .filter p {
+        font-size: 10px;
+    }
+
+    .advanced-search {
+        padding: 12px;
+        margin: 10px 0 20px;
+    }
+
+    .advanced-search form {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .filter-buttons {
+        width: 100%;
+    }
+
+    .filter-buttons button,
+    .filter-buttons a {
+        flex: 1;
+    }
+
+    .listing-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .listing-image-wrapper {
+        height: 230px;
+    }
 }
-
-.search-field {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.search-field label {
-  color: var(--navy);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.search-field input,
-.search-field select {
-  width: 100%;
-  padding: 11px 12px;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  outline: none;
-  background: #fff;
-  color: var(--text);
-}
-
-.search-field input:focus,
-.search-field select:focus {
-  border-color: var(--blue);
-  box-shadow: 0 0 0 3px rgba(135, 152, 193, 0.15);
-}
-
-.filter-buttons {
-  display: flex;
-  align-items: end;
-  gap: 10px;
-}
-
-.search-btn,
-.clear-btn {
-  padding: 11px 18px;
-  border-radius: 9px;
-  text-decoration: none;
-  text-align: center;
-  font-weight: 600;
-}
-
-.search-btn {
-  background: var(--navy);
-  color: white;
-  border: none;
-}
-
-.search-btn:hover {
-  background: var(--navy-light);
-}
-
-.clear-btn {
-  background: var(--light-blue);
-  color: var(--navy);
-}
-
-.clear-btn:hover {
-  background: #d5dcef;
-  color: var(--navy);
-}
-
-@media (max-width: 768px) {
-  .advanced-search form {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 480px) {
-  .advanced-search form {
-    grid-template-columns: 1fr;
-  }
-
-  .filter-buttons {
-    flex-direction: column;
-    align-items: stretch;
-  }
-}
-
 </style>
 
 
 <div class="container listings-container">
 
-  <!-- =====================================
-       CATEGORY FILTERS
-  ====================================== -->
+    <!-- =====================================
+         CATEGORY FILTERS
+    ====================================== -->
 
-  <div id="filters">
+    <div id="filters">
 
-    <div class="filter active">
-      <i class="fa-solid fa-globe"></i>
-      <p>All</p>
+        <form action="/listings" method="GET" class="category-form">
+
+            <!-- Preserve existing search filters -->
+            <input type="hidden" name="search" value="<%= filters.search %>">
+            <input type="hidden" name="minPrice" value="<%= filters.minPrice %>">
+            <input type="hidden" name="maxPrice" value="<%= filters.maxPrice %>">
+            <input type="hidden" name="propertyType" value="<%= filters.propertyType %>">
+            <input type="hidden" name="sort" value="<%= filters.sort %>">
+
+            <button type="submit" name="category" value=""
+                class="filter <%= !filters.category ? 'active' : '' %>">
+                <i class="fa-solid fa-globe"></i>
+                <p>All</p>
+            </button>
+
+            <button type="submit" name="category" value="Mountains"
+                class="filter <%= filters.category === 'Mountains' ? 'active' : '' %>">
+                <i class="fa-solid fa-mountain"></i>
+                <p>Mountains</p>
+            </button>
+
+            <button type="submit" name="category" value="Beach"
+                class="filter <%= filters.category === 'Beach' ? 'active' : '' %>">
+                <i class="fa-solid fa-water"></i>
+                <p>Beach</p>
+            </button>
+
+            <button type="submit" name="category" value="City"
+                class="filter <%= filters.category === 'City' ? 'active' : '' %>">
+                <i class="fa-solid fa-city"></i>
+                <p>City</p>
+            </button>
+
+            <button type="submit" name="category" value="Camping"
+                class="filter <%= filters.category === 'Camping' ? 'active' : '' %>">
+                <i class="fa-solid fa-campground"></i>
+                <p>Camping</p>
+            </button>
+
+            <button type="submit" name="category" value="Arctic"
+                class="filter <%= filters.category === 'Arctic' ? 'active' : '' %>">
+                <i class="fa-solid fa-snowflake"></i>
+                <p>Arctic</p>
+            </button>
+
+            <button type="submit" name="category" value="Rooms"
+                class="filter <%= filters.category === 'Rooms' ? 'active' : '' %>">
+                <i class="fa-solid fa-house"></i>
+                <p>Rooms</p>
+            </button>
+
+            <button type="submit" name="category" value="Trending"
+                class="filter <%= filters.category === 'Trending' ? 'active' : '' %>">
+                <i class="fa-solid fa-fire"></i>
+                <p>Trending</p>
+            </button>
+
+        </form>
+
     </div>
 
-    <div class="filter">
-      <i class="fa-solid fa-mountain"></i>
-      <p>Mountains</p>
-    </div>
 
-    <div class="filter">
-      <i class="fa-solid fa-water"></i>
-      <p>Beach</p>
-    </div>
+    <!-- =====================================
+         PAGE HEADING
+    ====================================== -->
 
-    <div class="filter">
-      <i class="fa-solid fa-city"></i>
-      <p>City</p>
-    </div>
-
-    <div class="filter">
-      <i class="fa-solid fa-campground"></i>
-      <p>Camping</p>
-    </div>
-
-    <div class="filter">
-      <i class="fa-solid fa-snowflake"></i>
-      <p>Arctic</p>
-    </div>
-
-    <div class="filter">
-      <i class="fa-solid fa-house"></i>
-      <p>Rooms</p>
-    </div>
-
-    <div class="filter">
-      <i class="fa-solid fa-fire"></i>
-      <p>Trending</p>
-    </div>
-
-  </div>
+    <h2 class="explore-heading">Explore all stays</h2>
 
 
-  <!-- =====================================
-       PAGE HEADING
-  ====================================== -->
+    <!-- =====================================
+         ADVANCED SEARCH AND FILTERS
+    ====================================== -->
 
-  <h2 class="explore-heading">Explore all stays</h2>
+    <div class="advanced-search">
 
-<!-- ADVANCED SEARCH AND FILTERS -->
-<div class="advanced-search">
+        <form action="/listings" method="GET">
 
-  <form action="/listings" method="GET">
+            <!-- Preserve selected category -->
+            <input type="hidden" name="category" value="<%= filters.category %>">
 
-    <!-- SEARCH BY TITLE, LOCATION OR COUNTRY -->
-    <div class="search-field">
-      <label for="search">Search destination</label>
-      <input
-        type="text"
-        id="search"
-        name="search"
-        placeholder="Try Goa, Manali, Jaipur..."
-        value="<%= filters.search %>"
-      >
-    </div>
-
-    <!-- MINIMUM PRICE -->
-    <div class="search-field">
-      <label for="minPrice">Minimum price (₹)</label>
-      <input
-        type="number"
-        id="minPrice"
-        name="minPrice"
-        min="0"
-        placeholder="Min price"
-        value="<%= filters.minPrice %>"
-      >
-    </div>
-
-    <!-- MAXIMUM PRICE -->
-    <div class="search-field">
-      <label for="maxPrice">Maximum price (₹)</label>
-      <input
-        type="number"
-        id="maxPrice"
-        name="maxPrice"
-        min="0"
-        placeholder="Max price"
-        value="<%= filters.maxPrice %>"
-      >
-    </div>
-
-    <!-- PROPERTY TYPE -->
-    <div class="search-field">
-      <label for="propertyType">Property type</label>
-      <select id="propertyType" name="propertyType">
-        <option value="">All Properties</option>
-        <option value="Hotel" <%= filters.propertyType === "Hotel" ? "selected" : "" %>>Hotel</option>
-        <option value="Villa" <%= filters.propertyType === "Villa" ? "selected" : "" %>>Villa</option>
-        <option value="Apartment" <%= filters.propertyType === "Apartment" ? "selected" : "" %>>Apartment</option>
-        <option value="Cottage" <%= filters.propertyType === "Cottage" ? "selected" : "" %>>Cottage</option>
-        <option value="Other" <%= filters.propertyType === "Other" ? "selected" : "" %>>Other</option>
-      </select>
-    </div>
-
-    <!-- SORTING -->
-    <div class="search-field">
-      <label for="sort">Sort by price</label>
-      <select id="sort" name="sort">
-        <option value="">Default</option>
-        <option value="lowToHigh" <%= filters.sort === "lowToHigh" ? "selected" : "" %>>
-          Price: Low to High
-        </option>
-        <option value="highToLow" <%= filters.sort === "highToLow" ? "selected" : "" %>>
-          Price: High to Low
-        </option>
-        <option value="newest" <%= filters.sort === "newest" ? "selected" : "" %>>
-          Newest First
-        </option>
-      </select>
-    </div>
-
-    <!-- BUTTONS -->
-    <div class="filter-buttons">
-      <button type="submit" class="search-btn">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        Search
-      </button>
-
-      <a href="/listings" class="clear-btn">
-        Clear Filters
-      </a>
-    </div>
-
-  </form>
-</div>
-
-
-
-  <!-- =====================================
-       LISTINGS
-  ====================================== -->
-
-  <% if (allListings.length > 0) { %>
-
-    <div class="listing-grid">
-
-      <% for (let listing of allListings) { %>
-
-        <div class="listing-card">
-
-          <div class="card">
-
-            <!-- Listing Image -->
-            <div class="listing-image-wrapper">
-
-              <a href="/listings/<%= listing._id %>">
-
-                <img
-                  src="<%= listing.image.url %>"
-                  alt="<%= listing.title %>"
-                  class="listing-image"
-                  loading="eager"
+            <!-- SEARCH BY TITLE, LOCATION OR COUNTRY -->
+            <div class="search-field">
+                <label for="search">Search destination</label>
+                <input
+                    type="text"
+                    id="search"
+                    name="search"
+                    placeholder="Try Goa, Manali, Jaipur..."
+                    value="<%= filters.search %>"
                 >
+            </div>
 
-              </a>
-
-              <!-- Wishlist Heart -->
-              <% if (currUser) { %>
-
-                <form
-                  action="/wishlist/<%= listing._id %>"
-                  method="POST"
-                  style="position: absolute; top: 14px; right: 14px; z-index: 3;"
+            <!-- MINIMUM PRICE -->
+            <div class="search-field">
+                <label for="minPrice">Minimum price (₹)</label>
+                <input
+                    type="number"
+                    id="minPrice"
+                    name="minPrice"
+                    min="0"
+                    placeholder="Min price"
+                    value="<%= filters.minPrice %>"
                 >
+            </div>
 
-                  <button
-                    type="submit"
-                    class="favorite-icon"
-                    title="Add to Wishlist"
-                  >
+            <!-- MAXIMUM PRICE -->
+            <div class="search-field">
+                <label for="maxPrice">Maximum price (₹)</label>
+                <input
+                    type="number"
+                    id="maxPrice"
+                    name="maxPrice"
+                    min="0"
+                    placeholder="Max price"
+                    value="<%= filters.maxPrice %>"
+                >
+            </div>
 
-                    <% if (wishlistIds.includes(listing._id.toString())) { %>
+            <!-- PROPERTY TYPE -->
+            <div class="search-field">
+                <label for="propertyType">Property type</label>
+                <select id="propertyType" name="propertyType">
+                    <option value="">All Properties</option>
+                    <option value="Hotel" <%= filters.propertyType === "Hotel" ? "selected" : "" %>>Hotel</option>
+                    <option value="Villa" <%= filters.propertyType === "Villa" ? "selected" : "" %>>Villa</option>
+                    <option value="Apartment" <%= filters.propertyType === "Apartment" ? "selected" : "" %>>Apartment</option>
+                    <option value="Cottage" <%= filters.propertyType === "Cottage" ? "selected" : "" %>>Cottage</option>
+                    <option value="Other" <%= filters.propertyType === "Other" ? "selected" : "" %>>Other</option>
+                </select>
+            </div>
 
-                      <i class="fa-solid fa-heart" style="color: #dc3545;"></i>
+            <!-- SORTING -->
+            <div class="search-field">
+                <label for="sort">Sort by price</label>
+                <select id="sort" name="sort">
+                    <option value="">Default</option>
+                    <option value="lowToHigh" <%= filters.sort === "lowToHigh" ? "selected" : "" %>>
+                        Price: Low to High
+                    </option>
+                    <option value="highToLow" <%= filters.sort === "highToLow" ? "selected" : "" %>>
+                        Price: High to Low
+                    </option>
+                    <option value="newest" <%= filters.sort === "newest" ? "selected" : "" %>>
+                        Newest First
+                    </option>
+                </select>
+            </div>
 
-                    <% } else { %>
+            <!-- BUTTONS -->
+            <div class="filter-buttons">
 
-                      <i class="fa-regular fa-heart"></i>
+                <button type="submit" class="search-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Search
+                </button>
 
-                    <% } %>
-
-                  </button>
-
-                </form>
-
-              <% } %>
+                <a href="/listings" class="clear-btn">
+                    Clear Filters
+                </a>
 
             </div>
 
+        </form>
 
-            <!-- Listing Information -->
-            <div class="card-body">
+    </div>
 
-              <a
-                href="/listings/<%= listing._id %>"
-                class="listing-link"
-                style="text-decoration: none;"
-              >
 
-                <h5 class="listing-title">
-                  <%= listing.title %>
-                </h5>
+    <!-- =====================================
+         LISTINGS
+    ====================================== -->
 
-                <p class="listing-location">
-                  <i class="fa-solid fa-location-dot"></i>
-                  <%= listing.location %>, <%= listing.country %>
-                </p>
+    <% if (allListings.length > 0) { %>
 
-                <p class="listing-price">
-                  ₹ <%= Number(listing.price).toLocaleString("en-IN") %>
-                  <span>/ night</span>
-                </p>
+        <div class="listing-grid">
 
-              </a>
+            <% for (let listing of allListings) { %>
 
-            </div>
+                <div class="listing-card">
 
-          </div>
+                    <div class="card">
+
+                        <!-- Listing Image -->
+                        <div class="listing-image-wrapper">
+
+                            <a href="/listings/<%= listing._id %>">
+
+                                <img
+                                    src="<%= listing.image.url %>"
+                                    alt="<%= listing.title %>"
+                                    class="listing-image"
+                                    loading="eager"
+                                >
+
+                            </a>
+
+                            <!-- Wishlist Heart -->
+                            <% if (currUser) { %>
+
+                                <form
+                                    action="/wishlist/<%= listing._id %>"
+                                    method="POST"
+                                    style="position: absolute; top: 14px; right: 14px; z-index: 3;"
+                                >
+
+                                    <button
+                                        type="submit"
+                                        class="favorite-icon"
+                                        title="Add to Wishlist"
+                                    >
+
+                                        <% if (wishlistIds.includes(listing._id.toString())) { %>
+
+                                            <i class="fa-solid fa-heart" style="color: #dc3545;"></i>
+
+                                        <% } else { %>
+
+                                            <i class="fa-regular fa-heart"></i>
+
+                                        <% } %>
+
+                                    </button>
+
+                                </form>
+
+                            <% } %>
+
+                        </div>
+
+
+                        <!-- Listing Information -->
+                        <div class="card-body">
+
+                            <a
+                                href="/listings/<%= listing._id %>"
+                                class="listing-link"
+                                style="text-decoration: none;"
+                            >
+
+                                <h5 class="listing-title">
+                                    <%= listing.title %>
+                                </h5>
+
+                                <p class="listing-location">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <%= listing.location %>, <%= listing.country %>
+                                </p>
+
+                                <p class="listing-price">
+                                    ₹ <%= Number(listing.price).toLocaleString("en-IN") %>
+                                    <span>/ night</span>
+                                </p>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            <% } %>
 
         </div>
 
-      <% } %>
+    <% } else { %>
 
-    </div>
+        <!-- No Listings Available -->
+        <div class="no-listings">
 
-  <% } else { %>
+            <h3>No listings found</h3>
 
-    <!-- No Listings Available -->
-    <div class="no-listings">
+            <p>
+                There are currently no available listings.
+            </p>
 
-      <h3>No listings found</h3>
+        </div>
 
-      <p>
-        There are currently no available listings.
-      </p>
-
-    </div>
-
-  <% } %>
+    <% } %>
 
 </div>

@@ -47,6 +47,11 @@ module.exports.listingSchema = Joi.object({
       .items(Joi.string())
       .default([]),
 
+      category: Joi.string()
+  .valid("Mountains", "Beach", "City", "Camping", "Arctic", "Rooms")
+  .required(),
+
+isTrending: Joi.boolean().optional(),
   }).required(),
 });
 

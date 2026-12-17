@@ -98,16 +98,18 @@ module.exports.renderLoginForm = (req, res) => {
 // 5. Redirect to the originally requested page or /listings.
 
 module.exports.login = (req, res) => {
-  // Authentication has already been performed by Passport.
+
   req.flash("success", "Welcome back to Wanderlust");
 
-  // Retrieve the URL the user originally wanted to access.
+  // Get the originally requested URL.
   let redirectUrl = res.locals.redirectUrl || "/listings";
 
-  // Redirect the user to the intended destination.
+  // Remove the saved URL after retrieving it.
+  delete req.session.redirectUrl;
+
+  // Redirect to the appropriate page.
   res.redirect(redirectUrl);
 };
-
 // ============================================================
 // 5. LOGOUT - LOG OUT THE USER
 // ============================================================

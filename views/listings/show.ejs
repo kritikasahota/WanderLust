@@ -1,750 +1,983 @@
+
 <% layout('/layouts/boilerplate') -%>
+
 <style>
-/* =========================================
-   WANDERLUST - SHOW LISTING PAGE
-   Theme: Navy Blue + Steel Blue + Cool Grey
-========================================= */
+  :root {
+    --primary: #243B5A;
+    --primary-dark: #192D47;
+    --steel: #527A9B;
+    --slate: #A9B8C8;
+    --page-bg: #F1F4F7;
+    --card-bg: #FFFFFF;
+    --text-dark: #343F50;
+    --text-muted: #788697;
+    --border: #E1E7ED;
+  }
+
+  body {
+    background-color: var(--page-bg);
+    color: var(--text-dark);
+  }
 
-:root {
-  --primary: #243B5A;
-  --primary-dark: #192D47;
-  --steel: #527A9B;
-  --slate: #A9B8C8;
-  --page-bg: #F1F4F7;
-  --card-bg: #FFFFFF;
-  --text-dark: #343F50;
-  --text-muted: #788697;
-  --border: #E1E7ED;
-}
-
-/* PAGE BACKGROUND */
-
-body {
-  background-color: var(--page-bg);
-  color: var(--text-dark);
-}
-
-.show-container {
-  max-width: 1120px;
-  margin: 40px auto;
-  padding: 35px;
-  background: var(--card-bg);
-  border-radius: 20px;
-  box-shadow: 0 8px 30px rgba(36, 59, 90, 0.06);
-  font-family: "Plus Jakarta Sans", sans-serif;
-}
-
-/* LISTING HEADER */
-
-.show-heading {
-  font-size: 32px;
-  font-weight: 800;
-  color: var(--primary);
-  letter-spacing: -0.7px;
-  margin-bottom: 10px;
-}
-
-.show-location {
-  color: var(--text-muted);
-  font-size: 14px;
-  margin-bottom: 15px;
-}
-
-.show-location i {
-  color: var(--steel);
-}
-
-/* PROPERTY TYPE */
-
-.property-type {
-  display: inline-block;
-  background: #EAF0F5;
-  color: var(--primary);
-  padding: 8px 17px;
-  border-radius: 30px;
-  font-size: 13px;
-  font-weight: 700;
-  margin: 10px 0 20px;
-}
-
-/* IMAGE GALLERY */
-
-.gallery-container {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  grid-template-rows: 190px 190px;
-  gap: 12px;
-  margin: 25px 0 35px;
-  border-radius: 16px;
-  overflow: hidden;
-}
-
-.gallery-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  cursor: pointer;
-  transition: 0.3s ease;
-}
-
-.gallery-image:first-child {
-  grid-row: span 2;
-}
-
-.gallery-image:hover {
-  filter: brightness(0.9);
-  transform: scale(1.02);
-}
-
-/* LISTING INFORMATION */
-
-.listing-details {
-  background: #F7F9FB;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 27px;
-  margin-bottom: 20px;
-}
-
-.listing-owner {
-  font-size: 18px;
-  color: var(--primary);
-  font-weight: 750;
-}
-
-.listing-description {
-  color: #667487;
-  font-size: 15px;
-  line-height: 1.9;
-  margin-top: 15px;
-}
-
-.listing-price {
-  font-size: 28px;
-  color: var(--primary);
-  font-weight: 800;
-  margin-top: 20px;
-}
-
-.listing-price span {
-  color: var(--text-muted) !important;
-}
-
-.listing-location {
-  color: var(--text-muted);
-  font-size: 14px;
-}
-
-/* SECTION HEADINGS */
-
-.property-section,
-.nearby-section {
-  padding: 30px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.property-section h3,
-.nearby-section h3,
-.section-heading {
-  color: var(--primary);
-  font-size: 22px;
-  font-weight: 800;
-  margin-bottom: 22px;
-}
-
-.property-section h3 i,
-.nearby-section h3 i {
-  color: var(--steel) !important;
-}
-
-/* PROPERTY HIGHLIGHTS AND AMENITIES */
-
-.property-feature {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 16px;
-  margin-bottom: 12px;
-  background: #FFFFFF;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  color: #4E5B6B;
-  font-size: 14px;
-  transition: 0.25s ease;
-}
-
-.property-feature:hover {
-  border-color: var(--steel);
-  background: #F7FAFC;
-  transform: translateY(-2px);
-}
-
-.property-feature i {
-  color: var(--steel) !important;
-  font-size: 18px;
-  width: 22px;
-}
-
-/* NEARBY ATTRACTIONS */
-
-.nearby-section > p {
-  color: var(--text-muted);
-}
-
-.nearby-card {
-  height: 100%;
-  padding: 20px;
-  margin-bottom: 15px;
-  background: #FFFFFF;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  transition: 0.25s ease;
-}
-
-.nearby-card:hover {
-  border-color: var(--steel);
-  box-shadow: 0 8px 22px rgba(36, 59, 90, 0.08);
-  transform: translateY(-3px);
-}
-
-.nearby-card h5 {
-  color: var(--primary);
-  font-size: 16px;
-  font-weight: 750;
-  margin-bottom: 12px;
-}
-
-.nearby-card h5 i {
-  color: var(--steel) !important;
-}
-
-.nearby-distance {
-  color: var(--text-muted);
-  font-size: 14px;
-  margin-bottom: 12px;
-}
-
-.nearby-directions {
-  color: var(--steel);
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 14px;
-}
-
-.nearby-directions:hover {
-  color: var(--primary);
-  text-decoration: underline;
-}
-
-/* EDIT AND DELETE BUTTONS */
-
-.show-actions {
-  display: flex;
-  gap: 12px;
-  margin: 28px 0;
-}
-
-.edit-btn,
-.review-submit {
-  background: var(--primary);
-  color: #FFFFFF;
-  border: 1px solid var(--primary);
-  border-radius: 9px;
-  padding: 11px 22px;
-  font-weight: 650;
-  transition: 0.25s ease;
-}
-
-.edit-btn:hover,
-.review-submit:hover {
-  background: var(--steel);
-  border-color: var(--steel);
-  color: #FFFFFF;
-}
-
-.delete-btn {
-  background: #FFFFFF;
-  color: #A34F5D;
-  border: 1px solid #E6C9CE;
-  border-radius: 9px;
-  padding: 11px 22px;
-  transition: 0.25s ease;
-}
-
-.delete-btn:hover {
-  background: #A34F5D;
-  border-color: #A34F5D;
-  color: #FFFFFF;
-}
-
-/* REVIEW SECTION */
-
-.review-section {
-  margin-top: 40px;
-}
-
-.review-section hr {
-  border-color: var(--border);
-  margin-bottom: 30px;
-}
-
-.review-form {
-  background: #F7F9FB;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 25px;
-  margin-bottom: 30px;
-}
-
-.review-form textarea {
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 12px;
-  resize: vertical;
-}
-
-.review-form textarea:focus {
-  border-color: var(--steel);
-  box-shadow: 0 0 0 3px rgba(82, 122, 155, 0.12);
-}
-
-.review-form .form-label {
-  color: var(--primary);
-}
-
-/* REVIEW CARDS */
-
-.review-card {
-  background: #FFFFFF;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 22px;
-  margin-bottom: 18px;
-  transition: 0.25s ease;
-}
-
-.review-card:hover {
-  border-color: var(--slate);
-  box-shadow: 0 7px 20px rgba(36, 59, 90, 0.06);
-  transform: translateY(-2px);
-}
-
-.review-author {
-  color: var(--primary);
-  font-size: 15px;
-  font-weight: 700;
-  margin-bottom: 12px;
-}
-
-.review-author i {
-  color: var(--steel);
-}
-
-.review-comment {
-  color: #667487;
-  line-height: 1.8;
-}
-
-.review-delete {
-  border-radius: 7px;
-}
-
-/* LOGIN LINK */
-
-.review-section a {
-  color: var(--steel);
-}
-
-.review-section a:hover {
-  color: var(--primary);
-}
-
-/* MOBILE RESPONSIVENESS */
-
-@media (max-width: 768px) {
   .show-container {
-    margin: 20px auto;
-    padding: 20px;
-    border-radius: 15px;
+    max-width: 1000px;
+    width: calc(100% - 60px);
+    margin: 28px auto;
+    padding: 28px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(36, 59, 90, 0.06);
+    font-family: "Plus Jakarta Sans", sans-serif;
   }
 
   .show-heading {
-    font-size: 25px;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.7px;
+    margin-bottom: 8px;
+  }
+
+  .show-location {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 15px;
+  }
+
+  .show-location i {
+    color: var(--steel);
+  }
+
+  .property-type {
+    display: inline-block;
+    background: #EAF0F5;
+    color: var(--primary);
+    padding: 8px 17px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 10px 0 20px;
   }
 
   .gallery-container {
-    grid-template-rows: 150px 110px;
-    gap: 8px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 160px 160px;
+    gap: 10px;
+    margin: 20px 0 26px;
+    border-radius: 13px;
+    overflow: hidden;
   }
 
-  .listing-details,
-  .review-form {
-    padding: 18px;
+  .gallery-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+    transition: 0.3s ease;
+  }
+
+  .gallery-image:first-child {
+    grid-row: span 2;
+  }
+
+  .gallery-image:hover {
+    filter: brightness(0.9);
+    transform: scale(1.02);
+  }
+
+  .gallery-container:has(.gallery-image:only-child) {
+    grid-template-columns: minmax(0, 650px);
+    grid-template-rows: 300px;
+    justify-content: center;
+  }
+
+  .gallery-container .gallery-image:only-child {
+    grid-row: auto;
+    border-radius: 12px;
+  }
+
+  .listing-details {
+    background: #F7F9FB;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 16px;
+  }
+
+  .listing-owner {
+    font-size: 16px;
+    color: var(--primary);
+    font-weight: 750;
+  }
+
+  .listing-description {
+    color: #667487;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 10px;
+  }
+
+  .listing-price {
+    font-size: 24px;
+    color: var(--primary);
+    font-weight: 800;
+    margin-top: 14px;
+  }
+
+  .listing-price span {
+    color: var(--text-muted) !important;
+  }
+
+  .listing-location {
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  .property-section,
+  .nearby-section {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
   }
 
   .property-section h3,
   .nearby-section h3,
   .section-heading {
-    font-size: 19px;
-  }
-}
-
-@media (max-width: 576px) {
-  .show-container {
-    padding: 15px;
+    color: var(--primary);
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 17px;
   }
 
-  .gallery-container {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 160px 100px;
+  .property-section h3 i,
+  .nearby-section h3 i {
+    color: var(--steel) !important;
   }
 
-  .gallery-image:first-child {
-    grid-column: span 2;
-    grid-row: span 1;
+  .property-feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    margin-bottom: 10px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: #4E5B6B;
+    font-size: 13px;
+    transition: 0.25s ease;
+  }
+
+  .property-feature:hover {
+    border-color: var(--steel);
+    background: #F7FAFC;
+    transform: translateY(-2px);
+  }
+
+  .property-feature i {
+    color: var(--steel) !important;
+    font-size: 18px;
+    width: 22px;
+  }
+
+  .nearby-section > p {
+    color: var(--text-muted);
+  }
+
+  .nearby-card {
+    height: 100%;
+    padding: 16px;
+    margin-bottom: 15px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: 0.25s ease;
+  }
+
+  .nearby-card:hover {
+    border-color: var(--steel);
+    box-shadow: 0 8px 22px rgba(36, 59, 90, 0.08);
+    transform: translateY(-3px);
+  }
+
+  .nearby-card h5 {
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 750;
+    margin-bottom: 12px;
+  }
+
+  .nearby-card h5 i {
+    color: var(--steel) !important;
+  }
+
+  .nearby-distance {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  .nearby-directions {
+    color: var(--steel);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .nearby-directions:hover {
+    color: var(--primary);
+    text-decoration: underline;
   }
 
   .show-actions {
-    flex-direction: column;
+    display: flex;
+    gap: 12px;
+    margin: 28px 0;
   }
 
-  .show-actions form,
-  .show-actions a {
-    width: 100%;
+  .edit-btn,
+  .review-submit {
+    background: var(--primary);
+    color: #FFFFFF;
+    border: 1px solid var(--primary);
+    border-radius: 9px;
+    padding: 11px 22px;
+    font-weight: 650;
+    transition: 0.25s ease;
   }
-}
 
-/* =========================================
-   COMPACT SHOW LISTING PAGE
-========================================= */
-
-/* Reduce the overall content width */
-.show-container {
-  max-width: 1000px;
-  padding: 28px;
-  margin: 28px auto;
-  border-radius: 16px;
-}
-
-/* Smaller listing heading */
-.show-heading {
-  font-size: 28px;
-  margin-bottom: 8px;
-}
-
-/* Compact image gallery */
-.gallery-container {
-  grid-template-rows: 160px 160px;
-  gap: 10px;
-  margin: 20px 0 26px;
-  border-radius: 13px;
-}
-
-/* Better layout when listing has only one image */
-.gallery-container:has(.gallery-image:only-child) {
-  grid-template-columns: minmax(0, 650px);
-  grid-template-rows: 300px;
-  justify-content: center;
-}
-
-.gallery-container .gallery-image:only-child {
-  grid-row: auto;
-  border-radius: 12px;
-}
-
-/* Reduce listing information spacing */
-.listing-details {
-  padding: 22px;
-  margin-bottom: 16px;
-}
-
-.listing-owner {
-  font-size: 16px;
-}
-
-.listing-description {
-  font-size: 14px;
-  line-height: 1.7;
-  margin-top: 10px;
-}
-
-.listing-price {
-  font-size: 24px;
-  margin-top: 14px;
-}
-
-/* Compact section spacing */
-.property-section,
-.nearby-section {
-  padding: 24px 0;
-}
-
-.property-section h3,
-.nearby-section h3,
-.section-heading {
-  font-size: 20px;
-  margin-bottom: 17px;
-}
-
-/* Smaller feature cards */
-.property-feature {
-  padding: 13px;
-  margin-bottom: 10px;
-  font-size: 13px;
-}
-
-/* Nearby cards */
-.nearby-card {
-  padding: 16px;
-}
-
-/* Review section */
-.review-section {
-  margin-top: 30px;
-}
-
-.review-form {
-  padding: 20px;
-}
-
-.review-card {
-  padding: 18px;
-}
-
-/* Compact desktop spacing */
-@media (min-width: 769px) {
-  .show-container {
-    width: calc(100% - 60px);
+  .edit-btn:hover,
+  .review-submit:hover {
+    background: var(--steel);
+    border-color: var(--steel);
+    color: #FFFFFF;
   }
-}
 
-/* Mobile */
-@media (max-width: 768px) {
-  .show-container {
-    width: calc(100% - 24px);
+  .delete-btn {
+    background: #FFFFFF;
+    color: #A34F5D;
+    border: 1px solid #E6C9CE;
+    border-radius: 9px;
+    padding: 11px 22px;
+    transition: 0.25s ease;
+  }
+
+  .delete-btn:hover {
+    background: #A34F5D;
+    border-color: #A34F5D;
+    color: #FFFFFF;
+  }
+
+  .review-section {
+    margin-top: 30px;
+  }
+
+  .review-section hr {
+    border-color: var(--border);
+    margin-bottom: 30px;
+  }
+
+  .review-form {
+    background: #F7F9FB;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 30px;
+  }
+
+  .review-form textarea {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px;
+    resize: vertical;
+  }
+
+  .review-form textarea:focus {
+    border-color: var(--steel);
+    box-shadow: 0 0 0 3px rgba(82, 122, 155, 0.12);
+  }
+
+  .review-form .form-label {
+    color: var(--primary);
+  }
+
+  .review-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 14px;
     padding: 18px;
-    margin: 16px auto;
+    margin-bottom: 18px;
+    transition: 0.25s ease;
   }
 
-  .gallery-container:has(.gallery-image:only-child) {
-    grid-template-columns: 1fr;
-    grid-template-rows: 240px;
+  .review-card:hover {
+    border-color: var(--slate);
+    box-shadow: 0 7px 20px rgba(36, 59, 90, 0.06);
+    transform: translateY(-2px);
   }
 
-  .show-heading {
+  .review-author {
+    color: var(--primary);
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .review-author i {
+    color: var(--steel);
+  }
+
+  .review-comment {
+    color: #667487;
+    line-height: 1.8;
+  }
+
+  .review-delete {
+    border-radius: 7px;
+  }
+
+  .review-section a {
+    color: var(--steel);
+  }
+
+  .review-section a:hover {
+    color: var(--primary);
+  }
+
+  /* BOOKING SECTION */
+
+  .booking-section {
+    margin: 25px 0;
+    padding: 24px;
+    background: #F7F9FB;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+
+  .booking-section h3 {
+    color: var(--primary);
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .booking-section .booking-price {
+    color: var(--primary);
     font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 20px;
   }
-}
 
+  .booking-section .booking-price span {
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  .booking-section .form-label {
+    color: var(--primary);
+    font-weight: 650;
+    font-size: 14px;
+  }
+
+  .booking-section .form-control {
+    min-height: 43px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+  }
+
+  .booking-section .form-control:focus {
+    border-color: var(--steel);
+    box-shadow: 0 0 0 3px rgba(82, 122, 155, 0.12);
+  }
+
+  .booking-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-weight: 700;
+    transition: 0.25s ease;
+  }
+
+  .booking-btn:hover {
+    background: var(--steel);
+    color: white;
+  }
+
+  #availabilityMessage {
+    padding: 12px 15px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 650;
+    background: #EAF0F5;
+    color: #527A9B;
+  }
+
+  #availabilityMessage.available {
+    background: #E8F5EC;
+    color: #267342;
+  }
+
+  #availabilityMessage.unavailable {
+    background: #FCEBEC;
+    color: #B42332;
+  }
+
+  .booking-btn:disabled {
+    background: #A9B8C8;
+    cursor: not-allowed;
+    opacity: 0.8;
+  }
+
+  .booking-btn:disabled:hover {
+    background: #A9B8C8;
+  }
+
+  /* PRICE SUMMARY */
+
+  .price-summary {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 18px;
+  }
+
+  .price-summary h5 {
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 750;
+    margin-bottom: 14px;
+  }
+
+  .price-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  .price-total {
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    margin-top: 12px;
+    color: var(--primary);
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  @media (max-width: 768px) {
+    .show-container {
+      width: calc(100% - 24px);
+      padding: 18px;
+      margin: 16px auto;
+    }
+
+    .show-heading {
+      font-size: 24px;
+    }
+
+    .gallery-container {
+      grid-template-rows: 150px 110px;
+      gap: 8px;
+    }
+
+    .gallery-container:has(.gallery-image:only-child) {
+      grid-template-columns: 1fr;
+      grid-template-rows: 240px;
+    }
+
+    .listing-details,
+    .review-form {
+      padding: 18px;
+    }
+
+    .property-section h3,
+    .nearby-section h3,
+    .section-heading {
+      font-size: 19px;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .show-container {
+      padding: 15px;
+    }
+
+    .gallery-container {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 160px 100px;
+    }
+
+    .gallery-image:first-child {
+      grid-column: span 2;
+      grid-row: span 1;
+    }
+
+    .show-actions {
+      flex-direction: column;
+    }
+
+    .show-actions form,
+    .show-actions a {
+      width: 100%;
+    }
+
+    .price-row {
+      font-size: 13px;
+    }
+  }
 </style>
-  <div class="show-container">
 
-    <!-- LISTING DETAILS -->
+<div class="show-container">
 
-    <h2 class="show-heading">
-      <%= listing.title %>
-    </h2>
+  <!-- LISTING DETAILS -->
 
-    <p class="show-location">
-      <i class="fa-solid fa-location-dot"></i>
+  <h2 class="show-heading">
+    <%= listing.title %>
+  </h2>
+
+  <p class="show-location">
+    <i class="fa-solid fa-location-dot"></i>
+    <%= listing.location %>, <%= listing.country %>
+  </p>
+
+  <% if (listing.propertyType) { %>
+    <span class="property-type">
+      <i class="fa-solid fa-house"></i>
+      <%= listing.propertyType %>
+    </span>
+  <% } %>
+
+  <!-- PROPERTY IMAGE GALLERY -->
+
+  <%
+    const galleryImages =
+      listing.images && listing.images.length > 0
+        ? listing.images
+        : listing.image && listing.image.url
+          ? [listing.image]
+          : [];
+  %>
+
+  <% if (galleryImages.length > 0) { %>
+    <div class="gallery-container">
+      <% for (let img of galleryImages) { %>
+        <img
+          src="<%= img.url %>"
+          class="gallery-image"
+          alt="<%= listing.title %>"
+        >
+      <% } %>
+    </div>
+  <% } %>
+
+  <!-- LISTING INFORMATION -->
+
+  <div class="listing-details">
+
+    <p class="listing-owner">
+      Hosted by
+      <%= listing.owner ? listing.owner.username : "Unknown User" %>
+    </p>
+
+    <p class="listing-description">
+      <%= listing.description %>
+    </p>
+
+    <p class="listing-price">
+      &#8377; <%= listing.price.toLocaleString("en-IN") %>
+      <span style="font-size:14px; font-weight:400; color:#777;">
+        / night
+      </span>
+    </p>
+
+    <p class="listing-location">
+      <i class="fa-solid fa-map-marker-alt"></i>
       <%= listing.location %>, <%= listing.country %>
     </p>
 
+  </div>
 
-<!-- Display property type -->
-<% if (listing.propertyType) { %>
-  <span class="property-type">
-    <i class="fa-solid fa-house"></i>
-    <%= listing.propertyType %>
-  </span>
-<% } %>
+  <!-- BOOKING SECTION -->
 
+  <div
+    class="booking-section"
+    data-booked-dates='<%= JSON.stringify(bookedDates || []) %>'
+    data-price-per-night="<%= listing.price %>"
+  >
 
-   
-<!-- PROPERTY IMAGE GALLERY -->
+    <h3>
+      <i class="fa-solid fa-calendar-check"></i>
+      Book Your Stay
+    </h3>
 
-<%
-  // Use the multiple images if available.
-  // Otherwise, fall back to the old single image.
-  const galleryImages =
-    listing.images && listing.images.length > 0
-      ? listing.images
-      : listing.image && listing.image.url
-        ? [listing.image]
-        : [];
-%>
+    <p class="booking-price">
+      &#8377; <%= listing.price.toLocaleString("en-IN") %>
+      <span>/ night</span>
+    </p>
 
-<% if (galleryImages.length > 0) { %>
+    <% if (currUser) { %>
 
-  <div class="gallery-container">
-
-    <% for (let img of galleryImages) { %>
-
-      <img
-        src="<%= img.url %>"
-        class="gallery-image"
-        alt="<%= listing.title %>"
+      <form
+        action="/bookings/<%= listing._id %>"
+        method="POST"
+        id="bookingForm"
       >
+
+        <div class="row">
+
+          <div class="col-md-6 mb-3">
+            <label for="checkIn" class="form-label">
+              Check-in
+            </label>
+
+            <input
+              type="date"
+              id="checkIn"
+              name="booking[checkIn]"
+              class="form-control"
+              min="<%= new Date().toISOString().split('T')[0] %>"
+              required
+            >
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label for="checkOut" class="form-label">
+              Check-out
+            </label>
+
+            <input
+              type="date"
+              id="checkOut"
+              name="booking[checkOut]"
+              class="form-control"
+              min="<%= new Date().toISOString().split('T')[0] %>"
+              required
+            >
+          </div>
+
+          <div class="col-12 mb-3">
+            <label for="guests" class="form-label">
+              Number of Guests
+            </label>
+
+            <input
+              type="number"
+              id="guests"
+              name="booking[guests]"
+              class="form-control"
+              min="1"
+              value="1"
+              required
+            >
+          </div>
+
+        </div>
+
+        <!-- AVAILABILITY MESSAGE -->
+
+        <div id="availabilityMessage" class="mb-3">
+          <i class="fa-solid fa-circle-info"></i>
+          Select your dates to check availability.
+        </div>
+
+        <!-- PRICE SUMMARY -->
+
+        <div class="price-summary" id="priceSummary" style="display:none;">
+
+          <h5>
+            <i class="fa-solid fa-receipt"></i>
+            Price Details
+          </h5>
+
+          <div class="price-row">
+            <span>Price per night</span>
+            <span id="pricePerNight"></span>
+          </div>
+
+          <div class="price-row">
+            <span>Number of nights</span>
+            <span id="totalNights"></span>
+          </div>
+
+          <div class="price-row price-total">
+            <span>Total Amount</span>
+            <span id="totalPrice"></span>
+          </div>
+
+        </div>
+
+        <button
+          type="submit"
+          class="booking-btn"
+          id="bookingButton"
+          disabled
+        >
+          <i class="fa-solid fa-calendar-check"></i>
+          Request Booking
+        </button>
+
+      </form>
+
+    <% } else { %>
+
+      <p class="text-muted">
+        Please <a href="/login">log in</a> to book this property.
+      </p>
 
     <% } %>
 
   </div>
 
-<% } %>
+  <!-- PROPERTY HIGHLIGHTS -->
 
+  <% if (listing.highlights && listing.highlights.length > 0) { %>
 
-    <!-- Listing Information -->
-    <div class="listing-details">
+    <div class="property-section">
 
-      <p class="listing-owner">
-        Hosted by
-        <%= listing.owner ? listing.owner.username : "Unknown User" %>
-      </p>
+      <h3>
+        <i class="fa-solid fa-star" style="color:#fe424d;"></i>
+        What makes this place special?
+      </h3>
 
-      <p class="listing-description">
-        <%= listing.description %>
-      </p>
-
-      <p class="listing-price">
-        &#8377; <%= listing.price.toLocaleString("en-IN") %>
-          <span style="font-size:14px; font-weight:400; color:#777;">
-            / night
-          </span>
-      </p>
-
-      <p class="listing-location">
-        <i class="fa-solid fa-map-marker-alt"></i>
-        <%= listing.location %>, <%= listing.country %>
-      </p>
-
-    </div>
-
-
-<!-- PROPERTY HIGHLIGHTS -->
-<% if (listing.highlights && listing.highlights.length > 0) { %>
-
-  <div class="property-section">
-
-    <h3>
-      <i class="fa-solid fa-star" style="color:#fe424d;"></i>
-      What makes this place special?
-    </h3>
-
-    <div class="row">
-      <% for (let highlight of listing.highlights) { %>
-
-        <div class="col-md-6">
-          <div class="property-feature">
-            <i class="fa-solid fa-circle-check"></i>
-            <span><%= highlight %></span>
+      <div class="row">
+        <% for (let highlight of listing.highlights) { %>
+          <div class="col-md-6">
+            <div class="property-feature">
+              <i class="fa-solid fa-circle-check"></i>
+              <span><%= highlight %></span>
+            </div>
           </div>
-        </div>
+        <% } %>
+      </div>
 
-      <% } %>
     </div>
 
-  </div>
+  <% } %>
 
-<% } %>
+  <!-- PROPERTY AMENITIES -->
 
+  <% if (listing.amenities && listing.amenities.length > 0) { %>
 
-<!-- PROPERTY AMENITIES -->
-<% if (listing.amenities && listing.amenities.length > 0) { %>
+    <div class="property-section">
 
-  <div class="property-section">
+      <h3>
+        <i class="fa-solid fa-list-check" style="color:#fe424d;"></i>
+        What this place offers
+      </h3>
 
-    <h3>
-      <i class="fa-solid fa-list-check" style="color:#fe424d;"></i>
-      What this place offers
-    </h3>
-
-    <div class="row">
-      <% for (let amenity of listing.amenities) { %>
-
-        <div class="col-md-6 col-lg-4">
-          <div class="property-feature">
-            <i class="fa-solid fa-check"></i>
-            <span><%= amenity %></span>
+      <div class="row">
+        <% for (let amenity of listing.amenities) { %>
+          <div class="col-md-6 col-lg-4">
+            <div class="property-feature">
+              <i class="fa-solid fa-check"></i>
+              <span><%= amenity %></span>
+            </div>
           </div>
-        </div>
+        <% } %>
+      </div>
 
-      <% } %>
     </div>
 
-  </div>
+  <% } %>
 
-<% } %>
+  <!-- EDIT AND DELETE BUTTONS -->
 
-    <!-- EDIT AND DELETE BUTTONS -->
-    <!-- Only the listing owner can see these buttons -->
+  <% if (currUser && listing.owner && listing.owner._id.equals(currUser._id)) { %>
 
-    <% if(currUser && listing.owner && listing.owner._id.equals(currUser._id)) { %>
+    <div class="show-actions">
 
-      <div class="show-actions">
+      <a href="/listings/<%= listing._id %>/edit" class="btn edit-btn">
+        <i class="fa-solid fa-pen"></i> Edit Listing
+      </a>
 
-        <a href="/listings/<%= listing._id %>/edit" class="btn edit-btn">
-          <i class="fa-solid fa-pen"></i> Edit Listing
-        </a>
+      <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE">
+        <button type="submit" class="btn delete-btn">
+          <i class="fa-solid fa-trash"></i> Delete Listing
+        </button>
+      </form>
 
-        <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE">
-          <button type="submit" class="btn delete-btn">
-            <i class="fa-solid fa-trash"></i> Delete Listing
-          </button>
-        </form>
+    </div>
+
+  <% } %>
+
+  <!-- NEARBY ATTRACTIONS -->
+
+  <% if (nearbyPlaces && nearbyPlaces.length > 0) { %>
+
+    <div class="nearby-section">
+
+      <h3>
+        <i class="fa-solid fa-location-dot" style="color:#fe424d;"></i>
+        Nearby Attractions
+      </h3>
+
+      <p class="text-muted">
+        Explore interesting places around this property.
+      </p>
+
+      <div class="row">
+
+        <% for (let place of nearbyPlaces) { %>
+
+          <div class="col-md-6 col-lg-4">
+
+            <div class="nearby-card">
+
+              <h5>
+                <i class="fa-solid fa-map-pin" style="color:#fe424d;"></i>
+                <%= place.name %>
+              </h5>
+
+              <p class="nearby-distance">
+                <i class="fa-solid fa-route"></i>
+                <%= place.distance < 1
+                  ? Math.round(place.distance * 1000) + " metres away"
+                  : place.distance.toFixed(2) + " km away" %>
+              </p>
+
+              <a
+                href="https://www.google.com/maps/dir/?api=1&destination=<%= place.latitude %>,<%= place.longitude %>"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="nearby-directions"
+              >
+                <i class="fa-solid fa-diamond-turn-right"></i>
+                Get Directions
+              </a>
+
+            </div>
+
+          </div>
+
+        <% } %>
 
       </div>
 
-      <% } %>
+    </div>
 
+  <% } %>
 
-<!-- ========================================
-     NEARBY ATTRACTIONS
-======================================== -->
+  <!-- REVIEW SECTION -->
 
-<% if (nearbyPlaces && nearbyPlaces.length > 0) { %>
+  <div class="review-section">
 
-  <div class="nearby-section">
+    <hr>
 
-    <h3>
-      <i class="fa-solid fa-location-dot" style="color:#fe424d;"></i>
-      Nearby Attractions
-    </h3>
+    <% if (currUser) { %>
 
-    <p class="text-muted">
-      Explore interesting places around this property.
-    </p>
+      <h3 class="section-heading">Share your experience</h3>
+
+      <form
+        action="/listings/<%= listing._id %>/reviews"
+        method="POST"
+        novalidate
+        class="needs-validation review-form"
+      >
+
+        <div class="mb-3">
+
+          <label class="form-label fw-semibold">
+            Your Rating
+          </label>
+
+          <fieldset class="starability-slot">
+
+            <input type="radio" id="first-rate1" name="review[rating]" value="1" checked />
+            <label for="first-rate1" title="Terrible">1 star</label>
+
+            <input type="radio" id="first-rate2" name="review[rating]" value="2" />
+            <label for="first-rate2" title="Not good">2 stars</label>
+
+            <input type="radio" id="first-rate3" name="review[rating]" value="3" />
+            <label for="first-rate3" title="Average">3 stars</label>
+
+            <input type="radio" id="first-rate4" name="review[rating]" value="4" />
+            <label for="first-rate4" title="Very good">4 stars</label>
+
+            <input type="radio" id="first-rate5" name="review[rating]" value="5" />
+            <label for="first-rate5" title="Amazing">5 stars</label>
+
+          </fieldset>
+
+        </div>
+
+        <div class="mb-3">
+
+          <label for="comment" class="form-label fw-semibold">
+            Your Comment
+          </label>
+
+          <textarea
+            name="review[comment]"
+            id="comment"
+            rows="4"
+            class="form-control"
+            placeholder="Share your experience..."
+            required
+          ></textarea>
+
+          <div class="invalid-feedback">
+            Please add some comments for your review.
+          </div>
+
+        </div>
+
+        <button type="submit" class="btn review-submit">
+          Submit Review
+        </button>
+
+      </form>
+
+    <% } else { %>
+
+      <p class="text-muted">
+        <a href="/login">Log in</a> to share your experience.
+      </p>
+
+    <% } %>
+
+    <!-- ALL REVIEWS -->
+
+    <h3 class="section-heading">Guest Reviews</h3>
 
     <div class="row">
 
-      <% for (let place of nearbyPlaces) { %>
+      <% for (let review of listing.reviews) { %>
 
-        <div class="col-md-6 col-lg-4">
+        <div class="col-md-6">
 
-          <div class="nearby-card">
+          <div class="review-card">
 
-            <h5>
-              <i class="fa-solid fa-map-pin" style="color:#fe424d;"></i>
-              <%= place.name %>
+            <h5 class="review-author">
+              <i class="fa-regular fa-user"></i>
+              @<%= review.author ? review.author.username : "Unknown User" %>
             </h5>
 
-            <p class="nearby-distance">
-              <i class="fa-solid fa-route"></i>
+            <p class="starability-result" data-rating="<%= review.rating %>"></p>
 
-              <%= place.distance < 1
-                ? Math.round(place.distance * 1000) + " metres away"
-                : place.distance.toFixed(2) + " km away" %>
+            <p class="review-comment">
+              <%= review.comment %>
             </p>
 
-            <a
-              href="https://www.google.com/maps/dir/?api=1&destination=<%= place.latitude %>,<%= place.longitude %>"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="nearby-directions">
+            <% if (currUser && review.author && review.author._id.equals(currUser._id)) { %>
 
-              <i class="fa-solid fa-diamond-turn-right"></i>
-              Get Directions
+              <form
+                action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"
+                method="POST"
+              >
+                <button type="submit" class="btn btn-sm btn-outline-danger review-delete">
+                  <i class="fa-solid fa-trash"></i> Delete Review
+                </button>
+              </form>
 
-            </a>
+            <% } %>
 
           </div>
 
@@ -756,132 +989,168 @@ body {
 
   </div>
 
-<% } %>
+</div>
 
-        <!-- REVIEW SECTION -->
+<!-- BOOKING AVAILABILITY AND PRICE CALCULATION -->
 
-        <div class="review-section">
+<script>
+  // Get the booking section.
+  const bookingSection = document.querySelector(".booking-section");
 
-          <hr>
+  // Read confirmed booking dates from HTML data attributes.
+  const bookedDates = JSON.parse(bookingSection.dataset.bookedDates);
 
-          <% if(currUser) { %>
+  // Read the actual listing price.
+  const pricePerNight = Number(bookingSection.dataset.pricePerNight);
 
-            <h3 class="section-heading">Share your experience</h3>
+  // Get booking form elements.
+  const checkIn = document.getElementById("checkIn");
+  const checkOut = document.getElementById("checkOut");
+  const bookingButton = document.getElementById("bookingButton");
+  const availabilityMessage = document.getElementById("availabilityMessage");
 
-            <!-- Review Form -->
-            <form action="/listings/<%= listing._id %>/reviews" method="POST" novalidate
-              class="needs-validation review-form">
+  // Get price summary elements.
+  const priceSummary = document.getElementById("priceSummary");
+  const pricePerNightElement = document.getElementById("pricePerNight");
+  const totalNightsElement = document.getElementById("totalNights");
+  const totalPriceElement = document.getElementById("totalPrice");
 
-              <!-- Rating -->
-              <div class="mb-3">
+  // Run booking JavaScript only when the logged-in user's form exists.
+  if (checkIn && checkOut && bookingButton && availabilityMessage) {
 
-                <label class="form-label fw-semibold">
-                  Your Rating
-                </label>
+    // Format price using Indian currency format.
+    function formatPrice(amount) {
+      return "₹" + amount.toLocaleString("en-IN");
+    }
 
-                <fieldset class="starability-slot">
+    // Calculate and display booking price.
+    function updatePriceSummary(startDate, endDate) {
 
-                  <input type="radio" id="first-rate1" name="review[rating]" value="1" checked />
+      if (!startDate || !endDate || endDate <= startDate) {
+        priceSummary.style.display = "none";
+        return;
+      }
 
-                  <label for="first-rate1" title="Terrible">1 star</label>
+      // Convert dates to UTC timestamps to avoid timezone issues.
+      const checkInDate = new Date(startDate + "T00:00:00Z");
+      const checkOutDate = new Date(endDate + "T00:00:00Z");
 
-                  <input type="radio" id="first-rate2" name="review[rating]" value="2" />
+      // Calculate number of nights.
+      const nights = (checkOutDate - checkInDate) / (1000 * 60 * 60 * 24);
 
-                  <label for="first-rate2" title="Not good">2 stars</label>
+      // Calculate total booking price.
+      const total = nights * pricePerNight;
 
-                  <input type="radio" id="first-rate3" name="review[rating]" value="3" />
+      // Display price details.
+      pricePerNightElement.textContent = formatPrice(pricePerNight);
 
-                  <label for="first-rate3" title="Average">3 stars</label>
+      totalNightsElement.textContent =
+        nights + (nights === 1 ? " night" : " nights");
 
-                  <input type="radio" id="first-rate4" name="review[rating]" value="4" />
+      totalPriceElement.textContent = formatPrice(total);
 
-                  <label for="first-rate4" title="Very good">4 stars</label>
+      priceSummary.style.display = "block";
+    }
 
-                  <input type="radio" id="first-rate5" name="review[rating]" value="5" />
+    // Check whether selected dates are available.
+    function checkAvailability() {
 
-                  <label for="first-rate5" title="Amazing">5 stars</label>
+      const startDate = checkIn.value;
+      const endDate = checkOut.value;
 
-                </fieldset>
+      // Disable button until dates are validated.
+      bookingButton.disabled = true;
 
-              </div>
+      // Require both dates.
+      if (!startDate || !endDate) {
 
-              <!-- Comment -->
-              <div class="mb-3">
+        availabilityMessage.className = "mb-3";
 
-                <label for="comment" class="form-label fw-semibold">
-                  Your Comment
-                </label>
+        availabilityMessage.innerHTML =
+          '<i class="fa-solid fa-circle-info"></i> Select your dates to check availability.';
 
-                <textarea name="review[comment]" id="comment" rows="4" class="form-control"
-                  placeholder="Share your experience..." required></textarea>
+        priceSummary.style.display = "none";
 
-                <div class="invalid-feedback">
-                  Please add some comments for your review.
-                </div>
+        return;
+      }
 
-              </div>
+      // Validate checkout date.
+      if (endDate <= startDate) {
 
-              <button type="submit" class="btn review-submit">
-                Submit Review
-              </button>
+        availabilityMessage.className = "mb-3 unavailable";
 
-            </form>
+        availabilityMessage.innerHTML =
+          '<i class="fa-solid fa-circle-exclamation"></i> Check-out must be after check-in.';
 
-            <% } else { %>
+        priceSummary.style.display = "none";
 
-              <p class="text-muted">
-                <a href="/login">Log in</a> to share your experience.
-              </p>
+        return;
+      }
 
-              <% } %>
+      // Calculate price for selected dates.
+      updatePriceSummary(startDate, endDate);
 
-                <!-- ALL REVIEWS -->
+      // Check for overlapping confirmed bookings.
+      const isBooked = bookedDates.some(booking => {
 
-                <h3 class="section-heading">Guest Reviews</h3>
+        return (
+          startDate < booking.checkOut &&
+          endDate > booking.checkIn
+        );
 
-                <div class="row">
+      });
 
-                  <% for(let review of listing.reviews) { %>
+      if (isBooked) {
 
-                    <div class="col-md-6">
+        availabilityMessage.className = "mb-3 unavailable";
 
-                      <div class="review-card">
+        availabilityMessage.innerHTML =
+          '<i class="fa-solid fa-circle-xmark"></i> Not Available! These dates are already booked.';
 
-                        <h5 class="review-author">
-                          <i class="fa-regular fa-user"></i>
-                          @<%= review.author ? review.author.username : "Unknown User" %>
-                        </h5>
+        bookingButton.disabled = true;
 
-                        <!-- Display Star Rating -->
-                        <p class="starability-result" data-rating="<%= review.rating %>"></p>
+      } else {
 
-                        <!-- Review Comment -->
-                        <p class="review-comment">
-                          <%= review.comment %>
-                        </p>
+        availabilityMessage.className = "mb-3 available";
 
-                        <!-- Only review author can see Delete button -->
-                        <% if(currUser && review.author && review.author._id.equals(currUser._id)) { %>
+        availabilityMessage.innerHTML =
+          '<i class="fa-solid fa-circle-check"></i> Available! You can request a booking.';
 
-                          <form action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"
-                            method="POST">
+        bookingButton.disabled = false;
 
-                            <button type="submit" class="btn btn-sm btn-outline-danger review-delete">
-                              <i class="fa-solid fa-trash"></i> Delete Review
-                            </button>
+      }
+    }
 
-                          </form>
+    // Update minimum checkout date when check-in changes.
+    checkIn.addEventListener("change", function() {
 
-                          <% } %>
+      if (checkIn.value) {
 
-                      </div>
+        const nextDay = new Date(checkIn.value + "T00:00:00");
 
-                    </div>
+        nextDay.setDate(nextDay.getDate() + 1);
 
-                    <% } %>
+        const year = nextDay.getFullYear();
 
-                </div>
+        const month = String(nextDay.getMonth() + 1).padStart(2, "0");
 
-        </div>
+        const day = String(nextDay.getDate()).padStart(2, "0");
 
-  </div>
+        checkOut.min = `${year}-${month}-${day}`;
+
+        // Clear invalid checkout selection.
+        if (checkOut.value && checkOut.value <= checkIn.value) {
+          checkOut.value = "";
+        }
+
+      }
+
+      checkAvailability();
+
+    });
+
+    // Check availability whenever checkout changes.
+    checkOut.addEventListener("change", checkAvailability);
+
+  }
+</script>

@@ -2,6 +2,7 @@ const Listing = require("../models/listing.js");
 const { cloudinary } = require("../cloudConfig.js");
 const geocode = require("../utils/geocode.js");
 const fetchNearbyPlaces = require("../utils/nearbyPlaces.js");
+const Booking = require("../models/booking.js");
 // ============================================================
 // 1. INDEX - DISPLAY ALL LISTINGS
 // ============================================================
@@ -18,39 +19,46 @@ const fetchNearbyPlaces = require("../utils/nearbyPlaces.js");
 // 1. INDEX - DISPLAY AND FILTER LISTINGS
 // ============================================================
 
+
 module.exports.index = async (req, res) => {
 
-    // Extract filter values from the URL query parameters.
+    // Extract all filter values from URL query parameters.
     const {
         search,
         minPrice,
         maxPrice,
         propertyType,
-        sort
+        sort,
+        category
     } = req.query;
 
-    // Create an empty MongoDB filter object.
+    // Create MongoDB filter object.
     const filter = {};
 
     // --------------------------------------------------------
     // 1. SEARCH BY TITLE, LOCATION OR COUNTRY
     // --------------------------------------------------------
 
-    if (typeof search === "string" && search.trim() !== "") {
+    
+// --------------------------------------------------------
+// 1. SEARCH BY TITLE, LOCATION, COUNTRY OR CATEGORY
+// --------------------------------------------------------
 
-        // Escape special regex characters in the search input.
-        const safeSearch = search.trim().replace(
-            /[.*+?^${}()|[\]\\]/g,
-            "\\$&"
-        );
+if (typeof search === "string" && search.trim() !== "") {
 
-        // Search in multiple listing fields.
-        filter.$or = [
-            { title: { $regex: safeSearch, $options: "i" } },
-            { location: { $regex: safeSearch, $options: "i" } },
-            { country: { $regex: safeSearch, $options: "i" } }
-        ];
-    }
+    const safeSearch = search.trim().replace(
+        /[.*+?^${}()|[\]\\]/g,
+        "\\$&"
+    );
+
+    filter.$or = [
+        { title: { $regex: safeSearch, $options: "i" } },
+        { location: { $regex: safeSearch, $options: "i" } },
+        { country: { $regex: safeSearch, $options: "i" } },
+        { category: { $regex: safeSearch, $options: "i" } }
+    ];
+}
+
 
     // --------------------------------------------------------
     // 2. FILTER BY MINIMUM AND MAXIMUM PRICE
@@ -68,6 +76,7 @@ module.exports.index = async (req, res) => {
     const validMax = max !== null && Number.isFinite(max) && max >= 0;
 
     if (validMin || validMax) {
+
         filter.price = {};
 
         if (validMin) {
@@ -92,7 +101,32 @@ module.exports.index = async (req, res) => {
     }
 
     // --------------------------------------------------------
-    // 4. SORT LISTINGS
+    // 4. FILTER BY CATEGORY
+    // --------------------------------------------------------
+
+    const validCategories = [
+        "Mountains",
+        "Beach",
+        "City",
+        "Camping",
+        "Arctic",
+        "Rooms"
+    ];
+
+    if (
+        typeof category === "string" &&
+        validCategories.includes(category)
+    ) {
+        filter.category = category;
+    }
+
+    // Trending will use a separate boolean field.
+    if (category === "Trending") {
+        filter.isTrending = true;
+    }
+
+    // --------------------------------------------------------
+    // 5. SORT LISTINGS
     // --------------------------------------------------------
 
     let sortOption = {};
@@ -106,42 +140,41 @@ module.exports.index = async (req, res) => {
     }
 
     // --------------------------------------------------------
-    // 5. FETCH FILTERED LISTINGS FROM MONGODB
+    // 6. FETCH FILTERED LISTINGS
     // --------------------------------------------------------
 
     const allListings = await Listing.find(filter).sort(sortOption);
 
     // --------------------------------------------------------
-    // 6. GET LOGGED-IN USER'S WISHLIST IDS
+    // 7. GET LOGGED-IN USER'S WISHLIST IDS
     // --------------------------------------------------------
 
     let wishlistIds = [];
 
     if (req.user) {
         wishlistIds = (req.user.wishlist || []).map(
-            (id) => id.toString()
+            id => id.toString()
         );
     }
 
     // --------------------------------------------------------
-    // 7. RENDER LISTINGS PAGE
+    // 8. RENDER LISTINGS PAGE
     // --------------------------------------------------------
 
     res.render("listings/index.ejs", {
         allListings,
         wishlistIds,
 
-        // Send selected filters back to EJS.
         filters: {
             search: search || "",
             minPrice: validMin ? minPrice : "",
             maxPrice: validMax ? maxPrice : "",
             propertyType: propertyType || "",
-            sort: sort || ""
+            sort: sort || "",
+            category: category || ""
         }
     });
 };
-
 
 // ============================================================
 // 2. RENDER NEW FORM - DISPLAY CREATE LISTING FORM
@@ -169,6 +202,7 @@ module.exports.renderNewForm = (req, res) => {
 // 6. Listing data is passed to show.ejs.
 
 
+
 module.exports.showListing = async (req, res) => {
   let { id } = req.params;
 
@@ -183,34 +217,44 @@ module.exports.showListing = async (req, res) => {
     return res.redirect("/listings");
   }
 
+  // Fetch all confirmed bookings for this listing.
+  const confirmedBookings = await Booking.find({
+    listing: listing._id,
+    status: "Confirmed"
+  }).select("checkIn checkOut -_id");
+
+  // Convert booking dates into YYYY-MM-DD format.
+  const bookedDates = confirmedBookings.map(booking => ({
+    checkIn: booking.checkIn.toISOString().split("T")[0],
+    checkOut: booking.checkOut.toISOString().split("T")[0]
+  }));
+
   console.log("Listing Owner:", listing.owner);
   console.log("Listing ID:", listing._id);
 
-  // ==================================================
   // FETCH NEARBY ATTRACTIONS
-  // ==================================================
-
   let nearbyPlaces = [];
 
-  // Check whether geographical coordinates exist.
   if (
     listing.geometry &&
     listing.geometry.coordinates &&
     listing.geometry.coordinates.length === 2
   ) {
-    // Fetch nearby attractions using listing coordinates.
     nearbyPlaces = await fetchNearbyPlaces(
       listing.geometry.coordinates
     );
   }
 
   console.log("Nearby Places:", nearbyPlaces);
-  // Pass listing and nearby places to show.ejs.
+
+  // Pass listing, bookings and nearby places to show.ejs.
   res.render("listings/show.ejs", {
     listing,
     nearbyPlaces,
+    bookedDates
   });
 };
+
 
 
 // ============================================================
@@ -321,7 +365,6 @@ module.exports.renderEditForm = async (req, res) => {
 
 
 
-
 module.exports.updateListing = async (req, res) => {
   let { id } = req.params;
 
@@ -338,10 +381,15 @@ module.exports.updateListing = async (req, res) => {
     listing.location !== req.body.listing.location ||
     listing.country !== req.body.listing.country;
 
-  // 3. Update basic listing details.
+  // 3. Update basic listing details, including category.
   Object.assign(listing, req.body.listing);
 
-  // 4. Generate new coordinates if location or country changed.
+  // 4. Update Trending status.
+  // An unchecked checkbox is not included in the form submission.
+  // Therefore, explicitly set it to false when unchecked.
+  listing.isTrending = req.body.listing.isTrending === "true";
+
+  // 5. Generate new coordinates if location or country changed.
   if (locationChanged) {
     const geometry = await geocode(
       listing.location,
@@ -352,7 +400,7 @@ module.exports.updateListing = async (req, res) => {
     listing.geometry = geometry || undefined;
   }
 
-  // 5. Get existing images.
+  // 6. Get existing images.
   const existingImages =
     listing.images && listing.images.length > 0
       ? [...listing.images]
@@ -360,24 +408,24 @@ module.exports.updateListing = async (req, res) => {
         ? [listing.image]
         : [];
 
-  // 6. Get image filenames selected for deletion.
+  // 7. Get image filenames selected for deletion.
   let deleteImages = req.body.deleteImages || [];
 
   if (!Array.isArray(deleteImages)) {
     deleteImages = [deleteImages];
   }
 
-  // 7. Only delete images belonging to this listing.
+  // 8. Only delete images belonging to this listing.
   const imagesToDelete = existingImages.filter((img) =>
     deleteImages.includes(img.filename)
   );
 
-  // 8. Keep images that were not selected for deletion.
+  // 9. Keep images that were not selected for deletion.
   const remainingImages = existingImages.filter(
     (img) => !deleteImages.includes(img.filename)
   );
 
-  // 9. Delete selected images from Cloudinary.
+  // 10. Delete selected images from Cloudinary.
   if (imagesToDelete.length > 0) {
     await Promise.all(
       imagesToDelete.map((img) =>
@@ -386,7 +434,7 @@ module.exports.updateListing = async (req, res) => {
     );
   }
 
-  // 10. Process newly uploaded images.
+  // 11. Process newly uploaded images.
   const newImages = req.files
     ? req.files.map((file) => ({
         url: file.path,
@@ -394,13 +442,13 @@ module.exports.updateListing = async (req, res) => {
       }))
     : [];
 
-  // 11. Combine remaining and newly uploaded images.
+  // 12. Combine remaining and newly uploaded images.
   listing.images = [...remainingImages, ...newImages];
 
-  // 12. Keep the first image for backward compatibility.
+  // 13. Keep the first image for backward compatibility.
   listing.image = listing.images[0] || undefined;
 
-  // 13. Save all changes.
+  // 14. Save all changes.
   await listing.save();
 
   req.flash("success", "Listing Updated!");
