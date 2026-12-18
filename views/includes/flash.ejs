@@ -1,26 +1,26 @@
 <%# Check whether the success array contains any flash message. %>
-  <% if(success && success.length) { %>
+<% if(success && success.length) { %>
 
-    <div class="alert alert-success alert-dismissible fade show col-6 offset-3" role="alert">
+<div class="alert alert-success alert-dismissible fade show col-6 offset-3" role="alert">
 
-      <%# Display the success message passed from app.js %>
-        <%= success %>
+  <%# Display the success message passed from app.js %>
+  <%= success %>
 
-          <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
+  <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
 
-    <% } %>
+<% } %>
 
 
-      <%# Check whether the error array contains any flash message. %>
-        <% if(error && error.length) { %>
+<%# Check whether the error array contains any flash message. %>
+<% if(error && error.length) { %>
 
-          <div class="alert alert-danger alert-dismissible fade show col-6 offset-3" role="alert">
+<div class="alert alert-danger alert-dismissible fade show col-6 offset-3" role="alert">
 
-            <%# Display the error message passed from app.js %>
-              <%= error %>
+  <%# Display the error message passed from app.js %>
+  <%= error %>
 
-                <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
-          </div>
+  <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
 
-          <% } %>
+<% } %>

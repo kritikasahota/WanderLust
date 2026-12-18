@@ -20,10 +20,15 @@ const reviewSchema = new Schema({
   // RATING FIELD
   // ----------------------------------------------------------
 
+  // Stores the rating given by the user for a property.
   rating: {
-    // Stores the user's rating as a number.
+    // Number means this field accepts numeric values.
     type: Number,
+
+    // min: 1 prevents ratings below 1.
     min: 1,
+
+    // max: 5 prevents ratings above 5.
     max: 5,
   },
 
@@ -31,17 +36,13 @@ const reviewSchema = new Schema({
   // CREATED AT FIELD
   // ----------------------------------------------------------
 
+  // Stores the date and time when the review was created.
   createdAt: {
-    // Date data type stores date and time information.
+    // Date stores date and time information.
     type: Date,
 
-    // DEFAULT VALUE:
-    // Date.now is a JavaScript function.
-    // It returns the current date and time when called.
-    // Mongoose uses this default when a new review is created without a createdAt value.
-
-    // Note: Date.now is passed as a function reference.
-    // Mongoose calls it when generating the default value.
+    // DEFAULT VALUE: Date.now() returns the current date and time.
+    // Mongoose uses this value if createdAt is not provided.
     default: Date.now(),
   },
 
@@ -49,19 +50,19 @@ const reviewSchema = new Schema({
   // AUTHOR FIELD - RELATIONSHIP BETWEEN REVIEW AND USER
   // ----------------------------------------------------------
 
-  // Stores the MongoDB ObjectId of the user who wrote this review.
-  // Each review is associated with a user.
-
+  // Stores the MongoDB ObjectId of the user who wrote the review.
   // type: Schema.Types.ObjectId
-  // Stores the author's MongoDB ObjectId.
-  // ref: "User"
-  // Connects this ObjectId to the User model.
-  // This allows us to use populate("author") to fetch the author's details.
-
+  // Stores the author's unique MongoDB document ID.
+  // ref: "User" Connects this ObjectId to the User model.
+  // populate("author") can then retrieve the actual user document instead of returning only the ObjectId.
   author: {
     type: Schema.Types.ObjectId,
     ref: "User",
   },
 });
+
+// ============================================================
+// 2. CREATING AND EXPORTING REVIEW MODEL
+// ============================================================
 
 module.exports = mongoose.model("Review", reviewSchema);

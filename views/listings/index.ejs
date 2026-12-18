@@ -1,12 +1,11 @@
-
 <% layout('/layouts/boilerplate') -%>
 
 <style>
-/* =========================================
+  /* =========================================
    WANDERLUST - SLATE BLUE & LAVENDER
 ========================================= */
 
-:root {
+  :root {
     --navy: #303B59;
     --navy-light: #52658C;
     --blue: #8798C1;
@@ -16,40 +15,40 @@
     --text: #303B50;
     --muted: #78839B;
     --border: #E1E5F0;
-}
+  }
 
-body {
+  body {
     background: var(--page-bg) !important;
     color: var(--text);
-}
+  }
 
-/* =========================================
+  /* =========================================
    MAIN CONTAINER
 ========================================= */
 
-.listings-container {
+  .listings-container {
     max-width: 1320px;
     padding-top: 10px;
     padding-bottom: 45px;
-}
+  }
 
-/* =========================================
+  /* =========================================
    PAGE HEADING
 ========================================= */
 
-.explore-heading {
+  .explore-heading {
     color: var(--navy);
     font-size: 1.5rem;
     font-weight: 750;
     margin: 16px 0;
     margin-left: 8px;
-}
+  }
 
-/* =========================================
+  /* =========================================
    CATEGORY FILTERS
 ========================================= */
 
-#filters {
+  #filters {
     display: grid;
     grid-template-columns: repeat(8, minmax(0, 1fr));
     align-items: center;
@@ -63,13 +62,13 @@ body {
     margin: 10px 0 16px;
 
     box-shadow: 0 3px 10px rgba(48, 59, 89, 0.05);
-}
+  }
 
-.category-form {
+  .category-form {
     display: contents;
-}
+  }
 
-.filter {
+  .filter {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -85,76 +84,76 @@ body {
     color: var(--muted);
     cursor: pointer;
     transition: all 0.2s ease;
-}
+  }
 
-.filter i {
+  .filter i {
     font-size: 18px;
     color: var(--navy-light);
     transition: all 0.2s ease;
-}
+  }
 
-.filter p {
+  .filter p {
     margin: 0;
     font-size: 11px;
     font-weight: 550;
     white-space: nowrap;
-}
+  }
 
-.filter:hover {
+  .filter:hover {
     background: rgba(255, 255, 255, 0.8);
     color: var(--navy);
-}
+  }
 
-.filter:hover i {
+  .filter:hover i {
     color: var(--navy);
-}
+  }
 
-.filter.active {
+  .filter.active {
     background: #FFFFFF;
     color: var(--navy);
     font-weight: 700;
     box-shadow: 0 2px 7px rgba(48, 59, 89, 0.09);
-}
+  }
 
-.filter.active i {
+  .filter.active i {
     color: var(--navy);
-}
+  }
 
-/* =========================================
+  /* =========================================
    ADVANCED SEARCH - COMPACT DESIGN
 ========================================= */
 
-.advanced-search {
+  .advanced-search {
     background: #fff;
     padding: 13px 16px;
     margin: 12px 0 22px;
     border: 1px solid var(--border);
     border-radius: 13px;
     box-shadow: 0 3px 12px rgba(48, 59, 89, 0.05);
-}
+  }
 
-.advanced-search form {
+  .advanced-search form {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 11px 14px;
     align-items: end;
-}
+  }
 
-.search-field {
+  .search-field {
     display: flex;
     flex-direction: column;
     gap: 4px;
     min-width: 0;
-}
+  }
 
-.search-field label {
+  .search-field label {
     color: var(--navy);
     font-size: 12px;
     font-weight: 650;
-}
+  }
 
-.search-field input,
-.search-field select {
+  .search-field input,
+  .search-field select {
     width: 100%;
     height: 39px;
     padding: 7px 10px;
@@ -164,27 +163,27 @@ body {
     background: #fff;
     color: var(--text);
     font-size: 13px;
-}
+  }
 
-.search-field input:focus,
-.search-field select:focus {
+  .search-field input:focus,
+  .search-field select:focus {
     border-color: var(--blue);
     box-shadow: 0 0 0 3px rgba(135, 152, 193, 0.12);
-}
+  }
 
-/* =========================================
+  /* =========================================
    SEARCH BUTTONS
 ========================================= */
 
-.filter-buttons {
+  .filter-buttons {
     display: flex;
     align-items: center;
     gap: 9px;
     flex-wrap: wrap;
-}
+  }
 
-.search-btn,
-.clear-btn {
+  .search-btn,
+  .clear-btn {
     min-height: 39px;
     padding: 8px 14px;
     border-radius: 8px;
@@ -197,48 +196,48 @@ body {
     align-items: center;
     justify-content: center;
     gap: 7px;
-}
+  }
 
-.search-btn {
+  .search-btn {
     background: var(--navy-light);
     color: white;
     border: none;
     cursor: pointer;
-}
+  }
 
-.search-btn:hover {
+  .search-btn:hover {
     background: var(--navy);
     color: white;
-}
+  }
 
-.clear-btn {
+  .clear-btn {
     background: var(--light-blue);
     color: var(--navy);
-}
+  }
 
-.clear-btn:hover {
+  .clear-btn:hover {
     background: #d5dcef;
     color: var(--navy);
-}
+  }
 
-/* =========================================
+  /* =========================================
    LISTING GRID
 ========================================= */
 
-.listing-grid {
+  .listing-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 25px;
     width: 100%;
     align-items: stretch;
-}
+  }
 
-.listing-card {
+  .listing-card {
     width: 100%;
     min-width: 0;
-}
+  }
 
-.listings-container .listing-card .card {
+  .listings-container .listing-card .card {
     height: 100%;
     min-height: 0 !important;
     border: 1px solid var(--border) !important;
@@ -247,42 +246,42 @@ body {
     background: white;
     box-shadow: 0 3px 12px rgba(48, 59, 89, 0.05);
     transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
+  }
 
-.listings-container .listing-card .card:hover {
+  .listings-container .listing-card .card:hover {
     transform: translateY(-5px);
     box-shadow: 0 9px 22px rgba(48, 59, 89, 0.12);
-}
+  }
 
-/* =========================================
+  /* =========================================
    LISTING IMAGE
 ========================================= */
 
-.listing-image-wrapper {
+  .listing-image-wrapper {
     width: 100%;
     height: 230px;
     overflow: hidden;
     position: relative;
     flex-shrink: 0;
-}
+  }
 
-.listing-image {
+  .listing-image {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
     transition: transform 0.4s ease;
-}
+  }
 
-.listing-card:hover .listing-image {
+  .listing-card:hover .listing-image {
     transform: scale(1.04);
-}
+  }
 
-/* =========================================
+  /* =========================================
    FAVOURITE ICON
 ========================================= */
 
-.favorite-icon {
+  .favorite-icon {
     position: absolute;
     top: 14px;
     right: 14px;
@@ -301,61 +300,61 @@ body {
     z-index: 2;
     box-shadow: 0 2px 8px rgba(48, 59, 89, 0.14);
     transition: 0.25s ease;
-}
+  }
 
-.favorite-icon:hover {
+  .favorite-icon:hover {
     color: #dc3545;
     transform: scale(1.1);
-}
+  }
 
-/* =========================================
+  /* =========================================
    CARD BODY
 ========================================= */
 
-.listings-container .listing-card .card .card-body {
+  .listings-container .listing-card .card .card-body {
     background: var(--white) !important;
     padding: 16px !important;
     border: none !important;
     border-radius: 0 !important;
     box-shadow: none !important;
     flex-grow: 1;
-}
+  }
 
-.listing-title {
+  .listing-title {
     color: var(--navy);
     font-size: 1.02rem;
     font-weight: 700;
     margin-bottom: 8px;
-}
+  }
 
-.listing-location {
+  .listing-location {
     color: var(--muted);
     font-size: 0.9rem;
     margin-bottom: 10px;
-}
+  }
 
-.listing-location i {
+  .listing-location i {
     color: var(--navy-light);
     margin-right: 3px;
-}
+  }
 
-.listing-price {
+  .listing-price {
     color: var(--navy);
     font-size: 0.97rem;
     font-weight: 750;
     margin-bottom: 0;
-}
+  }
 
-.listing-price span {
+  .listing-price span {
     color: var(--muted);
     font-weight: 400;
-}
+  }
 
-/* =========================================
+  /* =========================================
    NO LISTINGS
 ========================================= */
 
-.no-listings {
+  .no-listings {
     text-align: center;
     padding: 60px 15px;
     background: var(--white);
@@ -363,385 +362,340 @@ body {
     border-radius: 15px;
     color: var(--muted);
     box-shadow: 0 4px 15px rgba(48, 59, 89, 0.05);
-}
+  }
 
-.no-listings h3 {
+  .no-listings h3 {
     color: var(--navy);
-}
+  }
 
-.no-listings p {
+  .no-listings p {
     color: var(--muted);
-}
+  }
 
-/* =========================================
+  /* =========================================
    RESPONSIVE DESIGN
 ========================================= */
 
-@media (max-width: 991px) {
+  @media (max-width: 991px) {
 
     .listing-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 22px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
     }
 
     .advanced-search form {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     #filters {
-        grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, 1fr);
     }
 
     .listing-image-wrapper {
-        height: 210px;
+      height: 210px;
     }
-}
+  }
 
-@media (max-width: 576px) {
+  @media (max-width: 576px) {
 
     .listings-container {
-        padding-left: 15px;
-        padding-right: 15px;
+      padding-left: 15px;
+      padding-right: 15px;
     }
 
     .explore-heading {
-        font-size: 1.2rem;
-        margin: 15px 0;
+      font-size: 1.2rem;
+      margin: 15px 0;
     }
 
     #filters {
-        display: flex;
-        overflow-x: auto;
-        gap: 8px;
-        padding: 8px;
-        border-radius: 12px;
+      display: flex;
+      overflow-x: auto;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 12px;
     }
 
     .filter {
-        min-width: 68px;
-        flex-shrink: 0;
+      min-width: 68px;
+      flex-shrink: 0;
     }
 
     .filter p {
-        font-size: 10px;
+      font-size: 10px;
     }
 
     .advanced-search {
-        padding: 12px;
-        margin: 10px 0 20px;
+      padding: 12px;
+      margin: 10px 0 20px;
     }
 
     .advanced-search form {
-        grid-template-columns: 1fr;
-        gap: 10px;
+      grid-template-columns: 1fr;
+      gap: 10px;
     }
 
     .filter-buttons {
-        width: 100%;
+      width: 100%;
     }
 
     .filter-buttons button,
     .filter-buttons a {
-        flex: 1;
+      flex: 1;
     }
 
     .listing-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
+      grid-template-columns: 1fr;
+      gap: 20px;
     }
 
     .listing-image-wrapper {
-        height: 230px;
+      height: 230px;
     }
-}
+  }
 </style>
 
 
 <div class="container listings-container">
 
-    <!-- =====================================
+  <!-- =====================================
          CATEGORY FILTERS
     ====================================== -->
 
-    <div id="filters">
+  <div id="filters">
 
-        <form action="/listings" method="GET" class="category-form">
+    <form action="/listings" method="GET" class="category-form">
 
-            <!-- Preserve existing search filters -->
-            <input type="hidden" name="search" value="<%= filters.search %>">
-            <input type="hidden" name="minPrice" value="<%= filters.minPrice %>">
-            <input type="hidden" name="maxPrice" value="<%= filters.maxPrice %>">
-            <input type="hidden" name="propertyType" value="<%= filters.propertyType %>">
-            <input type="hidden" name="sort" value="<%= filters.sort %>">
+      <!-- Preserve existing search filters -->
+      <input type="hidden" name="search" value="<%= filters.search %>">
+      <input type="hidden" name="minPrice" value="<%= filters.minPrice %>">
+      <input type="hidden" name="maxPrice" value="<%= filters.maxPrice %>">
+      <input type="hidden" name="propertyType" value="<%= filters.propertyType %>">
+      <input type="hidden" name="sort" value="<%= filters.sort %>">
 
-            <button type="submit" name="category" value=""
-                class="filter <%= !filters.category ? 'active' : '' %>">
-                <i class="fa-solid fa-globe"></i>
-                <p>All</p>
-            </button>
+      <button type="submit" name="category" value="" class="filter <%= !filters.category ? 'active' : '' %>">
+        <i class="fa-solid fa-globe"></i>
+        <p>All</p>
+      </button>
 
-            <button type="submit" name="category" value="Mountains"
-                class="filter <%= filters.category === 'Mountains' ? 'active' : '' %>">
-                <i class="fa-solid fa-mountain"></i>
-                <p>Mountains</p>
-            </button>
+      <button type="submit" name="category" value="Mountains" class="filter <%= filters.category === 'Mountains' ? 'active' : '' %>">
+        <i class="fa-solid fa-mountain"></i>
+        <p>Mountains</p>
+      </button>
 
-            <button type="submit" name="category" value="Beach"
-                class="filter <%= filters.category === 'Beach' ? 'active' : '' %>">
-                <i class="fa-solid fa-water"></i>
-                <p>Beach</p>
-            </button>
+      <button type="submit" name="category" value="Beach" class="filter <%= filters.category === 'Beach' ? 'active' : '' %>">
+        <i class="fa-solid fa-water"></i>
+        <p>Beach</p>
+      </button>
 
-            <button type="submit" name="category" value="City"
-                class="filter <%= filters.category === 'City' ? 'active' : '' %>">
-                <i class="fa-solid fa-city"></i>
-                <p>City</p>
-            </button>
+      <button type="submit" name="category" value="City" class="filter <%= filters.category === 'City' ? 'active' : '' %>">
+        <i class="fa-solid fa-city"></i>
+        <p>City</p>
+      </button>
 
-            <button type="submit" name="category" value="Camping"
-                class="filter <%= filters.category === 'Camping' ? 'active' : '' %>">
-                <i class="fa-solid fa-campground"></i>
-                <p>Camping</p>
-            </button>
+      <button type="submit" name="category" value="Camping" class="filter <%= filters.category === 'Camping' ? 'active' : '' %>">
+        <i class="fa-solid fa-campground"></i>
+        <p>Camping</p>
+      </button>
 
-            <button type="submit" name="category" value="Arctic"
-                class="filter <%= filters.category === 'Arctic' ? 'active' : '' %>">
-                <i class="fa-solid fa-snowflake"></i>
-                <p>Arctic</p>
-            </button>
+      <button type="submit" name="category" value="Arctic" class="filter <%= filters.category === 'Arctic' ? 'active' : '' %>">
+        <i class="fa-solid fa-snowflake"></i>
+        <p>Arctic</p>
+      </button>
 
-            <button type="submit" name="category" value="Rooms"
-                class="filter <%= filters.category === 'Rooms' ? 'active' : '' %>">
-                <i class="fa-solid fa-house"></i>
-                <p>Rooms</p>
-            </button>
+      <button type="submit" name="category" value="Rooms" class="filter <%= filters.category === 'Rooms' ? 'active' : '' %>">
+        <i class="fa-solid fa-house"></i>
+        <p>Rooms</p>
+      </button>
 
-            <button type="submit" name="category" value="Trending"
-                class="filter <%= filters.category === 'Trending' ? 'active' : '' %>">
-                <i class="fa-solid fa-fire"></i>
-                <p>Trending</p>
-            </button>
+      <button type="submit" name="category" value="Trending" class="filter <%= filters.category === 'Trending' ? 'active' : '' %>">
+        <i class="fa-solid fa-fire"></i>
+        <p>Trending</p>
+      </button>
 
-        </form>
+    </form>
 
-    </div>
+  </div>
 
 
-    <!-- =====================================
+  <!-- =====================================
          PAGE HEADING
     ====================================== -->
 
-    <h2 class="explore-heading">Explore all stays</h2>
+  <h2 class="explore-heading">Explore all stays</h2>
 
 
-    <!-- =====================================
+  <!-- =====================================
          ADVANCED SEARCH AND FILTERS
     ====================================== -->
 
-    <div class="advanced-search">
+  <div class="advanced-search">
 
-        <form action="/listings" method="GET">
+    <form action="/listings" method="GET">
 
-            <!-- Preserve selected category -->
-            <input type="hidden" name="category" value="<%= filters.category %>">
+      <!-- Preserve selected category -->
+      <input type="hidden" name="category" value="<%= filters.category %>">
 
-            <!-- SEARCH BY TITLE, LOCATION OR COUNTRY -->
-            <div class="search-field">
-                <label for="search">Search destination</label>
-                <input
-                    type="text"
-                    id="search"
-                    name="search"
-                    placeholder="Try Goa, Manali, Jaipur..."
-                    value="<%= filters.search %>"
-                >
-            </div>
+      <!-- SEARCH BY TITLE, LOCATION OR COUNTRY -->
+      <div class="search-field">
+        <label for="search">Search destination</label>
+        <input type="text" id="search" name="search" placeholder="Try Goa, Manali, Jaipur..." value="<%= filters.search %>">
+      </div>
 
-            <!-- MINIMUM PRICE -->
-            <div class="search-field">
-                <label for="minPrice">Minimum price (₹)</label>
-                <input
-                    type="number"
-                    id="minPrice"
-                    name="minPrice"
-                    min="0"
-                    placeholder="Min price"
-                    value="<%= filters.minPrice %>"
-                >
-            </div>
+      <!-- MINIMUM PRICE -->
+      <div class="search-field">
+        <label for="minPrice">Minimum price (₹)</label>
+        <input type="number" id="minPrice" name="minPrice" min="0" placeholder="Min price" value="<%= filters.minPrice %>">
+      </div>
 
-            <!-- MAXIMUM PRICE -->
-            <div class="search-field">
-                <label for="maxPrice">Maximum price (₹)</label>
-                <input
-                    type="number"
-                    id="maxPrice"
-                    name="maxPrice"
-                    min="0"
-                    placeholder="Max price"
-                    value="<%= filters.maxPrice %>"
-                >
-            </div>
+      <!-- MAXIMUM PRICE -->
+      <div class="search-field">
+        <label for="maxPrice">Maximum price (₹)</label>
+        <input type="number" id="maxPrice" name="maxPrice" min="0" placeholder="Max price" value="<%= filters.maxPrice %>">
+      </div>
 
-            <!-- PROPERTY TYPE -->
-            <div class="search-field">
-                <label for="propertyType">Property type</label>
-                <select id="propertyType" name="propertyType">
-                    <option value="">All Properties</option>
-                    <option value="Hotel" <%= filters.propertyType === "Hotel" ? "selected" : "" %>>Hotel</option>
-                    <option value="Villa" <%= filters.propertyType === "Villa" ? "selected" : "" %>>Villa</option>
-                    <option value="Apartment" <%= filters.propertyType === "Apartment" ? "selected" : "" %>>Apartment</option>
-                    <option value="Cottage" <%= filters.propertyType === "Cottage" ? "selected" : "" %>>Cottage</option>
-                    <option value="Other" <%= filters.propertyType === "Other" ? "selected" : "" %>>Other</option>
-                </select>
-            </div>
+      <!-- PROPERTY TYPE -->
+      <div class="search-field">
+        <label for="propertyType">Property type</label>
+        <select id="propertyType" name="propertyType">
+          <option value="">All Properties</option>
+          <option value="Hotel" <%= filters.propertyType === "Hotel" ? "selected" : "" %>>Hotel</option>
+          <option value="Villa" <%= filters.propertyType === "Villa" ? "selected" : "" %>>Villa</option>
+          <option value="Apartment" <%= filters.propertyType === "Apartment" ? "selected" : "" %>>Apartment</option>
+          <option value="Cottage" <%= filters.propertyType === "Cottage" ? "selected" : "" %>>Cottage</option>
+          <option value="Other" <%= filters.propertyType === "Other" ? "selected" : "" %>>Other</option>
+        </select>
+      </div>
 
-            <!-- SORTING -->
-            <div class="search-field">
-                <label for="sort">Sort by price</label>
-                <select id="sort" name="sort">
-                    <option value="">Default</option>
-                    <option value="lowToHigh" <%= filters.sort === "lowToHigh" ? "selected" : "" %>>
-                        Price: Low to High
-                    </option>
-                    <option value="highToLow" <%= filters.sort === "highToLow" ? "selected" : "" %>>
-                        Price: High to Low
-                    </option>
-                    <option value="newest" <%= filters.sort === "newest" ? "selected" : "" %>>
-                        Newest First
-                    </option>
-                </select>
-            </div>
+      <!-- SORTING -->
+      <div class="search-field">
+        <label for="sort">Sort by price</label>
+        <select id="sort" name="sort">
+          <option value="">Default</option>
+          <option value="lowToHigh" <%= filters.sort === "lowToHigh" ? "selected" : "" %>>
+            Price: Low to High
+          </option>
+          <option value="highToLow" <%= filters.sort === "highToLow" ? "selected" : "" %>>
+            Price: High to Low
+          </option>
+          <option value="newest" <%= filters.sort === "newest" ? "selected" : "" %>>
+            Newest First
+          </option>
+        </select>
+      </div>
 
-            <!-- BUTTONS -->
-            <div class="filter-buttons">
+      <!-- BUTTONS -->
+      <div class="filter-buttons">
 
-                <button type="submit" class="search-btn">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    Search
-                </button>
+        <button type="submit" class="search-btn">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          Search
+        </button>
 
-                <a href="/listings" class="clear-btn">
-                    Clear Filters
-                </a>
+        <a href="/listings" class="clear-btn">
+          Clear Filters
+        </a>
 
-            </div>
+      </div>
 
-        </form>
+    </form>
 
-    </div>
+  </div>
 
 
-    <!-- =====================================
+  <!-- =====================================
          LISTINGS
     ====================================== -->
 
-    <% if (allListings.length > 0) { %>
+  <% if (allListings.length > 0) { %>
 
-        <div class="listing-grid">
+  <div class="listing-grid">
 
-            <% for (let listing of allListings) { %>
+    <% for (let listing of allListings) { %>
 
-                <div class="listing-card">
+    <div class="listing-card">
 
-                    <div class="card">
+      <div class="card">
 
-                        <!-- Listing Image -->
-                        <div class="listing-image-wrapper">
+        <!-- Listing Image -->
+        <div class="listing-image-wrapper">
 
-                            <a href="/listings/<%= listing._id %>">
+          <a href="/listings/<%= listing._id %>">
 
-                                <img
-                                    src="<%= listing.image.url %>"
-                                    alt="<%= listing.title %>"
-                                    class="listing-image"
-                                    loading="eager"
-                                >
+            <img src="<%= listing.image.url %>" alt="<%= listing.title %>" class="listing-image" loading="eager">
 
-                            </a>
+          </a>
 
-                            <!-- Wishlist Heart -->
-                            <% if (currUser) { %>
+          <!-- Wishlist Heart -->
+          <% if (currUser) { %>
 
-                                <form
-                                    action="/wishlist/<%= listing._id %>"
-                                    method="POST"
-                                    style="position: absolute; top: 14px; right: 14px; z-index: 3;"
-                                >
+          <form action="/wishlist/<%= listing._id %>" method="POST" style="position: absolute; top: 14px; right: 14px; z-index: 3;">
 
-                                    <button
-                                        type="submit"
-                                        class="favorite-icon"
-                                        title="Add to Wishlist"
-                                    >
+            <button type="submit" class="favorite-icon" title="Add to Wishlist">
 
-                                        <% if (wishlistIds.includes(listing._id.toString())) { %>
+              <% if (wishlistIds.includes(listing._id.toString())) { %>
 
-                                            <i class="fa-solid fa-heart" style="color: #dc3545;"></i>
+              <i class="fa-solid fa-heart" style="color: #dc3545;"></i>
 
-                                        <% } else { %>
+              <% } else { %>
 
-                                            <i class="fa-regular fa-heart"></i>
+              <i class="fa-regular fa-heart"></i>
 
-                                        <% } %>
+              <% } %>
 
-                                    </button>
+            </button>
 
-                                </form>
+          </form>
 
-                            <% } %>
-
-                        </div>
-
-
-                        <!-- Listing Information -->
-                        <div class="card-body">
-
-                            <a
-                                href="/listings/<%= listing._id %>"
-                                class="listing-link"
-                                style="text-decoration: none;"
-                            >
-
-                                <h5 class="listing-title">
-                                    <%= listing.title %>
-                                </h5>
-
-                                <p class="listing-location">
-                                    <i class="fa-solid fa-location-dot"></i>
-                                    <%= listing.location %>, <%= listing.country %>
-                                </p>
-
-                                <p class="listing-price">
-                                    ₹ <%= Number(listing.price).toLocaleString("en-IN") %>
-                                    <span>/ night</span>
-                                </p>
-
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            <% } %>
+          <% } %>
 
         </div>
 
-    <% } else { %>
 
-        <!-- No Listings Available -->
-        <div class="no-listings">
+        <!-- Listing Information -->
+        <div class="card-body">
 
-            <h3>No listings found</h3>
+          <a href="/listings/<%= listing._id %>" class="listing-link" style="text-decoration: none;">
 
-            <p>
-                There are currently no available listings.
+            <h5 class="listing-title">
+              <%= listing.title %>
+            </h5>
+
+            <p class="listing-location">
+              <i class="fa-solid fa-location-dot"></i>
+              <%= listing.location %>, <%= listing.country %>
             </p>
 
+            <p class="listing-price">
+              ₹ <%= Number(listing.price).toLocaleString("en-IN") %>
+              <span>/ night</span>
+            </p>
+
+          </a>
+
         </div>
 
+      </div>
+
+    </div>
+
     <% } %>
+
+  </div>
+
+  <% } else { %>
+
+  <!-- No Listings Available -->
+  <div class="no-listings">
+
+    <h3>No listings found</h3>
+
+    <p>
+      There are currently no available listings.
+    </p>
+
+  </div>
+
+  <% } %>
 
 </div>

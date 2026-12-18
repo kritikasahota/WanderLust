@@ -1,4 +1,3 @@
-
 <% layout('/layouts/boilerplate') -%>
 
 <style>
@@ -145,16 +144,7 @@
       <!-- Username -->
       <div class="mb-3">
         <label for="username" class="form-label">Username</label>
-        <input
-          name="username"
-          id="username"
-          type="text"
-          class="form-control"
-          minlength="3"
-          required
-          autocomplete="username"
-          placeholder="Enter your username"
-        />
+        <input name="username" id="username" type="text" class="form-control" minlength="3" required autocomplete="username" placeholder="Enter your username" />
         <div class="invalid-feedback">
           Please enter a username with at least 3 characters.
         </div>
@@ -163,15 +153,7 @@
       <!-- Email -->
       <div class="mb-3">
         <label for="email" class="form-label">Email Address</label>
-        <input
-          name="email"
-          id="email"
-          type="email"
-          class="form-control"
-          required
-          autocomplete="email"
-          placeholder="Enter your email"
-        />
+        <input name="email" id="email" type="email" class="form-control" required autocomplete="email" placeholder="Enter your email" />
         <div class="invalid-feedback">
           Please enter a valid email address.
         </div>
@@ -182,22 +164,9 @@
         <label for="password" class="form-label">Password</label>
 
         <div class="password-wrapper">
-          <input
-            name="password"
-            id="password"
-            type="password"
-            class="form-control"
-            minlength="8"
-            required
-            autocomplete="new-password"
-            placeholder="Create a password"
-          />
+          <input name="password" id="password" type="password" class="form-control" minlength="8" required autocomplete="new-password" placeholder="Create a password" />
 
-          <button
-            type="button"
-            class="toggle-password"
-            onclick="togglePassword('password', this)"
-          >
+          <button type="button" class="toggle-password" onclick="togglePassword('password', this)">
             Show
           </button>
         </div>
@@ -226,21 +195,9 @@
         </label>
 
         <div class="password-wrapper">
-          <input
-          name="confirmPassword"
-            id="confirmPassword"
-            type="password"
-            class="form-control"
-            required
-            autocomplete="new-password"
-            placeholder="Re-enter your password"
-          />
+          <input name="confirmPassword" id="confirmPassword" type="password" class="form-control" required autocomplete="new-password" placeholder="Re-enter your password" />
 
-          <button
-            type="button"
-            class="toggle-password"
-            onclick="togglePassword('confirmPassword', this)"
-          >
+          <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword', this)">
             Show
           </button>
         </div>
@@ -283,7 +240,7 @@
   const strengthFill = document.getElementById("strengthFill");
   const strengthText = document.getElementById("strengthText");
 
-  passwordInput.addEventListener("input", function () {
+  passwordInput.addEventListener("input", function() {
     const password = passwordInput.value;
     let score = 0;
 
@@ -293,13 +250,36 @@
     if (/[0-9]/.test(password)) score++;
     if (/[^A-Za-z0-9]/.test(password)) score++;
 
-    const levels = [
-      { width: "0%", text: "Password strength", color: "#E1E7ED" },
-      { width: "20%", text: "Very weak", color: "#B85C72" },
-      { width: "40%", text: "Weak", color: "#B85C72" },
-      { width: "60%", text: "Medium", color: "#D69B45" },
-      { width: "80%", text: "Strong", color: "#527A9B" },
-      { width: "100%", text: "Very strong", color: "#243B5A" }
+    const levels = [{
+        width: "0%",
+        text: "Password strength",
+        color: "#E1E7ED"
+      },
+      {
+        width: "20%",
+        text: "Very weak",
+        color: "#B85C72"
+      },
+      {
+        width: "40%",
+        text: "Weak",
+        color: "#B85C72"
+      },
+      {
+        width: "60%",
+        text: "Medium",
+        color: "#D69B45"
+      },
+      {
+        width: "80%",
+        text: "Strong",
+        color: "#527A9B"
+      },
+      {
+        width: "100%",
+        text: "Very strong",
+        color: "#243B5A"
+      }
     ];
 
     const level = levels[score];
@@ -317,7 +297,7 @@
   // Check whether both passwords match.
   const confirmPassword = document.getElementById("confirmPassword");
 
-  confirmPassword.addEventListener("input", function () {
+  confirmPassword.addEventListener("input", function() {
     if (confirmPassword.value === passwordInput.value) {
       confirmPassword.setCustomValidity("");
     } else {
@@ -328,11 +308,11 @@
   // Bootstrap form validation.
   const signupForm = document.querySelector(".needs-validation");
 
-  signupForm.addEventListener("submit", function (event) {
+  signupForm.addEventListener("submit", function(event) {
     confirmPassword.setCustomValidity(
-      confirmPassword.value === passwordInput.value
-        ? ""
-        : "Passwords do not match"
+      confirmPassword.value === passwordInput.value ?
+      "" :
+      "Passwords do not match"
     );
 
     if (!signupForm.checkValidity()) {

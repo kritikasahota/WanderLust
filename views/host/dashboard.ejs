@@ -1,363 +1,352 @@
-
 <% layout('/layouts/boilerplate') -%>
 
 <style>
-/* =========================================
-   WANDERLUST - PROPERTY MANAGEMENT
-========================================= */
+  :root {
+    --host-primary: #243B5A;
+    --host-secondary: #527A9B;
+    --host-bg: #F4F7FB;
+    --host-white: #FFFFFF;
+    --host-muted: #7B8798;
+    --host-border: #E5EAF0;
+    --host-shadow: 0 5px 20px rgba(36, 59, 90, 0.055);
+  }
 
-:root {
-  --host-primary: #243B5A;
-  --host-secondary: #527A9B;
-  --host-bg: #F4F7FB;
-  --host-white: #FFFFFF;
-  --host-muted: #7B8798;
-  --host-border: #E5EAF0;
-  --host-shadow: 0 5px 20px rgba(36,59,90,0.055);
-}
-
-.host-dashboard {
-  width: 100%;
-  margin: 0;
-  padding: 35px;
-  background: var(--host-bg);
-  min-height: calc(100vh - 80px);
-}
-
-.dashboard-main {
-  width: 100%;
-  max-width: 1450px;
-  margin: auto;
-}
-
-.dashboard-heading {
-  color: var(--host-primary);
-  font-size: 29px;
-  font-weight: 800;
-  margin-bottom: 7px;
-}
-
-.dashboard-heading i {
-  color: var(--host-secondary);
-  margin-right: 8px;
-}
-
-.dashboard-subtitle {
-  color: var(--host-muted);
-  font-size: 14px;
-  margin-bottom: 25px;
-}
-
-/* =========================================
-   TOP DASHBOARD NAVIGATION
-========================================= */
-
-.dashboard-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 15px;
-  background: white;
-  border: 1px solid var(--host-border);
-  border-radius: 12px;
-  margin-bottom: 25px;
-  box-shadow: var(--host-shadow);
-}
-
-.dashboard-nav a {
-  text-decoration: none;
-  color: var(--host-primary);
-  padding: 10px 16px;
-  border: 1px solid var(--host-border);
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 650;
-  transition: 0.2s ease;
-}
-
-.dashboard-nav a:hover {
-  background: var(--host-primary);
-  color: white;
-  border-color: var(--host-primary);
-}
-
-/* =========================================
-   STATISTICS
-========================================= */
-
-.stat-card {
-  background: white;
-  border: 1px solid var(--host-border);
-  border-radius: 13px;
-  padding: 22px;
-  height: 100%;
-  min-height: 155px;
-  box-shadow: var(--host-shadow);
-  transition: 0.25s ease;
-}
-
-.stat-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 25px rgba(36,59,90,0.09);
-}
-
-.stat-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 43px;
-  height: 43px;
-  border-radius: 11px;
-  background: #EDF3F8;
-  color: var(--host-secondary);
-  font-size: 19px;
-  margin-bottom: 15px;
-}
-
-.stat-card h3 {
-  color: var(--host-primary);
-  font-size: 25px;
-  font-weight: 800;
-  margin-bottom: 5px;
-}
-
-.stat-card p {
-  color: var(--host-muted);
-  font-size: 13px;
-  margin: 0;
-}
-
-/* =========================================
-   DASHBOARD SECTIONS
-========================================= */
-
-.dashboard-section {
-  background: white;
-  border: 1px solid var(--host-border);
-  border-radius: 13px;
-  padding: 25px;
-  margin-top: 25px;
-  box-shadow: var(--host-shadow);
-  scroll-margin-top: 95px;
-}
-
-.dashboard-section h4 {
-  color: var(--host-primary);
-  font-size: 19px;
-  font-weight: 750;
-  margin-bottom: 20px;
-}
-
-.dashboard-section h4 i {
-  color: var(--host-secondary);
-  margin-right: 7px;
-}
-
-/* =========================================
-   BUTTONS
-========================================= */
-
-.dashboard-section .btn {
-  padding: 10px 17px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 650;
-}
-
-.dashboard-section .btn-primary {
-  background: var(--host-primary);
-  border-color: var(--host-primary);
-}
-
-.dashboard-section .btn-primary:hover {
-  background: var(--host-secondary);
-  border-color: var(--host-secondary);
-}
-
-.dashboard-section .btn-outline-primary {
-  color: var(--host-primary);
-  border-color: #CCD7E2;
-}
-
-.dashboard-section .btn-outline-primary:hover {
-  background: var(--host-primary);
-  color: white;
-}
-
-/* Reservation action buttons */
-.reservation-actions {
-  display: flex;
-  gap: 7px;
-  flex-wrap: wrap;
-}
-
-.reservation-actions .btn {
-  padding: 7px 10px;
-  white-space: nowrap;
-}
-
-/* =========================================
-   TABLES
-========================================= */
-
-.dashboard-section .table {
-  margin-bottom: 0;
-}
-
-.dashboard-section .table thead th {
-  background: #F5F8FB;
-  color: var(--host-primary);
-  font-size: 12px;
-  font-weight: 750;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
-  padding: 14px;
-  border-bottom: 1px solid var(--host-border);
-  white-space: nowrap;
-}
-
-.dashboard-section .table tbody td {
-  color: #566579;
-  font-size: 13px;
-  padding: 15px 14px;
-  border-color: var(--host-border);
-  vertical-align: middle;
-}
-
-.dashboard-section .table tbody tr:hover {
-  background: #F8FAFC;
-}
-
-/* =========================================
-   BOOKING STATUS
-========================================= */
-
-.booking-status {
-  display: inline-block;
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.status-pending {
-  background: #FFF2D6;
-  color: #A66B00;
-}
-
-.status-confirmed {
-  background: #DDF5E6;
-  color: #267344;
-}
-
-.status-cancelled {
-  background: #FBE3E5;
-  color: #A33D49;
-}
-
-.status-rejected {
-  background: #FBE3E5;
-  color: #A33D49;
-}
-
-/* =========================================
-   EARNINGS
-========================================= */
-
-.earnings-card {
-  background: #F5F8FB;
-  border: 1px solid var(--host-border);
-  border-radius: 12px;
-  padding: 22px;
-  height: 100%;
-}
-
-.earnings-card h3 {
-  color: var(--host-primary);
-  font-size: 26px;
-  font-weight: 800;
-  margin: 12px 0 5px;
-}
-
-.earnings-card p {
-  color: var(--host-muted);
-  font-size: 13px;
-  margin: 0;
-}
-
-.earnings-icon {
-  color: var(--host-secondary);
-  font-size: 23px;
-}
-
-/* =========================================
-   EMPTY STATES
-========================================= */
-
-.empty-state {
-  padding: 35px 15px;
-  text-align: center;
-  color: var(--host-muted);
-  background: #F8FAFC;
-  border-radius: 10px;
-}
-
-.empty-state i {
-  font-size: 32px;
-  color: var(--host-secondary);
-  margin-bottom: 12px;
-}
-
-/* =========================================
-   RESPONSIVE DESIGN
-========================================= */
-
-@media (max-width: 768px) {
   .host-dashboard {
-    padding: 22px 15px;
+    width: 100%;
+    margin: 0;
+    padding: 35px;
+    background: var(--host-bg);
+    min-height: calc(100vh - 80px);
+  }
+
+  .dashboard-main {
+    width: 100%;
+    max-width: 1450px;
+    margin: auto;
   }
 
   .dashboard-heading {
-    font-size: 24px;
+    color: var(--host-primary);
+    font-size: 29px;
+    font-weight: 800;
+    margin-bottom: 7px;
   }
 
-  .dashboard-section {
-    padding: 17px;
+  .dashboard-heading i {
+    color: var(--host-secondary);
+    margin-right: 8px;
   }
+
+  .dashboard-subtitle {
+    color: var(--host-muted);
+    font-size: 14px;
+    margin-bottom: 25px;
+  }
+
+  /* =========================================
+   TOP DASHBOARD NAVIGATION
+========================================= */
 
   .dashboard-nav {
-    gap: 7px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px;
+    background: white;
+    border: 1px solid var(--host-border);
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: var(--host-shadow);
   }
 
   .dashboard-nav a {
-    padding: 9px 11px;
-    font-size: 12px;
+    text-decoration: none;
+    color: var(--host-primary);
+    padding: 10px 16px;
+    border: 1px solid var(--host-border);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 650;
+    transition: 0.2s ease;
   }
-}
+
+  .dashboard-nav a:hover {
+    background: var(--host-primary);
+    color: white;
+    border-color: var(--host-primary);
+  }
+
+  /* =========================================
+   STATISTICS
+========================================= */
+
+  .stat-card {
+    background: white;
+    border: 1px solid var(--host-border);
+    border-radius: 13px;
+    padding: 22px;
+    height: 100%;
+    min-height: 155px;
+    box-shadow: var(--host-shadow);
+    transition: 0.25s ease;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(36, 59, 90, 0.09);
+  }
+
+  .stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 11px;
+    background: #EDF3F8;
+    color: var(--host-secondary);
+    font-size: 19px;
+    margin-bottom: 15px;
+  }
+
+  .stat-card h3 {
+    color: var(--host-primary);
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 5px;
+  }
+
+  .stat-card p {
+    color: var(--host-muted);
+    font-size: 13px;
+    margin: 0;
+  }
+
+  /* =========================================
+   DASHBOARD SECTIONS
+========================================= */
+
+  .dashboard-section {
+    background: white;
+    border: 1px solid var(--host-border);
+    border-radius: 13px;
+    padding: 25px;
+    margin-top: 25px;
+    box-shadow: var(--host-shadow);
+    scroll-margin-top: 95px;
+  }
+
+  .dashboard-section h4 {
+    color: var(--host-primary);
+    font-size: 19px;
+    font-weight: 750;
+    margin-bottom: 20px;
+  }
+
+  .dashboard-section h4 i {
+    color: var(--host-secondary);
+    margin-right: 7px;
+  }
+
+  /* =========================================
+   BUTTONS
+========================================= */
+
+  .dashboard-section .btn {
+    padding: 10px 17px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 650;
+  }
+
+  .dashboard-section .btn-primary {
+    background: var(--host-primary);
+    border-color: var(--host-primary);
+  }
+
+  .dashboard-section .btn-primary:hover {
+    background: var(--host-secondary);
+    border-color: var(--host-secondary);
+  }
+
+  .dashboard-section .btn-outline-primary {
+    color: var(--host-primary);
+    border-color: #CCD7E2;
+  }
+
+  .dashboard-section .btn-outline-primary:hover {
+    background: var(--host-primary);
+    color: white;
+  }
+
+  /* Reservation action buttons */
+  .reservation-actions {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .reservation-actions .btn {
+    padding: 7px 10px;
+    white-space: nowrap;
+  }
+
+  /* =========================================
+   TABLES
+========================================= */
+
+  .dashboard-section .table {
+    margin-bottom: 0;
+  }
+
+  .dashboard-section .table thead th {
+    background: #F5F8FB;
+    color: var(--host-primary);
+    font-size: 12px;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    padding: 14px;
+    border-bottom: 1px solid var(--host-border);
+    white-space: nowrap;
+  }
+
+  .dashboard-section .table tbody td {
+    color: #566579;
+    font-size: 13px;
+    padding: 15px 14px;
+    border-color: var(--host-border);
+    vertical-align: middle;
+  }
+
+  .dashboard-section .table tbody tr:hover {
+    background: #F8FAFC;
+  }
+
+  /* =========================================
+   BOOKING STATUS
+========================================= */
+
+  .booking-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .status-pending {
+    background: #FFF2D6;
+    color: #A66B00;
+  }
+
+  .status-confirmed {
+    background: #DDF5E6;
+    color: #267344;
+  }
+
+  .status-cancelled {
+    background: #FBE3E5;
+    color: #A33D49;
+  }
+
+  .status-rejected {
+    background: #FBE3E5;
+    color: #A33D49;
+  }
+
+  /* =========================================
+   EARNINGS
+========================================= */
+
+  .earnings-card {
+    background: #F5F8FB;
+    border: 1px solid var(--host-border);
+    border-radius: 12px;
+    padding: 22px;
+    height: 100%;
+  }
+
+  .earnings-card h3 {
+    color: var(--host-primary);
+    font-size: 26px;
+    font-weight: 800;
+    margin: 12px 0 5px;
+  }
+
+  .earnings-card p {
+    color: var(--host-muted);
+    font-size: 13px;
+    margin: 0;
+  }
+
+  .earnings-icon {
+    color: var(--host-secondary);
+    font-size: 23px;
+  }
+
+  /* =========================================
+   EMPTY STATES
+========================================= */
+
+  .empty-state {
+    padding: 35px 15px;
+    text-align: center;
+    color: var(--host-muted);
+    background: #F8FAFC;
+    border-radius: 10px;
+  }
+
+  .empty-state i {
+    font-size: 32px;
+    color: var(--host-secondary);
+    margin-bottom: 12px;
+  }
+
+  /* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+  @media (max-width: 768px) {
+    .host-dashboard {
+      padding: 22px 15px;
+    }
+
+    .dashboard-heading {
+      font-size: 24px;
+    }
+
+    .dashboard-section {
+      padding: 17px;
+    }
+
+    .dashboard-nav {
+      gap: 7px;
+    }
+
+    .dashboard-nav a {
+      padding: 9px 11px;
+      font-size: 12px;
+    }
+  }
 </style>
 
 
 <div class="host-dashboard">
-
   <main class="dashboard-main">
 
     <!-- PAGE HEADING -->
-
     <h2 class="dashboard-heading">
       <i class="fa-solid fa-house-user"></i>
       Property Management
     </h2>
-
     <p class="dashboard-subtitle">
       Welcome back, <%= currUser.username %>!
       Manage your properties, reservations and earnings in one place.
     </p>
 
-
     <!-- DASHBOARD NAVIGATION -->
-
     <div class="dashboard-nav">
-
       <a href="#overview">
         <i class="fa-solid fa-chart-pie"></i>
         Overview
@@ -377,7 +366,6 @@
         <i class="fa-solid fa-wallet"></i>
         Earnings
       </a>
-
     </div>
 
 
@@ -386,7 +374,6 @@
     ====================================== -->
 
     <div id="overview" class="row g-3">
-
       <div class="col-6 col-lg">
         <div class="stat-card">
           <div class="stat-icon">
@@ -436,7 +423,6 @@
           <p>Total Earnings</p>
         </div>
       </div>
-
     </div>
 
 
@@ -445,14 +431,12 @@
     ====================================== -->
 
     <div class="dashboard-section">
-
       <h4>
         <i class="fa-solid fa-bolt"></i>
         Quick Actions
       </h4>
 
       <div class="d-flex flex-wrap gap-3">
-
         <a href="/listings/new" class="btn btn-primary">
           <i class="fa-solid fa-plus"></i>
           Add Property
@@ -469,7 +453,6 @@
         </a>
 
       </div>
-
     </div>
 
 
@@ -478,83 +461,56 @@
     ====================================== -->
 
     <div class="dashboard-section" id="properties">
-
       <h4>
         <i class="fa-solid fa-house"></i>
         My Properties
       </h4>
 
       <% if (listings.length === 0) { %>
-
-        <div class="empty-state">
-
-          <i class="fa-solid fa-house-circle-xmark"></i>
-
-          <h5>No properties listed yet</h5>
-
-          <p>Add your first property to start hosting.</p>
-
-          <a href="/listings/new" class="btn btn-primary">
-            <i class="fa-solid fa-plus"></i>
-            Add Your First Property
-          </a>
-
-        </div>
-
+      <div class="empty-state">
+        <i class="fa-solid fa-house-circle-xmark"></i>
+        <h5>No properties listed yet</h5>
+        <p>Add your first property to start hosting.</p>
+        <a href="/listings/new" class="btn btn-primary">
+          <i class="fa-solid fa-plus"></i>
+          Add Your First Property
+        </a>
+      </div>
       <% } else { %>
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Location</th>
+              <th>Price / Night</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
 
-        <div class="table-responsive">
-
-          <table class="table align-middle">
-
-            <thead>
-              <tr>
-                <th>Property</th>
-                <th>Location</th>
-                <th>Price / Night</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-
-            <tbody>
-
-              <% for (let listing of listings) { %>
-
-                <tr>
-
-                  <td>
-                    <strong><%= listing.title %></strong>
-                  </td>
-
-                  <td>
-                    <%= listing.location %>, <%= listing.country %>
-                  </td>
-
-                  <td>
-                    ₹<%= listing.price.toLocaleString("en-IN") %>
-                  </td>
-
-                  <td>
-                    <a
-                      href="/listings/<%= listing._id %>"
-                      class="btn btn-sm btn-outline-primary"
-                    >
-                      View Property
-                    </a>
-                  </td>
-
-                </tr>
-
-              <% } %>
-
-            </tbody>
-
-          </table>
-
-        </div>
-
+            <% for (let listing of listings) { %>
+            <tr>
+              <td>
+                <strong><%= listing.title %></strong>
+              </td>
+              <td>
+                <%= listing.location %>, <%= listing.country %>
+              </td>
+              <td>
+                ₹<%= listing.price.toLocaleString("en-IN") %>
+              </td>
+              <td>
+                <a href="/listings/<%= listing._id %>" class="btn btn-sm btn-outline-primary">
+                  View Property
+                </a>
+              </td>
+            </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
       <% } %>
-
     </div>
 
 
@@ -563,130 +519,94 @@
     ====================================== -->
 
     <div class="dashboard-section" id="reservations">
-
       <h4>
         <i class="fa-solid fa-calendar-check"></i>
         Recent Reservations
       </h4>
 
       <% if (bookings.length === 0) { %>
-
-        <div class="empty-state">
-
-          <i class="fa-regular fa-calendar-xmark"></i>
-
-          <h5>No reservations received yet</h5>
-
-          <p>Your property booking requests will appear here.</p>
-
-        </div>
-
+      <div class="empty-state">
+        <i class="fa-regular fa-calendar-xmark"></i>
+        <h5>No reservations received yet</h5>
+        <p>Your property booking requests will appear here.</p>
+      </div>
       <% } else { %>
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th>Guest</th>
+              <th>Property</th>
+              <th>Check-in</th>
+              <th>Check-out</th>
+              <th>Guests</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
 
-        <div class="table-responsive">
+            <% for (let booking of bookings.slice(0, 5)) { %>
+            <tr>
+              <td>
+                <%= booking.user ? booking.user.username : "Guest" %>
+              </td>
 
-          <table class="table align-middle">
+              <td>
+                <%= booking.listing ? booking.listing.title : "Unavailable" %>
+              </td>
 
-            <thead>
-              <tr>
-                <th>Guest</th>
-                <th>Property</th>
-                <th>Check-in</th>
-                <th>Check-out</th>
-                <th>Guests</th>
-                <th>Amount</th>
-                <th>Status</th>
-                <th>Action</th>
-              </tr>
-            </thead>
+              <td>
+                <%= new Date(booking.checkIn).toLocaleDateString("en-IN") %>
+              </td>
 
-            <tbody>
+              <td>
+                <%= new Date(booking.checkOut).toLocaleDateString("en-IN") %>
+              </td>
 
-              <% for (let booking of bookings.slice(0, 5)) { %>
+              <td>
+                <%= booking.guests %>
+              </td>
 
-                <tr>
+              <td>
+                ₹<%= booking.totalPrice.toLocaleString("en-IN") %>
+              </td>
 
-                  <td>
-                    <%= booking.user ? booking.user.username : "Guest" %>
-                  </td>
+              <td>
+                <span class="booking-status status-<%= booking.status.toLowerCase() %>">
+                  <%= booking.status %>
+                </span>
+              </td>
 
-                  <td>
-                    <%= booking.listing ? booking.listing.title : "Unavailable" %>
-                  </td>
+              <!-- CONFIRM / REJECT ACTIONS -->
+              <td>
+                <% if (booking.status === "Pending") { %>
+                <div class="reservation-actions">
+                  <form action="/bookings/<%= booking._id %>/confirm" method="POST">
+                    <button type="submit" class="btn btn-sm btn-success">
+                      <i class="fa-solid fa-check"></i>
+                      Confirm
+                    </button>
+                  </form>
 
-                  <td>
-                    <%= new Date(booking.checkIn).toLocaleDateString("en-IN") %>
-                  </td>
-
-                  <td>
-                    <%= new Date(booking.checkOut).toLocaleDateString("en-IN") %>
-                  </td>
-
-                  <td>
-                    <%= booking.guests %>
-                  </td>
-
-                  <td>
-                    ₹<%= booking.totalPrice.toLocaleString("en-IN") %>
-                  </td>
-
-                  <td>
-                    <span class="booking-status status-<%= booking.status.toLowerCase() %>">
-                      <%= booking.status %>
-                    </span>
-                  </td>
-
-                  <!-- CONFIRM / REJECT ACTIONS -->
-
-                  <td>
-
-                    <% if (booking.status === "Pending") { %>
-
-                      <div class="reservation-actions">
-
-                        <form
-                          action="/bookings/<%= booking._id %>/confirm"
-                          method="POST"
-                        >
-                          <button type="submit" class="btn btn-sm btn-success">
-                            <i class="fa-solid fa-check"></i>
-                            Confirm
-                          </button>
-                        </form>
-
-                        <form
-                          action="/bookings/<%= booking._id %>/reject"
-                          method="POST"
-                          onsubmit="return confirm('Are you sure you want to reject this reservation?')"
-                        >
-                          <button type="submit" class="btn btn-sm btn-outline-danger">
-                            <i class="fa-solid fa-xmark"></i>
-                            Reject
-                          </button>
-                        </form>
-
-                      </div>
-
-                    <% } else { %>
-
-                      <span class="text-muted">No actions</span>
-
-                    <% } %>
-
-                  </td>
-
-                </tr>
-
-              <% } %>
-
-            </tbody>
-
-          </table>
-
-        </div>
-
+                  <form action="/bookings/<%= booking._id %>/reject" method="POST" onsubmit="return confirm('Are you sure you want to reject this reservation?')">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                      <i class="fa-solid fa-xmark"></i>
+                      Reject
+                    </button>
+                  </form>
+                </div>
+                <% } else { %>
+                <span class="text-muted">No actions</span>
+                <% } %>
+              </td>
+            </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
       <% } %>
-
     </div>
 
 
@@ -695,64 +615,42 @@
     ====================================== -->
 
     <div class="dashboard-section" id="earnings">
-
       <h4>
         <i class="fa-solid fa-wallet"></i>
         Earnings Overview
       </h4>
 
       <div class="row g-3">
-
         <div class="col-md-4">
-
           <div class="earnings-card">
-
             <div class="earnings-icon">
               <i class="fa-solid fa-indian-rupee-sign"></i>
             </div>
-
             <h3>
               ₹<%= totalEarnings.toLocaleString("en-IN") %>
             </h3>
-
             <p>Total Confirmed Earnings</p>
-
           </div>
-
         </div>
-
         <div class="col-md-4">
-
           <div class="earnings-card">
-
             <div class="earnings-icon">
               <i class="fa-solid fa-circle-check"></i>
             </div>
-
             <h3><%= confirmedBookings %></h3>
-
             <p>Confirmed Reservations</p>
-
           </div>
-
         </div>
 
         <div class="col-md-4">
-
           <div class="earnings-card">
-
             <div class="earnings-icon">
               <i class="fa-solid fa-clock"></i>
             </div>
-
             <h3><%= pendingBookings %></h3>
-
             <p>Pending Requests</p>
-
           </div>
-
         </div>
-
       </div>
 
       <p class="text-muted small mt-3 mb-0">
@@ -760,7 +658,5 @@
       </p>
 
     </div>
-
   </main>
-
 </div>
